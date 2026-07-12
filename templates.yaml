@@ -1,0 +1,398 @@
+- name: Nginx
+  description: High-performance static web server and reverse proxy
+  category: Web
+  image: nginx:latest
+  container_name: nginx-web
+  website: https://nginx.org
+  compose: |
+    services:
+      web:
+        image: nginx:latest
+        ports:
+          - "8080:80"
+
+- name: Apache HTTP Server
+  description: Popular open-source web server
+  category: Web
+  image: httpd:latest
+  container_name: apache-web
+  website: https://httpd.apache.org
+  compose: |
+    services:
+      web:
+        image: httpd:latest
+        ports:
+          - "8080:80"
+
+- name: Caddy
+  description: Automatic HTTPS web server
+  category: Web
+  image: caddy:latest
+  container_name: caddy-web
+  website: https://caddyserver.com
+  compose: |
+    services:
+      web:
+        image: caddy:latest
+        ports:
+          - "8080:80"
+        volumes:
+          - ./Caddyfile:/etc/caddy/Caddyfile
+
+- name: PostgreSQL
+  description: Advanced open-source relational database
+  category: Databases
+  image: postgres:16
+  container_name: postgres
+  website: https://postgresql.org
+  compose: |
+    services:
+      db:
+        image: postgres:16
+        environment:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - "5432:5432"
+        volumes:
+          - pg_data:/var/lib/postgresql/data
+
+- name: MySQL
+  description: Popular open-source relational database
+  category: Databases
+  image: mysql:8
+  container_name: mysql
+  website: https://mysql.com
+  compose: |
+    services:
+      db:
+        image: mysql:8
+        environment:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: app
+        ports:
+          - "3306:3306"
+        volumes:
+          - mysql_data:/var/lib/mysql
+
+- name: MariaDB
+  description: Community-developed MySQL-compatible database
+  category: Databases
+  image: mariadb:lts
+  container_name: mariadb
+  website: https://mariadb.org
+  compose: |
+    services:
+      db:
+        image: mariadb:lts
+        environment:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: app
+        ports:
+          - "3307:3306"
+        volumes:
+          - mariadb_data:/var/lib/mysql
+
+- name: Redis
+  description: In-memory data structure store, cache, and message broker
+  category: Databases
+  image: redis:latest
+  container_name: redis
+  website: https://redis.io
+  compose: |
+    services:
+      cache:
+        image: redis:latest
+        ports:
+          - "6379:6379"
+
+- name: MongoDB
+  description: Document-oriented NoSQL database
+  category: Databases
+  image: mongo:7
+  container_name: mongo
+  website: https://mongodb.com
+  compose: |
+    services:
+      db:
+        image: mongo:7
+        environment:
+          MONGO_INITDB_ROOT_USERNAME: admin
+          MONGO_INITDB_ROOT_PASSWORD: password
+        ports:
+          - "27017:27017"
+        volumes:
+          - mongo_data:/data/db
+
+- name: Portainer
+  description: Lightweight container management UI
+  category: Management
+  image: portainer/portainer-ce:latest
+  container_name: portainer
+  website: https://portainer.io
+  compose: |
+    services:
+      portainer:
+        image: portainer/portainer-ce:latest
+        ports:
+          - "9000:9000"
+        volumes:
+          - /var/run/docker.sock:/var/run/docker.sock
+
+- name: Watchtower
+  description: Automatically update running containers
+  category: Management
+  image: containrrr/watchtower:latest
+  container_name: watchtower
+  website: https://containrrr.dev/watchtower
+  compose: |
+    services:
+      watchtower:
+        image: containrrr/watchtower:latest
+        volumes:
+          - /var/run/docker.sock:/var/run/docker.sock
+
+- name: Dozzle
+  description: Realtime log viewer for containers
+  category: Management
+  image: amir20/dozzle:latest
+  container_name: dozzle
+  website: https://dozzle.dev
+  compose: |
+    services:
+      dozzle:
+        image: amir20/dozzle:latest
+        ports:
+          - "8081:8080"
+        volumes:
+          - /var/run/docker.sock:/var/run/docker.sock
+
+- name: Home Assistant
+  description: Open-source home automation platform
+  category: Home
+  image: ghcr.io/home-assistant/home-assistant:stable
+  container_name: homeassistant
+  website: https://home-assistant.io
+  compose: |
+    services:
+      homeassistant:
+        image: ghcr.io/home-assistant/home-assistant:stable
+        ports:
+          - "8123:8123"
+        volumes:
+          - ./config:/config
+
+- name: n8n
+  description: Workflow automation with visual editor
+  category: Automation
+  image: n8n/n8n:latest
+  container_name: n8n
+  website: https://n8n.io
+  compose: |
+    services:
+      n8n:
+        image: n8n/n8n:latest
+        ports:
+          - "5678:5678"
+        environment:
+          N8N_HOST: localhost
+          N8N_PORT: 5678
+        volumes:
+          - n8n_data:/home/node/.n8n
+
+- name: Node-RED
+  description: Low-code programming for event-driven applications
+  category: Automation
+  image: nodered/node-red:latest
+  container_name: nodered
+  website: https://nodered.org
+  compose: |
+    services:
+      nodered:
+        image: nodered/node-red:latest
+        ports:
+          - "1880:1880"
+        volumes:
+          - nodered_data:/data
+
+- name: Homer
+  description: Simple static homepage for your server
+  category: Dashboard
+  image: b4bz/homer:latest
+  container_name: homer
+  website: https://github.com/bastienwirtz/homer
+  compose: |
+    services:
+      homer:
+        image: b4bz/homer:latest
+        ports:
+          - "8082:8080"
+        volumes:
+          - ./config:/www/assets
+
+- name: Heimdall
+  description: Application dashboard for your homelab
+  category: Dashboard
+  image: linuxserver/heimdall:latest
+  container_name: heimdall
+  website: https://heimdall.site
+  compose: |
+    services:
+      heimdall:
+        image: linuxserver/heimdall:latest
+        ports:
+          - "8083:80"
+        volumes:
+          - heimdall_config:/config
+
+- name: Jellyfin
+  description: Free media server for streaming
+  category: Media
+  image: jellyfin/jellyfin:latest
+  container_name: jellyfin
+  website: https://jellyfin.org
+  compose: |
+    services:
+      jellyfin:
+        image: jellyfin/jellyfin:latest
+        ports:
+          - "8096:8096"
+        volumes:
+          - jellyfin_config:/config
+          - /path/to/media:/media
+
+- name: Plex
+  description: Stream your media collection anywhere
+  category: Media
+  image: plexinc/pms-docker:latest
+  container_name: plex
+  website: https://plex.tv
+  compose: |
+    services:
+      plex:
+        image: plexinc/pms-docker:latest
+        ports:
+          - "32400:32400"
+        environment:
+          TZ: UTC
+        volumes:
+          - plex_config:/config
+          - /path/to/media:/data
+
+- name: Grafana
+  description: Analytics and monitoring dashboards
+  category: Monitoring
+  image: grafana/grafana:latest
+  container_name: grafana
+  website: https://grafana.com
+  compose: |
+    services:
+      grafana:
+        image: grafana/grafana:latest
+        ports:
+          - "3000:3000"
+        volumes:
+          - grafana_data:/var/lib/grafana
+
+- name: Prometheus
+  description: Metrics collection and alerting toolkit
+  category: Monitoring
+  image: prom/prometheus:latest
+  container_name: prometheus
+  website: https://prometheus.io
+  compose: |
+    services:
+      prometheus:
+        image: prom/prometheus:latest
+        ports:
+          - "9090:9090"
+        volumes:
+          - ./prometheus.yml:/etc/prometheus/prometheus.yml
+
+- name: Uptime Kuma
+  description: Self-hosted uptime monitoring
+  category: Monitoring
+  image: louislam/uptime-kuma:latest
+  container_name: uptime-kuma
+  website: https://github.com/louislam/uptime-kuma
+  compose: |
+    services:
+      uptime-kuma:
+        image: louislam/uptime-kuma:latest
+        ports:
+          - "3001:3001"
+        volumes:
+          - uptime_kuma_data:/app/data
+
+- name: Nextcloud
+  description: Self-hosted file sync and share platform
+  category: Productivity
+  image: nextcloud:latest
+  container_name: nextcloud
+  website: https://nextcloud.com
+  compose: |
+    services:
+      nextcloud:
+        image: nextcloud:latest
+        ports:
+          - "8080:80"
+        environment:
+          MYSQL_HOST: db
+          MYSQL_DATABASE: nextcloud
+          MYSQL_USER: nextcloud
+          MYSQL_PASSWORD: nextcloud
+        volumes:
+          - nextcloud_data:/var/www/html
+
+- name: Vaultwarden
+  description: Lightweight Bitwarden-compatible password manager
+  category: Productivity
+  image: vaultwarden/server:latest
+  container_name: vaultwarden
+  website: https://github.com/dani-garcia/vaultwarden
+  compose: |
+    services:
+      vaultwarden:
+        image: vaultwarden/server:latest
+        ports:
+          - "8084:80"
+        environment:
+          SIGNUPS_ALLOWED: "true"
+        volumes:
+          - vaultwarden_data:/data
+
+- name: Pi-hole
+  description: Network-wide ad blocking and DNS sinkhole
+  category: Networking
+  image: pihole/pihole:latest
+  container_name: pihole
+  website: https://pi-hole.net
+  compose: |
+    services:
+      pihole:
+        image: pihole/pihole:latest
+        ports:
+          - "53:53/tcp"
+          - "53:53/udp"
+          - "8085:80"
+        environment:
+          TZ: UTC
+          WEBPASSWORD: admin
+        volumes:
+          - pihole_config:/etc/pihole
+
+- name: AdGuard Home
+  description: Network-wide ad and tracker blocking DNS server
+  category: Networking
+  image: adguard/adguardhome:latest
+  container_name: adguard
+  website: https://adguard.com/adguard-home
+  compose: |
+    services:
+      adguard:
+        image: adguard/adguardhome:latest
+        ports:
+          - "53:53/tcp"
+          - "53:53/udp"
+          - "8086:80"
+        volumes:
+          - adguard_data:/opt/adguardhome/work
