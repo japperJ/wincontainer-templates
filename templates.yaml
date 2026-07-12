@@ -396,3 +396,368 @@
           - "8086:80"
         volumes:
           - adguard_data:/opt/adguardhome/work
+
+- name: Gitea
+  description: Lightweight self-hosted Git service
+  category: Git
+  image: gitea/gitea:latest
+  container_name: gitea
+  website: https://about.gitea.com
+  compose: |
+    services:
+      server:
+        image: gitea/gitea:latest
+        ports:
+          - "3000:3000"
+          - "2222:22"
+        volumes:
+          - gitea_data:/data
+          - /etc/timezone:/etc/timezone:ro
+          - /etc/localtime:/etc/localtime:ro
+
+- name: WordPress
+  description: Open-source CMS and blogging platform
+  category: CMS
+  image: wordpress:latest
+  container_name: wordpress
+  website: https://wordpress.org
+  compose: |
+    services:
+      wordpress:
+        image: wordpress:latest
+        ports:
+          - "8080:80"
+        environment:
+          WORDPRESS_DB_HOST: db
+          WORDPRESS_DB_USER: wordpress
+          WORDPRESS_DB_PASSWORD: wordpress
+          WORDPRESS_DB_NAME: wordpress
+        volumes:
+          - wordpress_data:/var/www/html
+      db:
+        image: mysql:8
+        environment:
+          MYSQL_DATABASE: wordpress
+          MYSQL_USER: wordpress
+          MYSQL_PASSWORD: wordpress
+          MYSQL_RANDOM_ROOT_PASSWORD: "1"
+        volumes:
+          - wp_db:/var/lib/mysql
+
+- name: Ghost
+  description: Modern publishing platform for newsletters and content
+  category: CMS
+  image: ghost:5-alpine
+  container_name: ghost
+  website: https://ghost.org
+  compose: |
+    services:
+      ghost:
+        image: ghost:5-alpine
+        ports:
+          - "2368:2368"
+        environment:
+          database__client: mysql
+          database__connection__host: db
+          database__connection__user: root
+          database__connection__password: example
+          database__connection__database: ghost
+          url: http://localhost:2368
+        volumes:
+          - ghost_data:/var/lib/ghost/content
+      db:
+        image: mysql:8.0
+        environment:
+          MYSQL_ROOT_PASSWORD: example
+        volumes:
+          - ghost_db:/var/lib/mysql
+
+- name: Matomo
+  description: Privacy-friendly web analytics platform
+  category: Analytics
+  image: matomo:latest
+  container_name: matomo
+  website: https://matomo.org
+  compose: |
+    services:
+      matomo:
+        image: matomo:latest
+        ports:
+          - "8080:80"
+        environment:
+          MATOMO_DATABASE_HOST: db
+          MATOMO_DATABASE_ADAPTER: pdo_mysql
+          MATOMO_DATABASE_TABLES_PREFIX: matomo_
+          MATOMO_DATABASE_USERNAME: matomo
+          MATOMO_DATABASE_PASSWORD: matomo
+          MATOMO_DATABASE_DBNAME: matomo
+        volumes:
+          - matomo_data:/var/www/html
+      db:
+        image: mysql:8
+        environment:
+          MYSQL_DATABASE: matomo
+          MYSQL_USER: matomo
+          MYSQL_PASSWORD: matomo
+          MYSQL_ROOT_PASSWORD: root
+        volumes:
+          - matomo_db:/var/lib/mysql
+
+- name: Firefly III
+  description: Self-hosted personal finance manager
+  category: Finance
+  image: fireflyiii/core:latest
+  container_name: firefly
+  website: https://firefly-iii.org
+  compose: |
+    services:
+      firefly:
+        image: fireflyiii/core:latest
+        ports:
+          - "8080:8080"
+        environment:
+          APP_ENV: production
+          APP_DEBUG: "false"
+          APP_KEY: SomeRandomStringOf32CharsExactly
+          APP_URL: http://localhost:8080
+          DB_CONNECTION: pgsql
+          DB_HOST: db
+          DB_PORT: 5432
+          DB_DATABASE: firefly
+          DB_USERNAME: firefly
+          DB_PASSWORD: firefly_pass
+        volumes:
+          - firefly_upload:/var/www/html/storage/upload
+      db:
+        image: postgres:16-alpine
+        environment:
+          POSTGRES_DB: firefly
+          POSTGRES_USER: firefly
+          POSTGRES_PASSWORD: firefly_pass
+        volumes:
+          - firefly_db:/var/lib/postgresql/data
+
+- name: Code-Server
+  description: VS Code in the browser
+  category: Development
+  image: lscr.io/linuxserver/code-server:latest
+  container_name: code-server
+  website: https://coder.com
+  compose: |
+    services:
+      code-server:
+        image: lscr.io/linuxserver/code-server:latest
+        ports:
+          - "8443:8443"
+        environment:
+          PUID: 1000
+          PGID: 1000
+          TZ: UTC
+          PASSWORD: password
+          SUDO_PASSWORD: password
+          DEFAULT_WORKSPACE: /config/workspace
+        volumes:
+          - code_server_config:/config
+
+- name: Sonarr
+  description: TV show download automation and library manager
+  category: Media Automation
+  image: lscr.io/linuxserver/sonarr:latest
+  container_name: sonarr
+  website: https://sonarr.tv
+  compose: |
+    services:
+      sonarr:
+        image: lscr.io/linuxserver/sonarr:latest
+        ports:
+          - "8989:8989"
+        environment:
+          PUID: 1000
+          PGID: 1000
+          TZ: UTC
+        volumes:
+          - sonarr_config:/config
+          - /path/to/data:/data
+
+- name: Radarr
+  description: Movie download automation and library manager
+  category: Media Automation
+  image: lscr.io/linuxserver/radarr:latest
+  container_name: radarr
+  website: https://radarr.video
+  compose: |
+    services:
+      radarr:
+        image: lscr.io/linuxserver/radarr:latest
+        ports:
+          - "7878:7878"
+        environment:
+          PUID: 1000
+          PGID: 1000
+          TZ: UTC
+        volumes:
+          - radarr_config:/config
+          - /path/to/data:/data
+
+- name: Prowlarr
+  description: Centralized indexer manager for media automation
+  category: Media Automation
+  image: lscr.io/linuxserver/prowlarr:latest
+  container_name: prowlarr
+  website: https://prowlarr.com
+  compose: |
+    services:
+      prowlarr:
+        image: lscr.io/linuxserver/prowlarr:latest
+        ports:
+          - "9696:9696"
+        environment:
+          PUID: 1000
+          PGID: 1000
+          TZ: UTC
+        volumes:
+          - prowlarr_config:/config
+
+- name: Navidrome
+  description: Open-source music server and streamer
+  category: Music
+  image: deluan/navidrome:latest
+  container_name: navidrome
+  website: https://navidrome.org
+  compose: |
+    services:
+      navidrome:
+        image: deluan/navidrome:latest
+        ports:
+          - "4533:4533"
+        environment:
+          ND_SCANSCHEDULE: 1h
+          ND_LOGLEVEL: info
+        volumes:
+          - navidrome_data:/data
+          - /path/to/music:/music
+
+- name: PhotoPrism
+  description: AI-powered photo management application
+  category: Photo Management
+  image: photoprism/photoprism:latest
+  container_name: photoprism
+  website: https://photoprism.app
+  compose: |
+    services:
+      photoprism:
+        image: photoprism/photoprism:latest
+        ports:
+          - "2342:2342"
+        environment:
+          PHOTOPRISM_ADMIN_PASSWORD: admin
+          PHOTOPRISM_DATABASE_DRIVER: mysql
+          PHOTOPRISM_DATABASE_SERVER: db:4001
+          PHOTOPRISM_DATABASE_NAME: photoprism
+          PHOTOPRISM_DATABASE_USER: photoprism
+          PHOTOPRISM_DATABASE_PASSWORD: photoprism
+        volumes:
+          - photoprism_data:/photoprism/storage
+          - /path/to/photos:/photoprism/originals
+      db:
+        image: mariadb:11
+        environment:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: photoprism
+          MYSQL_USER: photoprism
+          MYSQL_PASSWORD: photoprism
+        volumes:
+          - photoprism_db:/var/lib/mysql
+
+- name: BookStack
+  description: Self-hosted wiki and documentation platform
+  category: Wiki
+  image: lscr.io/linuxserver/bookstack:latest
+  container_name: bookstack
+  website: https://bookstackapp.com
+  compose: |
+    services:
+      bookstack:
+        image: lscr.io/linuxserver/bookstack:latest
+        ports:
+          - "6875:80"
+        environment:
+          PUID: 1000
+          PGID: 1000
+          TZ: UTC
+          APP_URL: http://localhost:6875
+          DB_HOST: db
+          DB_USER: bookstack
+          DB_PASS: bookstack
+          DB_DATABASE: bookstack
+        volumes:
+          - bookstack_data:/config
+      db:
+        image: mariadb:11
+        environment:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: bookstack
+          MYSQL_USER: bookstack
+          MYSQL_PASSWORD: bookstack
+        volumes:
+          - bookstack_db:/var/lib/mysql
+
+- name: Minecraft Server
+  description: Java Edition Minecraft game server
+  category: Games
+  image: itzg/minecraft-server:latest
+  container_name: minecraft
+  website: https://minecraft.net
+  compose: |
+    services:
+      minecraft:
+        image: itzg/minecraft-server:latest
+        ports:
+          - "25565:25565"
+        environment:
+          EULA: "TRUE"
+          TYPE: VANILLA
+          VERSION: LATEST
+          MEMORY: 2G
+        volumes:
+          - minecraft_data:/data
+
+- name: Traefik
+  description: Cloud-native reverse proxy and load balancer
+  category: Networking
+  image: traefik:latest
+  container_name: traefik
+  website: https://traefik.io
+  compose: |
+    services:
+      traefik:
+        image: traefik:latest
+        ports:
+          - "80:80"
+          - "443:443"
+          - "8080:8080"
+        volumes:
+          - /var/run/docker.sock:/var/run/docker.sock
+          - traefik_config:/etc/traefik
+
+- name: Netdata
+  description: Real-time server monitoring and dashboards
+  category: Monitoring
+  image: netdata/netdata:latest
+  container_name: netdata
+  website: https://netdata.cloud
+  compose: |
+    services:
+      netdata:
+        image: netdata/netdata:latest
+        ports:
+          - "19999:19999"
+        cap_add:
+          - SYS_PTRACE
+        security_opt:
+          - apparmor:unconfined
+        volumes:
+          - /etc/passwd:/host/etc/passwd:ro
+          - /etc/group:/host/etc/group:ro
+          - /proc:/host/proc:ro
+          - /sys:/host/sys:ro
