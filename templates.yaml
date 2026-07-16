@@ -190,7 +190,7 @@
   compose: |
     services:
       n8n:
-        image: n8n/n8n:latest
+        image: n8nio/n8n:latest
         ports:
           - "5678:5678"
         environment:
