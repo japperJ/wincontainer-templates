@@ -761,3 +761,444 @@
           - /etc/group:/host/etc/group:ro
           - /proc:/host/proc:ro
           - /sys:/host/sys:ro
+
+- name: Forgejo
+  description: Lightweight self-hosted Git service
+  category: Git
+  image: codeberg.org/forgejo/forgejo:latest
+  container_name: forgejo
+  website: https://forgejo.org
+  compose: |
+    services:
+      forgejo:
+        image: codeberg.org/forgejo/forgejo:latest
+        ports:
+          - "3000:3000"
+          - "2222:22"
+        volumes:
+          - forgejo_data:/data
+
+- name: Syncthing
+  description: Continuous peer-to-peer file synchronization
+  category: File Sync
+  image: syncthing/syncthing:latest
+  container_name: syncthing
+  website: https://syncthing.net
+  compose: |
+    services:
+      syncthing:
+        image: syncthing/syncthing:latest
+        ports:
+          - "8384:8384"
+          - "22000:22000"
+        volumes:
+          - syncthing_data:/var/syncthing
+
+- name: File Browser
+  description: Web-based file management interface
+  category: File Management
+  image: filebrowser/filebrowser:latest
+  container_name: filebrowser
+  website: https://filebrowser.org
+  compose: |
+    services:
+      filebrowser:
+        image: filebrowser/filebrowser:latest
+        ports:
+          - "8080:80"
+        volumes:
+          - filebrowser_data:/srv
+          - filebrowser_database:/database
+
+- name: Paperless-ngx
+  description: Document management with OCR and full-text search
+  category: Documents
+  image: ghcr.io/paperless-ngx/paperless-ngx:latest
+  container_name: paperless
+  website: https://docs.paperless-ngx.com
+  compose: |
+    services:
+      paperless:
+        image: ghcr.io/paperless-ngx/paperless-ngx:latest
+        ports:
+          - "8000:8000"
+        environment:
+          PAPERLESS_REDIS: redis://broker:6379
+          PAPERLESS_DBHOST: db
+          PAPERLESS_URL: http://localhost:8000
+        volumes:
+          - paperless_data:/usr/src/paperless/data
+          - paperless_media:/usr/src/paperless/media
+      broker:
+        image: redis:7-alpine
+      db:
+        image: postgres:16-alpine
+        environment:
+          POSTGRES_DB: paperless
+          POSTGRES_USER: paperless
+          POSTGRES_PASSWORD: paperless
+        volumes:
+          - paperless_db:/var/lib/postgresql/data
+
+- name: Stirling-PDF
+  description: Self-hosted PDF editing and conversion toolkit
+  category: Documents
+  image: stirlingtools/stirling-pdf:latest
+  container_name: stirling-pdf
+  website: https://stirlingpdf.com
+  compose: |
+    services:
+      stirling-pdf:
+        image: stirlingtools/stirling-pdf:latest
+        ports:
+          - "8080:8080"
+        volumes:
+          - stirling_data:/configs
+
+- name: Mealie
+  description: Self-hosted recipe manager and meal planner
+  category: Recipes
+  image: ghcr.io/mealie-recipes/mealie:latest
+  container_name: mealie
+  website: https://mealie.io
+  compose: |
+    services:
+      mealie:
+        image: ghcr.io/mealie-recipes/mealie:latest
+        ports:
+          - "9000:9000"
+        environment:
+          ALLOW_SIGNUP: "false"
+          TZ: UTC
+        volumes:
+          - mealie_data:/app/data
+
+- name: Vikunja
+  description: Open-source task and project management platform
+  category: Tasks
+  image: vikunja/vikunja:latest
+  container_name: vikunja
+  website: https://vikunja.io
+  compose: |
+    services:
+      vikunja:
+        image: vikunja/vikunja:latest
+        ports:
+          - "3456:3456"
+        environment:
+          VIKUNJA_SERVICE_PUBLICURL: http://localhost:3456
+        volumes:
+          - vikunja_data:/app/vikunja/files
+
+- name: Memos
+  description: Fast self-hosted note-taking and knowledge capture
+  category: Notes
+  image: ghcr.io/usememos/memos:stable
+  container_name: memos
+  website: https://www.usememos.com
+  compose: |
+    services:
+      memos:
+        image: ghcr.io/usememos/memos:stable
+        ports:
+          - "5230:5230"
+        volumes:
+          - memos_data:/var/opt/memos
+
+- name: SearXNG
+  description: Privacy-respecting metasearch engine
+  category: Search
+  image: searxng/searxng:latest
+  container_name: searxng
+  website: https://searxng.org
+  compose: |
+    services:
+      searxng:
+        image: searxng/searxng:latest
+        ports:
+          - "8080:8080"
+        volumes:
+          - searxng_config:/etc/searxng
+
+- name: ntfy
+  description: Simple self-hosted push notification service
+  category: Notifications
+  image: binwiederhier/ntfy:latest
+  container_name: ntfy
+  website: https://ntfy.sh
+  compose: |
+    services:
+      ntfy:
+        image: binwiederhier/ntfy:latest
+        command: serve
+        ports:
+          - "8080:80"
+        volumes:
+          - ntfy_cache:/var/cache/ntfy
+
+- name: Gotify
+  description: Self-hosted real-time push notification server
+  category: Notifications
+  image: gotify/server:latest
+  container_name: gotify
+  website: https://gotify.net
+  compose: |
+    services:
+      gotify:
+        image: gotify/server:latest
+        ports:
+          - "8080:80"
+        volumes:
+          - gotify_data:/app/data
+
+- name: Audiobookshelf
+  description: Self-hosted audiobook and podcast server
+  category: Audio Media
+  image: ghcr.io/advplyr/audiobookshelf:latest
+  container_name: audiobookshelf
+  website: https://www.audiobookshelf.org
+  compose: |
+    services:
+      audiobookshelf:
+        image: ghcr.io/advplyr/audiobookshelf:latest
+        ports:
+          - "8080:80"
+        volumes:
+          - audiobookshelf_config:/config
+          - audiobookshelf_metadata:/metadata
+          - /path/to/audiobooks:/audiobooks
+          - /path/to/podcasts:/podcasts
+
+- name: Calibre-Web
+  description: Web-based e-book library manager and reader
+  category: E-books
+  image: lscr.io/linuxserver/calibre-web:latest
+  container_name: calibre-web
+  website: https://github.com/janeczsupreme/calibre-web
+  compose: |
+    services:
+      calibre-web:
+        image: lscr.io/linuxserver/calibre-web:latest
+        ports:
+          - "8083:8083"
+        environment:
+          PUID: 1000
+          PGID: 1000
+          TZ: UTC
+        volumes:
+          - calibre_config:/config
+          - /path/to/books:/books
+
+- name: Jellyseerr
+  description: Media request and discovery tool for Jellyfin and Plex
+  category: Media Discovery
+  image: fallenbagel/jellyseerr:latest
+  container_name: jellyseerr
+  website: https://github.com/Fallenbagel/jellyseerr
+  compose: |
+    services:
+      jellyseerr:
+        image: fallenbagel/jellyseerr:latest
+        ports:
+          - "5055:5055"
+        environment:
+          LOG_LEVEL: info
+          TZ: UTC
+        volumes:
+          - jellyseerr_config:/app/config
+
+- name: qBittorrent
+  description: Open-source BitTorrent client with web interface
+  category: Downloads
+  image: lscr.io/linuxserver/qbittorrent:latest
+  container_name: qbittorrent
+  website: https://www.qbittorrent.org
+  compose: |
+    services:
+      qbittorrent:
+        image: lscr.io/linuxserver/qbittorrent:latest
+        ports:
+          - "8080:8080"
+          - "6881:6881"
+        environment:
+          PUID: 1000
+          PGID: 1000
+          TZ: UTC
+          WEBUI_PORT: 8080
+        volumes:
+          - qbittorrent_config:/config
+          - /path/to/data:/data
+
+- name: SABnzbd
+  description: Usenet download client with web interface
+  category: Downloads
+  image: lscr.io/linuxserver/sabnzbd:latest
+  container_name: sabnzbd
+  website: https://sabnzbd.org
+  compose: |
+    services:
+      sabnzbd:
+        image: lscr.io/linuxserver/sabnzbd:latest
+        ports:
+          - "8080:8080"
+        environment:
+          PUID: 1000
+          PGID: 1000
+          TZ: UTC
+        volumes:
+          - sabnzbd_config:/config
+          - /path/to/data:/data
+
+- name: Homebridge
+  description: HomeKit bridge for smart home devices
+  category: Home Automation
+  image: homebridge/homebridge:latest
+  container_name: homebridge
+  website: https://homebridge.io
+  compose: |
+    services:
+      homebridge:
+        image: homebridge/homebridge:latest
+        ports:
+          - "8581:8581"
+        volumes:
+          - homebridge_data:/homebridge
+
+- name: Eclipse Mosquitto
+  description: Lightweight MQTT message broker
+  category: IoT Messaging
+  image: eclipse-mosquitto:2
+  container_name: mosquitto
+  website: https://mosquitto.org
+  compose: |
+    services:
+      mosquitto:
+        image: eclipse-mosquitto:2
+        ports:
+          - "1883:1883"
+        volumes:
+          - mosquitto_data:/mosquitto/data
+          - mosquitto_config:/mosquitto/config
+
+- name: Zigbee2MQTT
+  description: Zigbee to MQTT bridge for smart home devices
+  category: IoT
+  image: koenkk/zigbee2mqtt:latest
+  container_name: zigbee2mqtt
+  website: https://www.zigbee2mqtt.io
+  compose: |
+    services:
+      zigbee2mqtt:
+        image: koenkk/zigbee2mqtt:latest
+        ports:
+          - "8080:8080"
+        environment:
+          TZ: UTC
+        volumes:
+          - zigbee2mqtt_data:/app/data
+
+- name: MinIO
+  description: S3-compatible object storage server
+  category: Object Storage
+  image: quay.io/minio/minio:latest
+  container_name: minio
+  website: https://min.io
+  compose: |
+    services:
+      minio:
+        image: quay.io/minio/minio:latest
+        command: server /data --console-address ":9001"
+        ports:
+          - "9000:9000"
+          - "9001:9001"
+        environment:
+          MINIO_ROOT_USER: minioadmin
+          MINIO_ROOT_PASSWORD: minioadmin
+        volumes:
+          - minio_data:/data
+
+- name: RabbitMQ
+  description: Reliable open-source message broker with management UI
+  category: Message Broker
+  image: rabbitmq:4-management
+  container_name: rabbitmq
+  website: https://www.rabbitmq.com
+  compose: |
+    services:
+      rabbitmq:
+        image: rabbitmq:4-management
+        ports:
+          - "5672:5672"
+          - "15672:15672"
+        environment:
+          RABBITMQ_DEFAULT_USER: rabbitmq
+          RABBITMQ_DEFAULT_PASS: rabbitmq
+        volumes:
+          - rabbitmq_data:/var/lib/rabbitmq
+
+- name: Open WebUI
+  description: Self-hosted web interface for local and remote AI models
+  category: AI Interface
+  image: ghcr.io/open-webui/open-webui:main
+  container_name: open-webui
+  website: https://openwebui.com
+  compose: |
+    services:
+      open-webui:
+        image: ghcr.io/open-webui/open-webui:main
+        ports:
+          - "3000:8080"
+        volumes:
+          - open_webui_data:/app/backend/data
+
+- name: Ollama
+  description: Local large language model runtime
+  category: Local AI
+  image: ollama/ollama:latest
+  container_name: ollama
+  website: https://ollama.com
+  compose: |
+    services:
+      ollama:
+        image: ollama/ollama:latest
+        ports:
+          - "11434:11434"
+        volumes:
+          - ollama_data:/root/.ollama
+
+- name: Headscale
+  description: Open-source self-hosted control server for Tailscale clients
+  category: VPN Control Plane
+  image: headscale/headscale:latest
+  container_name: headscale
+  website: https://headscale.net
+  compose: |
+    services:
+      headscale:
+        image: headscale/headscale:latest
+        command: serve
+        ports:
+          - "8080:8080"
+        volumes:
+          - headscale_config:/etc/headscale
+
+- name: Duplicati
+  description: Encrypted, incremental backup client with web interface
+  category: Backup
+  image: lscr.io/linuxserver/duplicati:latest
+  container_name: duplicati
+  website: https://www.duplicati.com
+  compose: |
+    services:
+      duplicati:
+        image: lscr.io/linuxserver/duplicati:latest
+        ports:
+          - "8200:8200"
+        environment:
+          PUID: 1000
+          PGID: 1000
+          TZ: UTC
+        volumes:
+          - duplicati_config:/config
+          - /path/to/backups:/backups
+          - /path/to/source:/source
