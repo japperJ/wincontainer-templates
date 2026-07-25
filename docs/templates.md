@@ -136,7 +136,7 @@ Credentials shown here are local/demo values from the template. Change them befo
 
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
-| Zigbee2MQTT | `koenkk/zigbee2mqtt:latest` | http://localhost:8080 | partially_verified |
+| Zigbee2MQTT | `koenkk/zigbee2mqtt:latest` | http://localhost:8080 | unknown |
 
 ## IoT Messaging
 
@@ -231,13 +231,13 @@ Credentials shown here are local/demo values from the template. Change them befo
 
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
-| PhotoPrism | `photoprism/photoprism:latest` | http://localhost:2342 | partially_verified |
+| PhotoPrism | `photoprism/photoprism:latest` | http://localhost:2342 | unknown |
 
 ## Productivity
 
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
-| Nextcloud | `nextcloud:latest` | http://localhost:8080 | partially_verified |
+| Nextcloud | `nextcloud:latest` | http://localhost:8080 | unknown |
 | Vaultwarden | `vaultwarden/server:latest` | http://localhost:8084 | partially_verified |
 
 ## Recipes
@@ -262,7 +262,7 @@ Credentials shown here are local/demo values from the template. Change them befo
 
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
-| Headscale | `headscale/headscale:latest` | http://localhost:8080 | partially_verified |
+| Headscale | `headscale/headscale:latest` | http://localhost:8080 | unknown |
 
 ## Web
 
@@ -295,9 +295,8 @@ High-performance static web server and reverse proxy
 - Credentials: unknown
 - Volumes: unknown
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - First run serves the image default site at http://localhost:8080; no host content is mounted.
+  - No login or credential is configured; application-specific access control is unknown.
 
 ### Apache HTTP Server
 
@@ -312,9 +311,8 @@ Popular open-source web server
 - Credentials: unknown
 - Volumes: unknown
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - First run serves the image default site at http://localhost:8080; no host content is mounted.
+  - No login or credential is configured; application-specific access control is unknown.
 
 ### Caddy
 
@@ -329,9 +327,8 @@ Automatic HTTPS web server
 - Credentials: unknown
 - Volumes: `./Caddyfile->/etc/caddy/Caddyfile`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - Create ./Caddyfile before starting; the host file is mounted at /etc/caddy/Caddyfile.
+  - Host port 8080 is shared by several templates; change the mapping if it is occupied. HTTPS and certificates are unknown until the Caddyfile is supplied.
 
 ### PostgreSQL
 
@@ -346,8 +343,8 @@ Advanced open-source relational database
 - Credentials: `POSTGRES_PASSWORD=postgres` (configured; insecure demo default)
 - Volumes: `pg_data->/var/lib/postgresql/data`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - The container initializes a PostgreSQL cluster in the pg_data volume on first run.
+  - Connect on host port 5432; the configured password is postgres and is a demo value. Database name and user are not configured here, so their defaults are unknown.
   - db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
 
 ### MySQL
@@ -363,8 +360,8 @@ Popular open-source relational database
 - Credentials: `MYSQL_ROOT_PASSWORD=root` (configured; insecure demo default)
 - Volumes: `mysql_data->/var/lib/mysql`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - The container initializes database app in the mysql_data volume on first run.
+  - Root password is root and is a demo value; host port 3306 is exposed. No application user is configured.
   - db.MYSQL_ROOT_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
 
 ### MariaDB
@@ -380,8 +377,8 @@ Community-developed MySQL-compatible database
 - Credentials: `MYSQL_ROOT_PASSWORD=root` (configured; insecure demo default)
 - Volumes: `mariadb_data->/var/lib/mysql`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - The container initializes database app in the mariadb_data volume on first run.
+  - Root password is root and is a demo value; host port 3307 maps to container port 3306. No application user is configured.
   - db.MYSQL_ROOT_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
 
 ### Redis
@@ -397,9 +394,8 @@ In-memory data structure store, cache, and message broker
 - Credentials: unknown
 - Volumes: unknown
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - Redis starts without a configured password or persistent volume; data is not declared durable by this Compose record.
+  - Connect on host port 6379. Authentication and a production persistence policy are unknown.
 
 ### MongoDB
 
@@ -414,8 +410,8 @@ Document-oriented NoSQL database
 - Credentials: `MONGO_INITDB_ROOT_USERNAME=admin` (configured; insecure demo default), `MONGO_INITDB_ROOT_PASSWORD=password` (configured; insecure demo default)
 - Volumes: `mongo_data->/data/db`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - The container initializes the admin user in the mongo_data volume on first run.
+  - Use admin/password from the Compose record on host port 27017; both are demo credentials.
   - db.MONGO_INITDB_ROOT_USERNAME is a literal demo credential from templates.yaml; replace it before non-demo use.
   - db.MONGO_INITDB_ROOT_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
 
@@ -432,8 +428,8 @@ Lightweight container management UI
 - Credentials: unknown
 - Volumes: `/var/run/docker.sock->/var/run/docker.sock`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - First run opens the Portainer UI on http://localhost:9000 and requires creating the initial administrator account; credentials are not preconfigured.
+  - The Docker socket is mounted read/write, granting control over the host Docker engine; review this before use.
   - portainer mounts a host path (/var/run/docker.sock); review host-data and privilege exposure before use.
 
 ### Watchtower
@@ -449,8 +445,8 @@ Automatically update running containers
 - Credentials: unknown
 - Volumes: `/var/run/docker.sock->/var/run/docker.sock`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - This template has no published UI or port and watches the Docker engine through the mounted socket.
+  - The Docker socket is mounted read/write; update scope, schedules, and registry credentials are not configured and are unknown.
   - watchtower mounts a host path (/var/run/docker.sock); review host-data and privilege exposure before use.
 
 ### Dozzle
@@ -466,8 +462,8 @@ Realtime log viewer for containers
 - Credentials: unknown
 - Volumes: `/var/run/docker.sock->/var/run/docker.sock`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - Open the log viewer at http://localhost:8081; no application login is configured in Compose.
+  - The Docker socket is mounted read/write so container logs are exposed; review host access before use.
   - dozzle mounts a host path (/var/run/docker.sock); review host-data and privilege exposure before use.
 
 ### Home Assistant
@@ -483,9 +479,8 @@ Open-source home automation platform
 - Credentials: unknown
 - Volumes: `./config->/config`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - Create or allow ./config to be used as /config; first run creates the Home Assistant onboarding state there.
+  - Complete onboarding in the UI at http://localhost:8123. No credentials are preconfigured; the host network/discovery requirements are unknown.
 
 ### n8n
 
@@ -500,9 +495,8 @@ Workflow automation with visual editor
 - Credentials: unknown
 - Volumes: `n8n_data->/home/node/.n8n`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - Open http://localhost:5678; workflow data is stored in the n8n_data volume.
+  - N8N_HOST and N8N_PORT are set for localhost:5678, but no authentication or encryption key is configured; login behavior is unknown.
 
 ### Node-RED
 
@@ -517,9 +511,8 @@ Low-code programming for event-driven applications
 - Credentials: unknown
 - Volumes: `nodered_data->/data`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - Open http://localhost:1880; flows and settings persist in the nodered_data volume.
+  - No admin authentication is configured in Compose; secure the editor before exposing it.
 
 ### Homer
 
@@ -534,9 +527,8 @@ Simple static homepage for your server
 - Credentials: unknown
 - Volumes: `./config->/www/assets`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - Provide the Homer configuration under ./config, mounted as /www/assets; the directory must contain the expected site assets for a useful first run.
+  - Open http://localhost:8082. No login is configured; host port 8082 may be occupied by another template.
 
 ### Heimdall
 
@@ -551,9 +543,8 @@ Application dashboard for your homelab
 - Credentials: unknown
 - Volumes: `heimdall_config->/config`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - Open http://localhost:8083 and complete the application setup in the persistent heimdall_config volume.
+  - No credentials are configured in Compose; first-run login behavior is image-dependent and unknown.
 
 ### Jellyfin
 
@@ -568,8 +559,8 @@ Free media server for streaming
 - Credentials: unknown
 - Volumes: `jellyfin_config->/config`, `/path/to/media->/media`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - Replace /path/to/media with the host media directory before starting; it is mounted at /media.
+  - Open http://localhost:8096 and complete the first-run server wizard. No credentials are preconfigured; media permissions are host-dependent.
   - jellyfin mounts a host path (/path/to/media); review host-data and privilege exposure before use.
 
 ### Plex
@@ -585,8 +576,8 @@ Stream your media collection anywhere
 - Credentials: unknown
 - Volumes: `plex_config->/config`, `/path/to/media->/data`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - Replace /path/to/media with the host media directory before starting; it is mounted at /data.
+  - Open http://localhost:32400. The Compose record sets TZ=UTC but provides no claim token or login; Plex account/setup requirements are unknown here.
   - plex mounts a host path (/path/to/media); review host-data and privilege exposure before use.
 
 ### Grafana
@@ -602,9 +593,8 @@ Analytics and monitoring dashboards
 - Credentials: unknown
 - Volumes: `grafana_data->/var/lib/grafana`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - Open http://localhost:3000 and complete or confirm the first-run administrator setup; Grafana data persists in grafana_data.
+  - No credentials are configured in Compose, so the initial login is image-default/unknown rather than a catalog-provided value.
 
 ### Prometheus
 
@@ -619,9 +609,8 @@ Metrics collection and alerting toolkit
 - Credentials: unknown
 - Volumes: `./prometheus.yml->/etc/prometheus/prometheus.yml`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - Create ./prometheus.yml before starting; it is mounted as /etc/prometheus/prometheus.yml and is required for the intended scrape configuration.
+  - Open http://localhost:9090. No authentication is configured; host port 9090 is a direct monitoring endpoint.
 
 ### Uptime Kuma
 
@@ -636,9 +625,8 @@ Self-hosted uptime monitoring
 - Credentials: unknown
 - Volumes: `uptime_kuma_data->/app/data`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - Open http://localhost:3001 and create the first administrator account; data persists in uptime_kuma_data.
+  - No credentials are preconfigured. Host port 3001 may conflict with another local service.
 
 ### Nextcloud
 
@@ -647,14 +635,14 @@ Self-hosted file sync and share platform
 - Image: `nextcloud:latest`
 - Container name: `nextcloud`
 - Documentation: https://nextcloud.com
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `unknown`; runtime test: `unknown`
 - Ports: 8080->80/tcp
 - Environment: `MYSQL_HOST=db` (nextcloud), `MYSQL_DATABASE=nextcloud` (nextcloud), `MYSQL_USER=nextcloud` (nextcloud), `MYSQL_PASSWORD=nextcloud` (nextcloud)
 - Credentials: `MYSQL_USER=nextcloud` (configured; insecure demo default), `MYSQL_PASSWORD=nextcloud` (configured; insecure demo default)
 - Volumes: `nextcloud_data->/var/www/html`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - Known blocker: the Compose record references database host db but does not define a db service, so first-run installation cannot complete as written.
+  - The configured nextcloud/nextcloud database credentials are demo values. Add and configure a compatible database service before use; exact database setup is otherwise unknown.
   - nextcloud.MYSQL_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
   - nextcloud.MYSQL_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
 
@@ -671,9 +659,8 @@ Lightweight Bitwarden-compatible password manager
 - Credentials: unknown
 - Volumes: `vaultwarden_data->/data`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - Open http://localhost:8084; data persists in vaultwarden_data.
+  - SIGNUPS_ALLOWED=true enables open account registration in this template. No admin token or initial login is configured; change this before exposing the service.
 
 ### Pi-hole
 
@@ -688,8 +675,8 @@ Network-wide ad blocking and DNS sinkhole
 - Credentials: `WEBPASSWORD=admin` (configured; insecure demo default)
 - Volumes: `pihole_config->/etc/pihole`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - First run exposes the web UI at http://localhost:8085 and stores configuration in pihole_config.
+  - WEBPASSWORD=admin is a demo credential. Host ports 53/tcp and 53/udp must be free and can conflict with the host DNS service or AdGuard Home.
   - pihole.WEBPASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
 
 ### AdGuard Home
@@ -705,9 +692,8 @@ Network-wide ad and tracker blocking DNS server
 - Credentials: unknown
 - Volumes: `adguard_data->/opt/adguardhome/work`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - Known first-run step: open http://localhost:8086 and complete the setup wizard; no configuration file or credentials are supplied.
+  - Host ports 53/tcp and 53/udp must be free. The initial wizard may change the UI/DNS bindings; exact post-setup ports and login are unknown.
 
 ### Gitea
 
@@ -722,8 +708,8 @@ Lightweight self-hosted Git service
 - Credentials: unknown
 - Volumes: `gitea_data->/data`, `/etc/timezone->/etc/timezone`, `/etc/localtime->/etc/localtime`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - Open http://localhost:3000 and complete the initial setup; repository data persists in gitea_data.
+  - SSH is exposed on host port 2222 to container port 22. Host timezone files are required on Unix-like hosts; login/database settings are not configured.
   - server mounts a host path (/etc/timezone); review host-data and privilege exposure before use.
   - server mounts a host path (/etc/localtime); review host-data and privilege exposure before use.
 
@@ -740,8 +726,8 @@ Open-source CMS and blogging platform
 - Credentials: `WORDPRESS_DB_USER=wordpress` (configured; insecure demo default), `WORDPRESS_DB_PASSWORD=wordpress` (configured; insecure demo default), `MYSQL_USER=wordpress` (configured; insecure demo default), `MYSQL_PASSWORD=wordpress` (configured; insecure demo default), `MYSQL_RANDOM_ROOT_PASSWORD=1` (configured; insecure demo default)
 - Volumes: `wordpress_data->/var/www/html`, `wp_db->/var/lib/mysql`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - The bundled MySQL service initializes alongside WordPress; allow database startup before completing the installer at http://localhost:8080.
+  - wordpress/wordpress database credentials are demo values. Host port 8080 is shared by multiple templates; change it if occupied.
   - wordpress.WORDPRESS_DB_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
   - wordpress.WORDPRESS_DB_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
   - db.MYSQL_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
@@ -761,8 +747,8 @@ Modern publishing platform for newsletters and content
 - Credentials: `database__connection__user=root` (configured; insecure demo default), `database__connection__password=example` (configured; insecure demo default), `MYSQL_ROOT_PASSWORD=example` (configured; insecure demo default)
 - Volumes: `ghost_data->/var/lib/ghost/content`, `ghost_db->/var/lib/mysql`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - The bundled MySQL service is configured with database ghost and root password example; allow it to initialize before opening http://localhost:2368.
+  - The Ghost database credentials and URL are demo/local values. Production mail, HTTPS, and admin setup are not configured.
   - ghost.database__connection__user is a literal demo credential from templates.yaml; replace it before non-demo use.
   - ghost.database__connection__password is a literal demo credential from templates.yaml; replace it before non-demo use.
   - db.MYSQL_ROOT_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
@@ -780,8 +766,8 @@ Privacy-friendly web analytics platform
 - Credentials: `MATOMO_DATABASE_USERNAME=matomo` (configured; insecure demo default), `MATOMO_DATABASE_PASSWORD=matomo` (configured; insecure demo default), `MYSQL_USER=matomo` (configured; insecure demo default), `MYSQL_PASSWORD=matomo` (configured; insecure demo default), `MYSQL_ROOT_PASSWORD=root` (configured; insecure demo default)
 - Volumes: `matomo_data->/var/www/html`, `matomo_db->/var/lib/mysql`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - The bundled MySQL service initializes database matomo; complete the Matomo installer at http://localhost:8080 after the database is ready.
+  - Matomo database credentials are demo values. Host port 8080 is shared by multiple templates and may need remapping.
   - matomo.MATOMO_DATABASE_USERNAME is a literal demo credential from templates.yaml; replace it before non-demo use.
   - matomo.MATOMO_DATABASE_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
   - db.MYSQL_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
@@ -801,8 +787,8 @@ Self-hosted personal finance manager
 - Credentials: `APP_KEY=SomeRandomStringOf32CharsExactly` (configured; insecure demo default), `DB_USERNAME=firefly` (configured; insecure demo default), `DB_PASSWORD=firefly_pass` (configured; insecure demo default), `POSTGRES_USER=firefly` (configured; insecure demo default), `POSTGRES_PASSWORD=firefly_pass` (configured; insecure demo default)
 - Volumes: `firefly_upload->/var/www/html/storage/upload`, `firefly_db->/var/lib/postgresql/data`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - The bundled PostgreSQL service initializes database firefly; the application may need the database to be ready before first access at http://localhost:8080.
+  - APP_KEY and database credentials are literal demo values. Replace them before use; host port 8080 is commonly occupied.
   - firefly.APP_KEY is a literal demo credential from templates.yaml; replace it before non-demo use.
   - firefly.DB_USERNAME is a literal demo credential from templates.yaml; replace it before non-demo use.
   - firefly.DB_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
@@ -822,8 +808,8 @@ VS Code in the browser
 - Credentials: `PASSWORD=password` (configured; insecure demo default), `SUDO_PASSWORD=password` (configured; insecure demo default)
 - Volumes: `code_server_config->/config`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - Open http://localhost:8443; the workspace persists under code_server_config/config/workspace.
+  - PASSWORD and SUDO_PASSWORD are both password and are demo credentials. PUID/PGID are set to 1000; adjust for host filesystem ownership if needed.
   - code-server.PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
   - code-server.SUDO_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
 
@@ -840,8 +826,8 @@ TV show download automation and library manager
 - Credentials: unknown
 - Volumes: `sonarr_config->/config`, `/path/to/data->/data`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - Replace /path/to/data with the host media/download tree before starting; it is mounted at /data.
+  - Open http://localhost:8989 and complete application setup. No login is configured in Compose; PUID/PGID are 1000.
   - sonarr mounts a host path (/path/to/data); review host-data and privilege exposure before use.
 
 ### Radarr
@@ -857,8 +843,8 @@ Movie download automation and library manager
 - Credentials: unknown
 - Volumes: `radarr_config->/config`, `/path/to/data->/data`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - Replace /path/to/data with the host media/download tree before starting; it is mounted at /data.
+  - Open http://localhost:7878 and complete application setup. No login is configured in Compose; PUID/PGID are 1000.
   - radarr mounts a host path (/path/to/data); review host-data and privilege exposure before use.
 
 ### Prowlarr
@@ -874,9 +860,8 @@ Centralized indexer manager for media automation
 - Credentials: unknown
 - Volumes: `prowlarr_config->/config`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - Open http://localhost:9696 and add indexers and application connections during first-run setup.
+  - No credentials or external download services are configured; PUID/PGID are 1000 and the required downstream services are unknown.
 
 ### Navidrome
 
@@ -891,8 +876,8 @@ Open-source music server and streamer
 - Credentials: unknown
 - Volumes: `navidrome_data->/data`, `/path/to/music->/music`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - Replace /path/to/music with the host music directory before starting; it is mounted read/write at /music.
+  - Open http://localhost:4533 and create the first account. ND_SCANSCHEDULE is 1h; host file permissions may require matching UID/GID configuration.
   - navidrome mounts a host path (/path/to/music); review host-data and privilege exposure before use.
 
 ### PhotoPrism
@@ -902,14 +887,14 @@ AI-powered photo management application
 - Image: `photoprism/photoprism:latest`
 - Container name: `photoprism`
 - Documentation: https://photoprism.app
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `unknown`; runtime test: `unknown`
 - Ports: 2342->2342/tcp
 - Environment: `PHOTOPRISM_ADMIN_PASSWORD=admin` (photoprism), `PHOTOPRISM_DATABASE_DRIVER=mysql` (photoprism), `PHOTOPRISM_DATABASE_SERVER=db:4001` (photoprism), `PHOTOPRISM_DATABASE_NAME=photoprism` (photoprism), `PHOTOPRISM_DATABASE_USER=photoprism` (photoprism), `PHOTOPRISM_DATABASE_PASSWORD=photoprism` (photoprism), `MYSQL_ROOT_PASSWORD=root` (db), `MYSQL_DATABASE=photoprism` (db), `MYSQL_USER=photoprism` (db), `MYSQL_PASSWORD=photoprism` (db)
 - Credentials: `PHOTOPRISM_ADMIN_PASSWORD=admin` (configured; insecure demo default), `PHOTOPRISM_DATABASE_USER=photoprism` (configured; insecure demo default), `PHOTOPRISM_DATABASE_PASSWORD=photoprism` (configured; insecure demo default), `MYSQL_ROOT_PASSWORD=root` (configured; insecure demo default), `MYSQL_USER=photoprism` (configured; insecure demo default), `MYSQL_PASSWORD=photoprism` (configured; insecure demo default)
 - Volumes: `photoprism_data->/photoprism/storage`, `/path/to/photos->/photoprism/originals`, `photoprism_db->/var/lib/mysql`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - Known blocker: PHOTOPRISM_DATABASE_SERVER is set to db:4001, while the bundled MariaDB service exposes its normal container port; database connectivity is therefore expected to fail as written.
+  - Admin password and database credentials are demo values. Replace /path/to/photos with the host originals directory before use.
   - photoprism.PHOTOPRISM_ADMIN_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
   - photoprism.PHOTOPRISM_DATABASE_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
   - photoprism.PHOTOPRISM_DATABASE_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
@@ -931,8 +916,8 @@ Self-hosted wiki and documentation platform
 - Credentials: `DB_USER=bookstack` (configured; insecure demo default), `DB_PASS=bookstack` (configured; insecure demo default), `MYSQL_ROOT_PASSWORD=root` (configured; insecure demo default), `MYSQL_USER=bookstack` (configured; insecure demo default), `MYSQL_PASSWORD=bookstack` (configured; insecure demo default)
 - Volumes: `bookstack_data->/config`, `bookstack_db->/var/lib/mysql`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - The bundled MariaDB service initializes database bookstack; wait for it before opening http://localhost:6875.
+  - BookStack and database credentials are demo values. APP_URL is fixed to localhost:6875; host port 6875 must be reachable from clients.
   - bookstack.DB_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
   - bookstack.DB_PASS is a literal demo credential from templates.yaml; replace it before non-demo use.
   - db.MYSQL_ROOT_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
@@ -952,9 +937,8 @@ Java Edition Minecraft game server
 - Credentials: unknown
 - Volumes: `minecraft_data->/data`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - EULA=TRUE accepts the Minecraft EULA and the server initializes its world in minecraft_data on first run.
+  - Open the game port at host 25565. TYPE=VANILLA, VERSION=LATEST, and MEMORY=2G are configured; player access/OP credentials are not configured.
 
 ### Traefik
 
@@ -969,8 +953,8 @@ Cloud-native reverse proxy and load balancer
 - Credentials: unknown
 - Volumes: `/var/run/docker.sock->/var/run/docker.sock`, `traefik_config->/etc/traefik`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - The Docker socket is mounted read/write and no dynamic routes or provider labels are defined in this Compose record; useful routing configuration is missing.
+  - Ports 80, 443, and the dashboard port 8080 are exposed. TLS certificates, dashboard authentication, and routing rules are unknown.
   - traefik mounts a host path (/var/run/docker.sock); review host-data and privilege exposure before use.
 
 ### Netdata
@@ -986,8 +970,8 @@ Real-time server monitoring and dashboards
 - Credentials: unknown
 - Volumes: `/etc/passwd->/host/etc/passwd`, `/etc/group->/host/etc/group`, `/proc->/host/proc`, `/sys->/host/sys`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - Open http://localhost:19999. Host proc/sys, passwd, and group trees are mounted read-only for host monitoring.
+  - SYS_PTRACE and apparmor:unconfined are requested. The host paths and elevated monitoring permissions require review; no login is configured.
   - netdata mounts a host path (/etc/passwd); review host-data and privilege exposure before use.
   - netdata mounts a host path (/etc/group); review host-data and privilege exposure before use.
   - netdata mounts a host path (/proc); review host-data and privilege exposure before use.
@@ -1006,9 +990,8 @@ Lightweight self-hosted Git service
 - Credentials: unknown
 - Volumes: `forgejo_data->/data`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - Open http://localhost:3000 and complete initial setup; repository data persists in forgejo_data.
+  - SSH is exposed on host port 2222. No database or credentials are configured in Compose; first-run setup is expected.
 
 ### Syncthing
 
@@ -1023,9 +1006,8 @@ Continuous peer-to-peer file synchronization
 - Credentials: unknown
 - Volumes: `syncthing_data->/var/syncthing`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - Open http://localhost:8384 and configure folders/devices; synchronization data persists in syncthing_data.
+  - Host port 22000 is the sync endpoint. No device credentials or host data directories are configured, so peer setup is unknown.
 
 ### File Browser
 
@@ -1040,9 +1022,8 @@ Web-based file management interface
 - Credentials: unknown
 - Volumes: `filebrowser_data->/srv`, `filebrowser_database->/database`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - The /srv content and /database state persist in named volumes; populate or replace the storage strategy before use.
+  - Open http://localhost:8080. No credentials are configured in Compose; the initial login is image-dependent and unknown.
 
 ### Paperless-ngx
 
@@ -1057,8 +1038,8 @@ Document management with OCR and full-text search
 - Credentials: `POSTGRES_USER=paperless` (configured; insecure demo default), `POSTGRES_PASSWORD=paperless` (configured; insecure demo default)
 - Volumes: `paperless_data->/usr/src/paperless/data`, `paperless_media->/usr/src/paperless/media`, `paperless_db->/var/lib/postgresql/data`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - The Compose record includes Redis broker and PostgreSQL db services; wait for both before opening http://localhost:8000.
+  - The database password is a demo value and no Paperless admin credentials or secret key are configured. Consume/import directories are not mounted, so document ingestion paths are unknown.
   - db.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
   - db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
 
@@ -1075,9 +1056,8 @@ Self-hosted PDF editing and conversion toolkit
 - Credentials: unknown
 - Volumes: `stirling_data->/configs`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - Open http://localhost:8080; application configuration persists in stirling_data mounted at /configs.
+  - No login or credentials are configured. Host port 8080 is shared by several templates and may need remapping.
 
 ### Mealie
 
@@ -1092,9 +1072,8 @@ Self-hosted recipe manager and meal planner
 - Credentials: unknown
 - Volumes: `mealie_data->/app/data`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - Open http://localhost:9000 and complete first-run account setup; data persists in mealie_data.
+  - ALLOW_SIGNUP=false means account creation is restricted after initial setup. No initial credentials are supplied; exact bootstrap behavior is unknown.
 
 ### Vikunja
 
@@ -1109,9 +1088,8 @@ Open-source task and project management platform
 - Credentials: unknown
 - Volumes: `vikunja_data->/app/vikunja/files`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - Open http://localhost:3456 and create the first account; files persist in vikunja_data.
+  - VIKUNJA_SERVICE_PUBLICURL is fixed to localhost:3456. No database, login, or mail settings are configured; those requirements are unknown.
 
 ### Memos
 
@@ -1126,9 +1104,8 @@ Fast self-hosted note-taking and knowledge capture
 - Credentials: unknown
 - Volumes: `memos_data->/var/opt/memos`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - Open http://localhost:5230 and complete first-run account setup; data persists in memos_data.
+  - No credentials or external database are configured. Host port 5230 is the only declared access path.
 
 ### SearXNG
 
@@ -1143,9 +1120,8 @@ Privacy-respecting metasearch engine
 - Credentials: unknown
 - Volumes: `searxng_config->/etc/searxng`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - The service mounts the named searxng_config volume at /etc/searxng; usable settings and secret key are not supplied by this record.
+  - Open http://localhost:8080. Host port 8080 is shared by many templates; authentication and production-safe settings are unknown.
 
 ### ntfy
 
@@ -1160,9 +1136,8 @@ Simple self-hosted push notification service
 - Credentials: unknown
 - Volumes: `ntfy_cache->/var/cache/ntfy`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - The command is serve and the cache persists in ntfy_cache; open http://localhost:8080 to inspect the service.
+  - No auth configuration, topic policy, or persistent message database is supplied. Host port 8080 may be occupied.
 
 ### Gotify
 
@@ -1177,9 +1152,8 @@ Self-hosted real-time push notification server
 - Credentials: unknown
 - Volumes: `gotify_data->/app/data`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - Open http://localhost:8080; application state persists in gotify_data.
+  - No users, tokens, or authentication settings are configured in Compose. Host port 8080 may be occupied; initial login behavior is unknown.
 
 ### Audiobookshelf
 
@@ -1194,8 +1168,8 @@ Self-hosted audiobook and podcast server
 - Credentials: unknown
 - Volumes: `audiobookshelf_config->/config`, `audiobookshelf_metadata->/metadata`, `/path/to/audiobooks->/audiobooks`, `/path/to/podcasts->/podcasts`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - Replace /path/to/audiobooks and /path/to/podcasts with host directories before starting; both are mounted into the container.
+  - Open http://localhost:8080 and complete first-run account setup. Config and metadata use named volumes; host port 8080 may conflict.
   - audiobookshelf mounts a host path (/path/to/audiobooks); review host-data and privilege exposure before use.
   - audiobookshelf mounts a host path (/path/to/podcasts); review host-data and privilege exposure before use.
 
@@ -1212,8 +1186,8 @@ Web-based e-book library manager and reader
 - Credentials: unknown
 - Volumes: `calibre_config->/config`, `/path/to/books->/books`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - Replace /path/to/books with the host library directory before starting; it is mounted at /books.
+  - Open http://localhost:8083 and point the application at the library database. No credentials are configured; PUID/PGID are 1000.
   - calibre-web mounts a host path (/path/to/books); review host-data and privilege exposure before use.
 
 ### Jellyseerr
@@ -1229,9 +1203,8 @@ Media request and discovery tool for Jellyfin and Plex
 - Credentials: unknown
 - Volumes: `jellyseerr_config->/app/config`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - Open http://localhost:5055 and connect it to a Jellyfin or Plex server during first-run setup; neither dependency is included here.
+  - No login or media-server credentials are configured. The required external server URL and account are unknown.
 
 ### qBittorrent
 
@@ -1246,8 +1219,8 @@ Open-source BitTorrent client with web interface
 - Credentials: unknown
 - Volumes: `qbittorrent_config->/config`, `/path/to/data->/data`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - Replace /path/to/data with the host download directory before starting; it is mounted at /data.
+  - Open http://localhost:8080. WEBUI_PORT=8080 and PUID/PGID=1000 are configured; initial Web UI credentials are not supplied and are image-dependent.
   - qbittorrent mounts a host path (/path/to/data); review host-data and privilege exposure before use.
 
 ### SABnzbd
@@ -1263,8 +1236,8 @@ Usenet download client with web interface
 - Credentials: unknown
 - Volumes: `sabnzbd_config->/config`, `/path/to/data->/data`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - Replace /path/to/data with the host download directory before starting; it is mounted at /data.
+  - Open http://localhost:8080 and configure a Usenet server during setup. No server credentials are present; host port 8080 may conflict.
   - sabnzbd mounts a host path (/path/to/data); review host-data and privilege exposure before use.
 
 ### Homebridge
@@ -1280,9 +1253,8 @@ HomeKit bridge for smart home devices
 - Credentials: unknown
 - Volumes: `homebridge_data->/homebridge`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - Open http://localhost:8581 and complete the first-run Homebridge setup; state persists in homebridge_data.
+  - No plugin, pairing, or login credentials are configured. Device discovery and host networking requirements are unknown.
 
 ### Eclipse Mosquitto
 
@@ -1297,9 +1269,8 @@ Lightweight MQTT message broker
 - Credentials: unknown
 - Volumes: `mosquitto_data->/mosquitto/data`, `mosquitto_config->/mosquitto/config`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - The config volume is mounted at /mosquitto/config but no mosquitto.conf is supplied; create/configure it before relying on broker behavior.
+  - Host port 1883 is exposed without credentials in Compose. Authentication, persistence settings, and ACLs are unknown.
 
 ### Zigbee2MQTT
 
@@ -1308,15 +1279,14 @@ Zigbee to MQTT bridge for smart home devices
 - Image: `koenkk/zigbee2mqtt:latest`
 - Container name: `zigbee2mqtt`
 - Documentation: https://www.zigbee2mqtt.io
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `unknown`; runtime test: `unknown`
 - Ports: 8080->8080/tcp
 - Environment: `TZ=UTC` (zigbee2mqtt)
 - Credentials: unknown
 - Volumes: `zigbee2mqtt_data->/app/data`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - Known missing dependencies: no MQTT broker service or broker configuration is included; provide a reachable broker before first run.
+  - Known host dependency: no Zigbee coordinator device is mapped. Configure the adapter path and /app/data settings before use; login behavior is unknown.
 
 ### MinIO
 
@@ -1331,8 +1301,8 @@ S3-compatible object storage server
 - Credentials: `MINIO_ROOT_USER=minioadmin` (configured; insecure demo default), `MINIO_ROOT_PASSWORD=minioadmin` (configured; insecure demo default)
 - Volumes: `minio_data->/data`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - The server stores objects in minio_data and exposes the API at http://localhost:9000 plus the console at http://localhost:9001.
+  - MINIO_ROOT_USER and MINIO_ROOT_PASSWORD are both minioadmin demo credentials. Replace them before use; ports 9000/9001 may conflict.
   - minio.MINIO_ROOT_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
   - minio.MINIO_ROOT_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
 
@@ -1349,8 +1319,8 @@ Reliable open-source message broker with management UI
 - Credentials: `RABBITMQ_DEFAULT_USER=rabbitmq` (configured; insecure demo default), `RABBITMQ_DEFAULT_PASS=rabbitmq` (configured; insecure demo default)
 - Volumes: `rabbitmq_data->/var/lib/rabbitmq`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - The management UI is available at http://localhost:15672 and AMQP at host port 5672; state persists in rabbitmq_data.
+  - rabbitmq/rabbitmq are demo credentials configured by the template. Change them before exposing the broker.
   - rabbitmq.RABBITMQ_DEFAULT_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
   - rabbitmq.RABBITMQ_DEFAULT_PASS is a literal demo credential from templates.yaml; replace it before non-demo use.
 
@@ -1367,9 +1337,8 @@ Self-hosted web interface for local and remote AI models
 - Credentials: unknown
 - Volumes: `open_webui_data->/app/backend/data`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - Open http://localhost:3000 and complete first-run account setup; data persists in open_webui_data.
+  - No model backend is connected by Compose. Ollama or another compatible endpoint must be configured separately; login credentials are not preconfigured.
 
 ### Ollama
 
@@ -1384,9 +1353,8 @@ Local large language model runtime
 - Credentials: unknown
 - Volumes: `ollama_data->/root/.ollama`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - The model store persists in ollama_data; pull a model after startup before expecting inference responses.
+  - The API is exposed on host port 11434 with no authentication configured. GPU/device access is not declared, so acceleration is unknown.
 
 ### Headscale
 
@@ -1395,15 +1363,14 @@ Open-source self-hosted control server for Tailscale clients
 - Image: `headscale/headscale:latest`
 - Container name: `headscale`
 - Documentation: https://headscale.net
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `unknown`; runtime test: `unknown`
 - Ports: 8080->8080/tcp
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `headscale_config->/etc/headscale`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
-  - No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified.
+  - Known blocker: only an empty named /etc/headscale volume is mounted; no headscale config file is supplied, so `serve` is expected to fail or be unusable until configuration is added.
+  - Open host port 8080 only after a valid config is installed. Server URL, database, keys, and client login/bootstrap details are unknown.
 
 ### Duplicati
 
@@ -1418,7 +1385,7 @@ Encrypted, incremental backup client with web interface
 - Credentials: unknown
 - Volumes: `duplicati_config->/config`, `/path/to/backups->/backups`, `/path/to/source->/source`
 - Setup notes:
-  - Use in a disposable test environment; version1.md describes these tools as testing/development software.
-  - Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.
+  - Replace /path/to/backups and /path/to/source with real host directories before creating a backup job.
+  - Open http://localhost:8200 and configure a destination and encryption passphrase during first run. No credentials are configured; PUID/PGID are 1000.
   - duplicati mounts a host path (/path/to/backups); review host-data and privilege exposure before use.
   - duplicati mounts a host path (/path/to/source); review host-data and privilege exposure before use.

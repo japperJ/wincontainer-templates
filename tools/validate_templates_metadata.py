@@ -24,6 +24,78 @@ UNKNOWN = "unknown"
 COMMON_WEB_PORTS = {80, 443, 8080, 8081, 8082, 8083, 8084, 8085, 8086, 8123, 1880, 3000, 3001, 3456, 4533, 5055, 5230, 5678, 6875, 8000, 8088, 8096, 8200, 8443, 8581, 8989, 9000, 9090, 9696, 19999, 2342, 2368, 32400}
 
 
+# Curated from the Compose records in templates.yaml and the repository research
+# table. Keep claims local to this catalog; upstream behavior is unknown unless
+# the Compose record makes it explicit.
+CURATED_SETUP = {
+    "Nginx": ["First run serves the image default site at http://localhost:8080; no host content is mounted.", "No login or credential is configured; application-specific access control is unknown."],
+    "Apache HTTP Server": ["First run serves the image default site at http://localhost:8080; no host content is mounted.", "No login or credential is configured; application-specific access control is unknown."],
+    "Caddy": ["Create ./Caddyfile before starting; the host file is mounted at /etc/caddy/Caddyfile.", "Host port 8080 is shared by several templates; change the mapping if it is occupied. HTTPS and certificates are unknown until the Caddyfile is supplied."],
+    "PostgreSQL": ["The container initializes a PostgreSQL cluster in the pg_data volume on first run.", "Connect on host port 5432; the configured password is postgres and is a demo value. Database name and user are not configured here, so their defaults are unknown."],
+    "MySQL": ["The container initializes database app in the mysql_data volume on first run.", "Root password is root and is a demo value; host port 3306 is exposed. No application user is configured."],
+    "MariaDB": ["The container initializes database app in the mariadb_data volume on first run.", "Root password is root and is a demo value; host port 3307 maps to container port 3306. No application user is configured."],
+    "Redis": ["Redis starts without a configured password or persistent volume; data is not declared durable by this Compose record.", "Connect on host port 6379. Authentication and a production persistence policy are unknown."],
+    "MongoDB": ["The container initializes the admin user in the mongo_data volume on first run.", "Use admin/password from the Compose record on host port 27017; both are demo credentials."],
+    "Portainer": ["First run opens the Portainer UI on http://localhost:9000 and requires creating the initial administrator account; credentials are not preconfigured.", "The Docker socket is mounted read/write, granting control over the host Docker engine; review this before use."],
+    "Watchtower": ["This template has no published UI or port and watches the Docker engine through the mounted socket.", "The Docker socket is mounted read/write; update scope, schedules, and registry credentials are not configured and are unknown."],
+    "Dozzle": ["Open the log viewer at http://localhost:8081; no application login is configured in Compose.", "The Docker socket is mounted read/write so container logs are exposed; review host access before use."],
+    "Home Assistant": ["Create or allow ./config to be used as /config; first run creates the Home Assistant onboarding state there.", "Complete onboarding in the UI at http://localhost:8123. No credentials are preconfigured; the host network/discovery requirements are unknown."],
+    "n8n": ["Open http://localhost:5678; workflow data is stored in the n8n_data volume.", "N8N_HOST and N8N_PORT are set for localhost:5678, but no authentication or encryption key is configured; login behavior is unknown."],
+    "Node-RED": ["Open http://localhost:1880; flows and settings persist in the nodered_data volume.", "No admin authentication is configured in Compose; secure the editor before exposing it."],
+    "Homer": ["Provide the Homer configuration under ./config, mounted as /www/assets; the directory must contain the expected site assets for a useful first run.", "Open http://localhost:8082. No login is configured; host port 8082 may be occupied by another template."],
+    "Heimdall": ["Open http://localhost:8083 and complete the application setup in the persistent heimdall_config volume.", "No credentials are configured in Compose; first-run login behavior is image-dependent and unknown."],
+    "Jellyfin": ["Replace /path/to/media with the host media directory before starting; it is mounted at /media.", "Open http://localhost:8096 and complete the first-run server wizard. No credentials are preconfigured; media permissions are host-dependent."],
+    "Plex": ["Replace /path/to/media with the host media directory before starting; it is mounted at /data.", "Open http://localhost:32400. The Compose record sets TZ=UTC but provides no claim token or login; Plex account/setup requirements are unknown here."],
+    "Grafana": ["Open http://localhost:3000 and complete or confirm the first-run administrator setup; Grafana data persists in grafana_data.", "No credentials are configured in Compose, so the initial login is image-default/unknown rather than a catalog-provided value."],
+    "Prometheus": ["Create ./prometheus.yml before starting; it is mounted as /etc/prometheus/prometheus.yml and is required for the intended scrape configuration.", "Open http://localhost:9090. No authentication is configured; host port 9090 is a direct monitoring endpoint."],
+    "Uptime Kuma": ["Open http://localhost:3001 and create the first administrator account; data persists in uptime_kuma_data.", "No credentials are preconfigured. Host port 3001 may conflict with another local service."],
+    "Nextcloud": ["Known blocker: the Compose record references database host db but does not define a db service, so first-run installation cannot complete as written.", "The configured nextcloud/nextcloud database credentials are demo values. Add and configure a compatible database service before use; exact database setup is otherwise unknown."],
+    "Vaultwarden": ["Open http://localhost:8084; data persists in vaultwarden_data.", "SIGNUPS_ALLOWED=true enables open account registration in this template. No admin token or initial login is configured; change this before exposing the service."],
+    "Pi-hole": ["First run exposes the web UI at http://localhost:8085 and stores configuration in pihole_config.", "WEBPASSWORD=admin is a demo credential. Host ports 53/tcp and 53/udp must be free and can conflict with the host DNS service or AdGuard Home."],
+    "AdGuard Home": ["Known first-run step: open http://localhost:8086 and complete the setup wizard; no configuration file or credentials are supplied.", "Host ports 53/tcp and 53/udp must be free. The initial wizard may change the UI/DNS bindings; exact post-setup ports and login are unknown."],
+    "Gitea": ["Open http://localhost:3000 and complete the initial setup; repository data persists in gitea_data.", "SSH is exposed on host port 2222 to container port 22. Host timezone files are required on Unix-like hosts; login/database settings are not configured."],
+    "WordPress": ["The bundled MySQL service initializes alongside WordPress; allow database startup before completing the installer at http://localhost:8080.", "wordpress/wordpress database credentials are demo values. Host port 8080 is shared by multiple templates; change it if occupied."],
+    "Ghost": ["The bundled MySQL service is configured with database ghost and root password example; allow it to initialize before opening http://localhost:2368.", "The Ghost database credentials and URL are demo/local values. Production mail, HTTPS, and admin setup are not configured."],
+    "Matomo": ["The bundled MySQL service initializes database matomo; complete the Matomo installer at http://localhost:8080 after the database is ready.", "Matomo database credentials are demo values. Host port 8080 is shared by multiple templates and may need remapping."],
+    "Firefly III": ["The bundled PostgreSQL service initializes database firefly; the application may need the database to be ready before first access at http://localhost:8080.", "APP_KEY and database credentials are literal demo values. Replace them before use; host port 8080 is commonly occupied."],
+    "Code-Server": ["Open http://localhost:8443; the workspace persists under code_server_config/config/workspace.", "PASSWORD and SUDO_PASSWORD are both password and are demo credentials. PUID/PGID are set to 1000; adjust for host filesystem ownership if needed."],
+    "Sonarr": ["Replace /path/to/data with the host media/download tree before starting; it is mounted at /data.", "Open http://localhost:8989 and complete application setup. No login is configured in Compose; PUID/PGID are 1000."],
+    "Radarr": ["Replace /path/to/data with the host media/download tree before starting; it is mounted at /data.", "Open http://localhost:7878 and complete application setup. No login is configured in Compose; PUID/PGID are 1000."],
+    "Prowlarr": ["Open http://localhost:9696 and add indexers and application connections during first-run setup.", "No credentials or external download services are configured; PUID/PGID are 1000 and the required downstream services are unknown."],
+    "Navidrome": ["Replace /path/to/music with the host music directory before starting; it is mounted read/write at /music.", "Open http://localhost:4533 and create the first account. ND_SCANSCHEDULE is 1h; host file permissions may require matching UID/GID configuration."],
+    "PhotoPrism": ["Known blocker: PHOTOPRISM_DATABASE_SERVER is set to db:4001, while the bundled MariaDB service exposes its normal container port; database connectivity is therefore expected to fail as written.", "Admin password and database credentials are demo values. Replace /path/to/photos with the host originals directory before use."],
+    "BookStack": ["The bundled MariaDB service initializes database bookstack; wait for it before opening http://localhost:6875.", "BookStack and database credentials are demo values. APP_URL is fixed to localhost:6875; host port 6875 must be reachable from clients."],
+    "Minecraft Server": ["EULA=TRUE accepts the Minecraft EULA and the server initializes its world in minecraft_data on first run.", "Open the game port at host 25565. TYPE=VANILLA, VERSION=LATEST, and MEMORY=2G are configured; player access/OP credentials are not configured."],
+    "Traefik": ["The Docker socket is mounted read/write and no dynamic routes or provider labels are defined in this Compose record; useful routing configuration is missing.", "Ports 80, 443, and the dashboard port 8080 are exposed. TLS certificates, dashboard authentication, and routing rules are unknown."],
+    "Netdata": ["Open http://localhost:19999. Host proc/sys, passwd, and group trees are mounted read-only for host monitoring.", "SYS_PTRACE and apparmor:unconfined are requested. The host paths and elevated monitoring permissions require review; no login is configured."],
+    "Forgejo": ["Open http://localhost:3000 and complete initial setup; repository data persists in forgejo_data.", "SSH is exposed on host port 2222. No database or credentials are configured in Compose; first-run setup is expected."],
+    "Syncthing": ["Open http://localhost:8384 and configure folders/devices; synchronization data persists in syncthing_data.", "Host port 22000 is the sync endpoint. No device credentials or host data directories are configured, so peer setup is unknown."],
+    "File Browser": ["The /srv content and /database state persist in named volumes; populate or replace the storage strategy before use.", "Open http://localhost:8080. No credentials are configured in Compose; the initial login is image-dependent and unknown."],
+    "Paperless-ngx": ["The Compose record includes Redis broker and PostgreSQL db services; wait for both before opening http://localhost:8000.", "The database password is a demo value and no Paperless admin credentials or secret key are configured. Consume/import directories are not mounted, so document ingestion paths are unknown."],
+    "Stirling-PDF": ["Open http://localhost:8080; application configuration persists in stirling_data mounted at /configs.", "No login or credentials are configured. Host port 8080 is shared by several templates and may need remapping."],
+    "Mealie": ["Open http://localhost:9000 and complete first-run account setup; data persists in mealie_data.", "ALLOW_SIGNUP=false means account creation is restricted after initial setup. No initial credentials are supplied; exact bootstrap behavior is unknown."],
+    "Vikunja": ["Open http://localhost:3456 and create the first account; files persist in vikunja_data.", "VIKUNJA_SERVICE_PUBLICURL is fixed to localhost:3456. No database, login, or mail settings are configured; those requirements are unknown."],
+    "Memos": ["Open http://localhost:5230 and complete first-run account setup; data persists in memos_data.", "No credentials or external database are configured. Host port 5230 is the only declared access path."],
+    "SearXNG": ["The service mounts the named searxng_config volume at /etc/searxng; usable settings and secret key are not supplied by this record.", "Open http://localhost:8080. Host port 8080 is shared by many templates; authentication and production-safe settings are unknown."],
+    "ntfy": ["The command is serve and the cache persists in ntfy_cache; open http://localhost:8080 to inspect the service.", "No auth configuration, topic policy, or persistent message database is supplied. Host port 8080 may be occupied."],
+    "Gotify": ["Open http://localhost:8080; application state persists in gotify_data.", "No users, tokens, or authentication settings are configured in Compose. Host port 8080 may be occupied; initial login behavior is unknown."],
+    "Audiobookshelf": ["Replace /path/to/audiobooks and /path/to/podcasts with host directories before starting; both are mounted into the container.", "Open http://localhost:8080 and complete first-run account setup. Config and metadata use named volumes; host port 8080 may conflict."],
+    "Calibre-Web": ["Replace /path/to/books with the host library directory before starting; it is mounted at /books.", "Open http://localhost:8083 and point the application at the library database. No credentials are configured; PUID/PGID are 1000."],
+    "Jellyseerr": ["Open http://localhost:5055 and connect it to a Jellyfin or Plex server during first-run setup; neither dependency is included here.", "No login or media-server credentials are configured. The required external server URL and account are unknown."],
+    "qBittorrent": ["Replace /path/to/data with the host download directory before starting; it is mounted at /data.", "Open http://localhost:8080. WEBUI_PORT=8080 and PUID/PGID=1000 are configured; initial Web UI credentials are not supplied and are image-dependent."],
+    "SABnzbd": ["Replace /path/to/data with the host download directory before starting; it is mounted at /data.", "Open http://localhost:8080 and configure a Usenet server during setup. No server credentials are present; host port 8080 may conflict."],
+    "Homebridge": ["Open http://localhost:8581 and complete the first-run Homebridge setup; state persists in homebridge_data.", "No plugin, pairing, or login credentials are configured. Device discovery and host networking requirements are unknown."],
+    "Eclipse Mosquitto": ["The config volume is mounted at /mosquitto/config but no mosquitto.conf is supplied; create/configure it before relying on broker behavior.", "Host port 1883 is exposed without credentials in Compose. Authentication, persistence settings, and ACLs are unknown."],
+    "Zigbee2MQTT": ["Known missing dependencies: no MQTT broker service or broker configuration is included; provide a reachable broker before first run.", "Known host dependency: no Zigbee coordinator device is mapped. Configure the adapter path and /app/data settings before use; login behavior is unknown."],
+    "MinIO": ["The server stores objects in minio_data and exposes the API at http://localhost:9000 plus the console at http://localhost:9001.", "MINIO_ROOT_USER and MINIO_ROOT_PASSWORD are both minioadmin demo credentials. Replace them before use; ports 9000/9001 may conflict."],
+    "RabbitMQ": ["The management UI is available at http://localhost:15672 and AMQP at host port 5672; state persists in rabbitmq_data.", "rabbitmq/rabbitmq are demo credentials configured by the template. Change them before exposing the broker."],
+    "Open WebUI": ["Open http://localhost:3000 and complete first-run account setup; data persists in open_webui_data.", "No model backend is connected by Compose. Ollama or another compatible endpoint must be configured separately; login credentials are not preconfigured."],
+    "Ollama": ["The model store persists in ollama_data; pull a model after startup before expecting inference responses.", "The API is exposed on host port 11434 with no authentication configured. GPU/device access is not declared, so acceleration is unknown."],
+    "Headscale": ["Known blocker: only an empty named /etc/headscale volume is mounted; no headscale config file is supplied, so `serve` is expected to fail or be unusable until configuration is added.", "Open host port 8080 only after a valid config is installed. Server URL, database, keys, and client login/bootstrap details are unknown."],
+    "Duplicati": ["Replace /path/to/backups and /path/to/source with real host directories before creating a backup job.", "Open http://localhost:8200 and configure a destination and encryption passphrase during first run. No credentials are configured; PUID/PGID are 1000."],
+}
+
+
 def scalar(value: str):
     value = value.strip()
     if not value:
@@ -130,8 +202,10 @@ def metadata_for(template: dict) -> dict:
                 volumes.append({"service": service, "source": str(raw), "target": UNKNOWN, "read_only": False})
     if not credentials:
         credentials = [{"service": UNKNOWN, "name": UNKNOWN, "value": UNKNOWN, "provenance": "unknown", "insecure_demo_default": False}]
-    if not warnings:
-        warnings = ["No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."]
+    notes = CURATED_SETUP.get(template["name"])
+    if notes is None:
+        raise ValueError(f"missing curated setup notes for {template['name']}")
+    status = "unknown" if template["name"] in {"Nextcloud", "PhotoPrism", "Zigbee2MQTT", "Headscale"} else "partially_verified"
     return {
         "name": template["name"],
         "image": template["image"],
@@ -143,13 +217,9 @@ def metadata_for(template: dict) -> dict:
         "environment": env or [{"service": UNKNOWN, "name": UNKNOWN, "value": UNKNOWN}],
         "credentials": credentials,
         "volumes": volumes or [{"service": UNKNOWN, "source": UNKNOWN, "target": UNKNOWN, "read_only": False}],
-        "setup_notes": [
-            "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
-            "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
-            *warnings,
-        ],
+        "setup_notes": [*notes, *warnings],
         "documentation_urls": [template["website"]],
-        "verification": {"status": "partially_verified", "source": "templates.yaml and version1.md", "runtime_test": UNKNOWN},
+        "verification": {"status": status, "source": "templates.yaml and repository research table", "runtime_test": UNKNOWN},
     }
 
 
