@@ -1,0 +1,4764 @@
+[
+  {
+    "name": "Nginx",
+    "image": "nginx:latest",
+    "category": "Web",
+    "description": "High-performance static web server and reverse proxy",
+    "container_name": "nginx-web",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8080"
+      ],
+      "ports": [
+        {
+          "service": "web",
+          "host": 8080,
+          "container": 80,
+          "protocol": "tcp",
+          "url": "http://localhost:8080"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "unknown",
+        "source": "unknown",
+        "target": "unknown",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://nginx.org"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Apache HTTP Server",
+    "image": "httpd:latest",
+    "category": "Web",
+    "description": "Popular open-source web server",
+    "container_name": "apache-web",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8080"
+      ],
+      "ports": [
+        {
+          "service": "web",
+          "host": 8080,
+          "container": 80,
+          "protocol": "tcp",
+          "url": "http://localhost:8080"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "unknown",
+        "source": "unknown",
+        "target": "unknown",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://httpd.apache.org"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Caddy",
+    "image": "caddy:latest",
+    "category": "Web",
+    "description": "Automatic HTTPS web server",
+    "container_name": "caddy-web",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8080"
+      ],
+      "ports": [
+        {
+          "service": "web",
+          "host": 8080,
+          "container": 80,
+          "protocol": "tcp",
+          "url": "http://localhost:8080"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "web",
+        "source": "./Caddyfile",
+        "target": "/etc/caddy/Caddyfile",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://caddyserver.com"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "PostgreSQL",
+    "image": "postgres:16",
+    "category": "Databases",
+    "description": "Advanced open-source relational database",
+    "container_name": "postgres",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "db",
+          "host": 5432,
+          "container": 5432,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "db",
+        "name": "POSTGRES_PASSWORD",
+        "value": "postgres"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "db",
+        "name": "POSTGRES_PASSWORD",
+        "value": "postgres",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "db",
+        "source": "pg_data",
+        "target": "/var/lib/postgresql/data",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://postgresql.org"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "MySQL",
+    "image": "mysql:8",
+    "category": "Databases",
+    "description": "Popular open-source relational database",
+    "container_name": "mysql",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "db",
+          "host": 3306,
+          "container": 3306,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "db",
+        "name": "MYSQL_ROOT_PASSWORD",
+        "value": "root"
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_DATABASE",
+        "value": "app"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "db",
+        "name": "MYSQL_ROOT_PASSWORD",
+        "value": "root",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "db",
+        "source": "mysql_data",
+        "target": "/var/lib/mysql",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "db.MYSQL_ROOT_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://mysql.com"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "MariaDB",
+    "image": "mariadb:lts",
+    "category": "Databases",
+    "description": "Community-developed MySQL-compatible database",
+    "container_name": "mariadb",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "db",
+          "host": 3307,
+          "container": 3306,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "db",
+        "name": "MYSQL_ROOT_PASSWORD",
+        "value": "root"
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_DATABASE",
+        "value": "app"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "db",
+        "name": "MYSQL_ROOT_PASSWORD",
+        "value": "root",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "db",
+        "source": "mariadb_data",
+        "target": "/var/lib/mysql",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "db.MYSQL_ROOT_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://mariadb.org"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Redis",
+    "image": "redis:latest",
+    "category": "Databases",
+    "description": "In-memory data structure store, cache, and message broker",
+    "container_name": "redis",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "cache",
+          "host": 6379,
+          "container": 6379,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "unknown",
+        "source": "unknown",
+        "target": "unknown",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://redis.io"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "MongoDB",
+    "image": "mongo:7",
+    "category": "Databases",
+    "description": "Document-oriented NoSQL database",
+    "container_name": "mongo",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "db",
+          "host": 27017,
+          "container": 27017,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "db",
+        "name": "MONGO_INITDB_ROOT_USERNAME",
+        "value": "admin"
+      },
+      {
+        "service": "db",
+        "name": "MONGO_INITDB_ROOT_PASSWORD",
+        "value": "password"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "db",
+        "name": "MONGO_INITDB_ROOT_USERNAME",
+        "value": "admin",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "MONGO_INITDB_ROOT_PASSWORD",
+        "value": "password",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "db",
+        "source": "mongo_data",
+        "target": "/data/db",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "db.MONGO_INITDB_ROOT_USERNAME is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.MONGO_INITDB_ROOT_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://mongodb.com"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Portainer",
+    "image": "portainer/portainer-ce:latest",
+    "category": "Management",
+    "description": "Lightweight container management UI",
+    "container_name": "portainer",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:9000"
+      ],
+      "ports": [
+        {
+          "service": "portainer",
+          "host": 9000,
+          "container": 9000,
+          "protocol": "tcp",
+          "url": "http://localhost:9000"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "portainer",
+        "source": "/var/run/docker.sock",
+        "target": "/var/run/docker.sock",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "portainer mounts a host path (/var/run/docker.sock); review host-data and privilege exposure before use."
+    ],
+    "documentation_urls": [
+      "https://portainer.io"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Watchtower",
+    "image": "containrrr/watchtower:latest",
+    "category": "Management",
+    "description": "Automatically update running containers",
+    "container_name": "watchtower",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [],
+      "ports": []
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "watchtower",
+        "source": "/var/run/docker.sock",
+        "target": "/var/run/docker.sock",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "watchtower mounts a host path (/var/run/docker.sock); review host-data and privilege exposure before use."
+    ],
+    "documentation_urls": [
+      "https://containrrr.dev/watchtower"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Dozzle",
+    "image": "amir20/dozzle:latest",
+    "category": "Management",
+    "description": "Realtime log viewer for containers",
+    "container_name": "dozzle",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8081"
+      ],
+      "ports": [
+        {
+          "service": "dozzle",
+          "host": 8081,
+          "container": 8080,
+          "protocol": "tcp",
+          "url": "http://localhost:8081"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "dozzle",
+        "source": "/var/run/docker.sock",
+        "target": "/var/run/docker.sock",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "dozzle mounts a host path (/var/run/docker.sock); review host-data and privilege exposure before use."
+    ],
+    "documentation_urls": [
+      "https://dozzle.dev"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Home Assistant",
+    "image": "ghcr.io/home-assistant/home-assistant:stable",
+    "category": "Home",
+    "description": "Open-source home automation platform",
+    "container_name": "homeassistant",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8123"
+      ],
+      "ports": [
+        {
+          "service": "homeassistant",
+          "host": 8123,
+          "container": 8123,
+          "protocol": "tcp",
+          "url": "http://localhost:8123"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "homeassistant",
+        "source": "./config",
+        "target": "/config",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://home-assistant.io"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "n8n",
+    "image": "n8nio/n8n:latest",
+    "category": "Automation",
+    "description": "Workflow automation with visual editor",
+    "container_name": "n8n",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:5678"
+      ],
+      "ports": [
+        {
+          "service": "n8n",
+          "host": 5678,
+          "container": 5678,
+          "protocol": "tcp",
+          "url": "http://localhost:5678"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "n8n",
+        "name": "N8N_HOST",
+        "value": "localhost"
+      },
+      {
+        "service": "n8n",
+        "name": "N8N_PORT",
+        "value": 5678
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "n8n",
+        "source": "n8n_data",
+        "target": "/home/node/.n8n",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://n8n.io"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Node-RED",
+    "image": "nodered/node-red:latest",
+    "category": "Automation",
+    "description": "Low-code programming for event-driven applications",
+    "container_name": "nodered",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:1880"
+      ],
+      "ports": [
+        {
+          "service": "nodered",
+          "host": 1880,
+          "container": 1880,
+          "protocol": "tcp",
+          "url": "http://localhost:1880"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "nodered",
+        "source": "nodered_data",
+        "target": "/data",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://nodered.org"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Homer",
+    "image": "b4bz/homer:latest",
+    "category": "Dashboard",
+    "description": "Simple static homepage for your server",
+    "container_name": "homer",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8082"
+      ],
+      "ports": [
+        {
+          "service": "homer",
+          "host": 8082,
+          "container": 8080,
+          "protocol": "tcp",
+          "url": "http://localhost:8082"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "homer",
+        "source": "./config",
+        "target": "/www/assets",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://github.com/bastienwirtz/homer"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Heimdall",
+    "image": "linuxserver/heimdall:latest",
+    "category": "Dashboard",
+    "description": "Application dashboard for your homelab",
+    "container_name": "heimdall",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8083"
+      ],
+      "ports": [
+        {
+          "service": "heimdall",
+          "host": 8083,
+          "container": 80,
+          "protocol": "tcp",
+          "url": "http://localhost:8083"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "heimdall",
+        "source": "heimdall_config",
+        "target": "/config",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://heimdall.site"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Jellyfin",
+    "image": "jellyfin/jellyfin:latest",
+    "category": "Media",
+    "description": "Free media server for streaming",
+    "container_name": "jellyfin",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8096"
+      ],
+      "ports": [
+        {
+          "service": "jellyfin",
+          "host": 8096,
+          "container": 8096,
+          "protocol": "tcp",
+          "url": "http://localhost:8096"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "jellyfin",
+        "source": "jellyfin_config",
+        "target": "/config",
+        "read_only": false
+      },
+      {
+        "service": "jellyfin",
+        "source": "/path/to/media",
+        "target": "/media",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "jellyfin mounts a host path (/path/to/media); review host-data and privilege exposure before use."
+    ],
+    "documentation_urls": [
+      "https://jellyfin.org"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Plex",
+    "image": "plexinc/pms-docker:latest",
+    "category": "Media",
+    "description": "Stream your media collection anywhere",
+    "container_name": "plex",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:32400"
+      ],
+      "ports": [
+        {
+          "service": "plex",
+          "host": 32400,
+          "container": 32400,
+          "protocol": "tcp",
+          "url": "http://localhost:32400"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "plex",
+        "name": "TZ",
+        "value": "UTC"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "plex",
+        "source": "plex_config",
+        "target": "/config",
+        "read_only": false
+      },
+      {
+        "service": "plex",
+        "source": "/path/to/media",
+        "target": "/data",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "plex mounts a host path (/path/to/media); review host-data and privilege exposure before use."
+    ],
+    "documentation_urls": [
+      "https://plex.tv"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Grafana",
+    "image": "grafana/grafana:latest",
+    "category": "Monitoring",
+    "description": "Analytics and monitoring dashboards",
+    "container_name": "grafana",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:3000"
+      ],
+      "ports": [
+        {
+          "service": "grafana",
+          "host": 3000,
+          "container": 3000,
+          "protocol": "tcp",
+          "url": "http://localhost:3000"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "grafana",
+        "source": "grafana_data",
+        "target": "/var/lib/grafana",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://grafana.com"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Prometheus",
+    "image": "prom/prometheus:latest",
+    "category": "Monitoring",
+    "description": "Metrics collection and alerting toolkit",
+    "container_name": "prometheus",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:9090"
+      ],
+      "ports": [
+        {
+          "service": "prometheus",
+          "host": 9090,
+          "container": 9090,
+          "protocol": "tcp",
+          "url": "http://localhost:9090"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "prometheus",
+        "source": "./prometheus.yml",
+        "target": "/etc/prometheus/prometheus.yml",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://prometheus.io"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Uptime Kuma",
+    "image": "louislam/uptime-kuma:latest",
+    "category": "Monitoring",
+    "description": "Self-hosted uptime monitoring",
+    "container_name": "uptime-kuma",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:3001"
+      ],
+      "ports": [
+        {
+          "service": "uptime-kuma",
+          "host": 3001,
+          "container": 3001,
+          "protocol": "tcp",
+          "url": "http://localhost:3001"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "uptime-kuma",
+        "source": "uptime_kuma_data",
+        "target": "/app/data",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://github.com/louislam/uptime-kuma"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Nextcloud",
+    "image": "nextcloud:latest",
+    "category": "Productivity",
+    "description": "Self-hosted file sync and share platform",
+    "container_name": "nextcloud",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8080"
+      ],
+      "ports": [
+        {
+          "service": "nextcloud",
+          "host": 8080,
+          "container": 80,
+          "protocol": "tcp",
+          "url": "http://localhost:8080"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "nextcloud",
+        "name": "MYSQL_HOST",
+        "value": "db"
+      },
+      {
+        "service": "nextcloud",
+        "name": "MYSQL_DATABASE",
+        "value": "nextcloud"
+      },
+      {
+        "service": "nextcloud",
+        "name": "MYSQL_USER",
+        "value": "nextcloud"
+      },
+      {
+        "service": "nextcloud",
+        "name": "MYSQL_PASSWORD",
+        "value": "nextcloud"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "nextcloud",
+        "name": "MYSQL_USER",
+        "value": "nextcloud",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "nextcloud",
+        "name": "MYSQL_PASSWORD",
+        "value": "nextcloud",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "nextcloud",
+        "source": "nextcloud_data",
+        "target": "/var/www/html",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "nextcloud.MYSQL_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "nextcloud.MYSQL_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://nextcloud.com"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Vaultwarden",
+    "image": "vaultwarden/server:latest",
+    "category": "Productivity",
+    "description": "Lightweight Bitwarden-compatible password manager",
+    "container_name": "vaultwarden",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8084"
+      ],
+      "ports": [
+        {
+          "service": "vaultwarden",
+          "host": 8084,
+          "container": 80,
+          "protocol": "tcp",
+          "url": "http://localhost:8084"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "vaultwarden",
+        "name": "SIGNUPS_ALLOWED",
+        "value": "true"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "vaultwarden",
+        "source": "vaultwarden_data",
+        "target": "/data",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://github.com/dani-garcia/vaultwarden"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Pi-hole",
+    "image": "pihole/pihole:latest",
+    "category": "Networking",
+    "description": "Network-wide ad blocking and DNS sinkhole",
+    "container_name": "pihole",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8085"
+      ],
+      "ports": [
+        {
+          "service": "pihole",
+          "host": 53,
+          "container": 53,
+          "protocol": "tcp"
+        },
+        {
+          "service": "pihole",
+          "host": 53,
+          "container": 53,
+          "protocol": "udp"
+        },
+        {
+          "service": "pihole",
+          "host": 8085,
+          "container": 80,
+          "protocol": "tcp",
+          "url": "http://localhost:8085"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "pihole",
+        "name": "TZ",
+        "value": "UTC"
+      },
+      {
+        "service": "pihole",
+        "name": "WEBPASSWORD",
+        "value": "admin"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "pihole",
+        "name": "WEBPASSWORD",
+        "value": "admin",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "pihole",
+        "source": "pihole_config",
+        "target": "/etc/pihole",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "pihole.WEBPASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://pi-hole.net"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "AdGuard Home",
+    "image": "adguard/adguardhome:latest",
+    "category": "Networking",
+    "description": "Network-wide ad and tracker blocking DNS server",
+    "container_name": "adguard",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8086"
+      ],
+      "ports": [
+        {
+          "service": "adguard",
+          "host": 53,
+          "container": 53,
+          "protocol": "tcp"
+        },
+        {
+          "service": "adguard",
+          "host": 53,
+          "container": 53,
+          "protocol": "udp"
+        },
+        {
+          "service": "adguard",
+          "host": 8086,
+          "container": 80,
+          "protocol": "tcp",
+          "url": "http://localhost:8086"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "adguard",
+        "source": "adguard_data",
+        "target": "/opt/adguardhome/work",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://adguard.com/adguard-home"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Gitea",
+    "image": "gitea/gitea:latest",
+    "category": "Git",
+    "description": "Lightweight self-hosted Git service",
+    "container_name": "gitea",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:3000"
+      ],
+      "ports": [
+        {
+          "service": "server",
+          "host": 3000,
+          "container": 3000,
+          "protocol": "tcp",
+          "url": "http://localhost:3000"
+        },
+        {
+          "service": "server",
+          "host": 2222,
+          "container": 22,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "server",
+        "source": "gitea_data",
+        "target": "/data",
+        "read_only": false
+      },
+      {
+        "service": "server",
+        "source": "/etc/timezone",
+        "target": "/etc/timezone",
+        "read_only": true
+      },
+      {
+        "service": "server",
+        "source": "/etc/localtime",
+        "target": "/etc/localtime",
+        "read_only": true
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "server mounts a host path (/etc/timezone); review host-data and privilege exposure before use.",
+      "server mounts a host path (/etc/localtime); review host-data and privilege exposure before use."
+    ],
+    "documentation_urls": [
+      "https://about.gitea.com"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "WordPress",
+    "image": "wordpress:latest",
+    "category": "CMS",
+    "description": "Open-source CMS and blogging platform",
+    "container_name": "wordpress",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8080"
+      ],
+      "ports": [
+        {
+          "service": "wordpress",
+          "host": 8080,
+          "container": 80,
+          "protocol": "tcp",
+          "url": "http://localhost:8080"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "wordpress",
+        "name": "WORDPRESS_DB_HOST",
+        "value": "db"
+      },
+      {
+        "service": "wordpress",
+        "name": "WORDPRESS_DB_USER",
+        "value": "wordpress"
+      },
+      {
+        "service": "wordpress",
+        "name": "WORDPRESS_DB_PASSWORD",
+        "value": "wordpress"
+      },
+      {
+        "service": "wordpress",
+        "name": "WORDPRESS_DB_NAME",
+        "value": "wordpress"
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_DATABASE",
+        "value": "wordpress"
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_USER",
+        "value": "wordpress"
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_PASSWORD",
+        "value": "wordpress"
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_RANDOM_ROOT_PASSWORD",
+        "value": "1"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "wordpress",
+        "name": "WORDPRESS_DB_USER",
+        "value": "wordpress",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "wordpress",
+        "name": "WORDPRESS_DB_PASSWORD",
+        "value": "wordpress",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_USER",
+        "value": "wordpress",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_PASSWORD",
+        "value": "wordpress",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_RANDOM_ROOT_PASSWORD",
+        "value": "1",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "wordpress",
+        "source": "wordpress_data",
+        "target": "/var/www/html",
+        "read_only": false
+      },
+      {
+        "service": "db",
+        "source": "wp_db",
+        "target": "/var/lib/mysql",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "wordpress.WORDPRESS_DB_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "wordpress.WORDPRESS_DB_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.MYSQL_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.MYSQL_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.MYSQL_RANDOM_ROOT_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://wordpress.org"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Ghost",
+    "image": "ghost:5-alpine",
+    "category": "CMS",
+    "description": "Modern publishing platform for newsletters and content",
+    "container_name": "ghost",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:2368"
+      ],
+      "ports": [
+        {
+          "service": "ghost",
+          "host": 2368,
+          "container": 2368,
+          "protocol": "tcp",
+          "url": "http://localhost:2368"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "ghost",
+        "name": "database__client",
+        "value": "mysql"
+      },
+      {
+        "service": "ghost",
+        "name": "database__connection__host",
+        "value": "db"
+      },
+      {
+        "service": "ghost",
+        "name": "database__connection__user",
+        "value": "root"
+      },
+      {
+        "service": "ghost",
+        "name": "database__connection__password",
+        "value": "example"
+      },
+      {
+        "service": "ghost",
+        "name": "database__connection__database",
+        "value": "ghost"
+      },
+      {
+        "service": "ghost",
+        "name": "url",
+        "value": "http://localhost:2368"
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_ROOT_PASSWORD",
+        "value": "example"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "ghost",
+        "name": "database__connection__user",
+        "value": "root",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "ghost",
+        "name": "database__connection__password",
+        "value": "example",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_ROOT_PASSWORD",
+        "value": "example",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "ghost",
+        "source": "ghost_data",
+        "target": "/var/lib/ghost/content",
+        "read_only": false
+      },
+      {
+        "service": "db",
+        "source": "ghost_db",
+        "target": "/var/lib/mysql",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "ghost.database__connection__user is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "ghost.database__connection__password is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.MYSQL_ROOT_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://ghost.org"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Matomo",
+    "image": "matomo:latest",
+    "category": "Analytics",
+    "description": "Privacy-friendly web analytics platform",
+    "container_name": "matomo",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8080"
+      ],
+      "ports": [
+        {
+          "service": "matomo",
+          "host": 8080,
+          "container": 80,
+          "protocol": "tcp",
+          "url": "http://localhost:8080"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "matomo",
+        "name": "MATOMO_DATABASE_HOST",
+        "value": "db"
+      },
+      {
+        "service": "matomo",
+        "name": "MATOMO_DATABASE_ADAPTER",
+        "value": "pdo_mysql"
+      },
+      {
+        "service": "matomo",
+        "name": "MATOMO_DATABASE_TABLES_PREFIX",
+        "value": "matomo_"
+      },
+      {
+        "service": "matomo",
+        "name": "MATOMO_DATABASE_USERNAME",
+        "value": "matomo"
+      },
+      {
+        "service": "matomo",
+        "name": "MATOMO_DATABASE_PASSWORD",
+        "value": "matomo"
+      },
+      {
+        "service": "matomo",
+        "name": "MATOMO_DATABASE_DBNAME",
+        "value": "matomo"
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_DATABASE",
+        "value": "matomo"
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_USER",
+        "value": "matomo"
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_PASSWORD",
+        "value": "matomo"
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_ROOT_PASSWORD",
+        "value": "root"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "matomo",
+        "name": "MATOMO_DATABASE_USERNAME",
+        "value": "matomo",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "matomo",
+        "name": "MATOMO_DATABASE_PASSWORD",
+        "value": "matomo",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_USER",
+        "value": "matomo",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_PASSWORD",
+        "value": "matomo",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_ROOT_PASSWORD",
+        "value": "root",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "matomo",
+        "source": "matomo_data",
+        "target": "/var/www/html",
+        "read_only": false
+      },
+      {
+        "service": "db",
+        "source": "matomo_db",
+        "target": "/var/lib/mysql",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "matomo.MATOMO_DATABASE_USERNAME is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "matomo.MATOMO_DATABASE_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.MYSQL_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.MYSQL_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.MYSQL_ROOT_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://matomo.org"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Firefly III",
+    "image": "fireflyiii/core:latest",
+    "category": "Finance",
+    "description": "Self-hosted personal finance manager",
+    "container_name": "firefly",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8080"
+      ],
+      "ports": [
+        {
+          "service": "firefly",
+          "host": 8080,
+          "container": 8080,
+          "protocol": "tcp",
+          "url": "http://localhost:8080"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "firefly",
+        "name": "APP_ENV",
+        "value": "production"
+      },
+      {
+        "service": "firefly",
+        "name": "APP_DEBUG",
+        "value": "false"
+      },
+      {
+        "service": "firefly",
+        "name": "APP_KEY",
+        "value": "SomeRandomStringOf32CharsExactly"
+      },
+      {
+        "service": "firefly",
+        "name": "APP_URL",
+        "value": "http://localhost:8080"
+      },
+      {
+        "service": "firefly",
+        "name": "DB_CONNECTION",
+        "value": "pgsql"
+      },
+      {
+        "service": "firefly",
+        "name": "DB_HOST",
+        "value": "db"
+      },
+      {
+        "service": "firefly",
+        "name": "DB_PORT",
+        "value": 5432
+      },
+      {
+        "service": "firefly",
+        "name": "DB_DATABASE",
+        "value": "firefly"
+      },
+      {
+        "service": "firefly",
+        "name": "DB_USERNAME",
+        "value": "firefly"
+      },
+      {
+        "service": "firefly",
+        "name": "DB_PASSWORD",
+        "value": "firefly_pass"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_DB",
+        "value": "firefly"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_USER",
+        "value": "firefly"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_PASSWORD",
+        "value": "firefly_pass"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "firefly",
+        "name": "APP_KEY",
+        "value": "SomeRandomStringOf32CharsExactly",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "firefly",
+        "name": "DB_USERNAME",
+        "value": "firefly",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "firefly",
+        "name": "DB_PASSWORD",
+        "value": "firefly_pass",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_USER",
+        "value": "firefly",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_PASSWORD",
+        "value": "firefly_pass",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "firefly",
+        "source": "firefly_upload",
+        "target": "/var/www/html/storage/upload",
+        "read_only": false
+      },
+      {
+        "service": "db",
+        "source": "firefly_db",
+        "target": "/var/lib/postgresql/data",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "firefly.APP_KEY is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "firefly.DB_USERNAME is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "firefly.DB_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://firefly-iii.org"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Code-Server",
+    "image": "lscr.io/linuxserver/code-server:latest",
+    "category": "Development",
+    "description": "VS Code in the browser",
+    "container_name": "code-server",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8443"
+      ],
+      "ports": [
+        {
+          "service": "code-server",
+          "host": 8443,
+          "container": 8443,
+          "protocol": "tcp",
+          "url": "http://localhost:8443"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "code-server",
+        "name": "PUID",
+        "value": 1000
+      },
+      {
+        "service": "code-server",
+        "name": "PGID",
+        "value": 1000
+      },
+      {
+        "service": "code-server",
+        "name": "TZ",
+        "value": "UTC"
+      },
+      {
+        "service": "code-server",
+        "name": "PASSWORD",
+        "value": "password"
+      },
+      {
+        "service": "code-server",
+        "name": "SUDO_PASSWORD",
+        "value": "password"
+      },
+      {
+        "service": "code-server",
+        "name": "DEFAULT_WORKSPACE",
+        "value": "/config/workspace"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "code-server",
+        "name": "PASSWORD",
+        "value": "password",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "code-server",
+        "name": "SUDO_PASSWORD",
+        "value": "password",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "code-server",
+        "source": "code_server_config",
+        "target": "/config",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "code-server.PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "code-server.SUDO_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://coder.com"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Sonarr",
+    "image": "lscr.io/linuxserver/sonarr:latest",
+    "category": "Media Automation",
+    "description": "TV show download automation and library manager",
+    "container_name": "sonarr",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8989"
+      ],
+      "ports": [
+        {
+          "service": "sonarr",
+          "host": 8989,
+          "container": 8989,
+          "protocol": "tcp",
+          "url": "http://localhost:8989"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "sonarr",
+        "name": "PUID",
+        "value": 1000
+      },
+      {
+        "service": "sonarr",
+        "name": "PGID",
+        "value": 1000
+      },
+      {
+        "service": "sonarr",
+        "name": "TZ",
+        "value": "UTC"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "sonarr",
+        "source": "sonarr_config",
+        "target": "/config",
+        "read_only": false
+      },
+      {
+        "service": "sonarr",
+        "source": "/path/to/data",
+        "target": "/data",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "sonarr mounts a host path (/path/to/data); review host-data and privilege exposure before use."
+    ],
+    "documentation_urls": [
+      "https://sonarr.tv"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Radarr",
+    "image": "lscr.io/linuxserver/radarr:latest",
+    "category": "Media Automation",
+    "description": "Movie download automation and library manager",
+    "container_name": "radarr",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "radarr",
+          "host": 7878,
+          "container": 7878,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "radarr",
+        "name": "PUID",
+        "value": 1000
+      },
+      {
+        "service": "radarr",
+        "name": "PGID",
+        "value": 1000
+      },
+      {
+        "service": "radarr",
+        "name": "TZ",
+        "value": "UTC"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "radarr",
+        "source": "radarr_config",
+        "target": "/config",
+        "read_only": false
+      },
+      {
+        "service": "radarr",
+        "source": "/path/to/data",
+        "target": "/data",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "radarr mounts a host path (/path/to/data); review host-data and privilege exposure before use."
+    ],
+    "documentation_urls": [
+      "https://radarr.video"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Prowlarr",
+    "image": "lscr.io/linuxserver/prowlarr:latest",
+    "category": "Media Automation",
+    "description": "Centralized indexer manager for media automation",
+    "container_name": "prowlarr",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:9696"
+      ],
+      "ports": [
+        {
+          "service": "prowlarr",
+          "host": 9696,
+          "container": 9696,
+          "protocol": "tcp",
+          "url": "http://localhost:9696"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "prowlarr",
+        "name": "PUID",
+        "value": 1000
+      },
+      {
+        "service": "prowlarr",
+        "name": "PGID",
+        "value": 1000
+      },
+      {
+        "service": "prowlarr",
+        "name": "TZ",
+        "value": "UTC"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "prowlarr",
+        "source": "prowlarr_config",
+        "target": "/config",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://prowlarr.com"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Navidrome",
+    "image": "deluan/navidrome:latest",
+    "category": "Music",
+    "description": "Open-source music server and streamer",
+    "container_name": "navidrome",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:4533"
+      ],
+      "ports": [
+        {
+          "service": "navidrome",
+          "host": 4533,
+          "container": 4533,
+          "protocol": "tcp",
+          "url": "http://localhost:4533"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "navidrome",
+        "name": "ND_SCANSCHEDULE",
+        "value": "1h"
+      },
+      {
+        "service": "navidrome",
+        "name": "ND_LOGLEVEL",
+        "value": "info"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "navidrome",
+        "source": "navidrome_data",
+        "target": "/data",
+        "read_only": false
+      },
+      {
+        "service": "navidrome",
+        "source": "/path/to/music",
+        "target": "/music",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "navidrome mounts a host path (/path/to/music); review host-data and privilege exposure before use."
+    ],
+    "documentation_urls": [
+      "https://navidrome.org"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "PhotoPrism",
+    "image": "photoprism/photoprism:latest",
+    "category": "Photo Management",
+    "description": "AI-powered photo management application",
+    "container_name": "photoprism",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:2342"
+      ],
+      "ports": [
+        {
+          "service": "photoprism",
+          "host": 2342,
+          "container": 2342,
+          "protocol": "tcp",
+          "url": "http://localhost:2342"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "photoprism",
+        "name": "PHOTOPRISM_ADMIN_PASSWORD",
+        "value": "admin"
+      },
+      {
+        "service": "photoprism",
+        "name": "PHOTOPRISM_DATABASE_DRIVER",
+        "value": "mysql"
+      },
+      {
+        "service": "photoprism",
+        "name": "PHOTOPRISM_DATABASE_SERVER",
+        "value": "db:4001"
+      },
+      {
+        "service": "photoprism",
+        "name": "PHOTOPRISM_DATABASE_NAME",
+        "value": "photoprism"
+      },
+      {
+        "service": "photoprism",
+        "name": "PHOTOPRISM_DATABASE_USER",
+        "value": "photoprism"
+      },
+      {
+        "service": "photoprism",
+        "name": "PHOTOPRISM_DATABASE_PASSWORD",
+        "value": "photoprism"
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_ROOT_PASSWORD",
+        "value": "root"
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_DATABASE",
+        "value": "photoprism"
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_USER",
+        "value": "photoprism"
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_PASSWORD",
+        "value": "photoprism"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "photoprism",
+        "name": "PHOTOPRISM_ADMIN_PASSWORD",
+        "value": "admin",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "photoprism",
+        "name": "PHOTOPRISM_DATABASE_USER",
+        "value": "photoprism",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "photoprism",
+        "name": "PHOTOPRISM_DATABASE_PASSWORD",
+        "value": "photoprism",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_ROOT_PASSWORD",
+        "value": "root",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_USER",
+        "value": "photoprism",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_PASSWORD",
+        "value": "photoprism",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "photoprism",
+        "source": "photoprism_data",
+        "target": "/photoprism/storage",
+        "read_only": false
+      },
+      {
+        "service": "photoprism",
+        "source": "/path/to/photos",
+        "target": "/photoprism/originals",
+        "read_only": false
+      },
+      {
+        "service": "db",
+        "source": "photoprism_db",
+        "target": "/var/lib/mysql",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "photoprism.PHOTOPRISM_ADMIN_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "photoprism.PHOTOPRISM_DATABASE_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "photoprism.PHOTOPRISM_DATABASE_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "photoprism mounts a host path (/path/to/photos); review host-data and privilege exposure before use.",
+      "db.MYSQL_ROOT_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.MYSQL_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.MYSQL_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://photoprism.app"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "BookStack",
+    "image": "lscr.io/linuxserver/bookstack:latest",
+    "category": "Wiki",
+    "description": "Self-hosted wiki and documentation platform",
+    "container_name": "bookstack",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:6875"
+      ],
+      "ports": [
+        {
+          "service": "bookstack",
+          "host": 6875,
+          "container": 80,
+          "protocol": "tcp",
+          "url": "http://localhost:6875"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "bookstack",
+        "name": "PUID",
+        "value": 1000
+      },
+      {
+        "service": "bookstack",
+        "name": "PGID",
+        "value": 1000
+      },
+      {
+        "service": "bookstack",
+        "name": "TZ",
+        "value": "UTC"
+      },
+      {
+        "service": "bookstack",
+        "name": "APP_URL",
+        "value": "http://localhost:6875"
+      },
+      {
+        "service": "bookstack",
+        "name": "DB_HOST",
+        "value": "db"
+      },
+      {
+        "service": "bookstack",
+        "name": "DB_USER",
+        "value": "bookstack"
+      },
+      {
+        "service": "bookstack",
+        "name": "DB_PASS",
+        "value": "bookstack"
+      },
+      {
+        "service": "bookstack",
+        "name": "DB_DATABASE",
+        "value": "bookstack"
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_ROOT_PASSWORD",
+        "value": "root"
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_DATABASE",
+        "value": "bookstack"
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_USER",
+        "value": "bookstack"
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_PASSWORD",
+        "value": "bookstack"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "bookstack",
+        "name": "DB_USER",
+        "value": "bookstack",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "bookstack",
+        "name": "DB_PASS",
+        "value": "bookstack",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_ROOT_PASSWORD",
+        "value": "root",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_USER",
+        "value": "bookstack",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "MYSQL_PASSWORD",
+        "value": "bookstack",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "bookstack",
+        "source": "bookstack_data",
+        "target": "/config",
+        "read_only": false
+      },
+      {
+        "service": "db",
+        "source": "bookstack_db",
+        "target": "/var/lib/mysql",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "bookstack.DB_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "bookstack.DB_PASS is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.MYSQL_ROOT_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.MYSQL_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.MYSQL_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://bookstackapp.com"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Minecraft Server",
+    "image": "itzg/minecraft-server:latest",
+    "category": "Games",
+    "description": "Java Edition Minecraft game server",
+    "container_name": "minecraft",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "minecraft",
+          "host": 25565,
+          "container": 25565,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "minecraft",
+        "name": "EULA",
+        "value": "TRUE"
+      },
+      {
+        "service": "minecraft",
+        "name": "TYPE",
+        "value": "VANILLA"
+      },
+      {
+        "service": "minecraft",
+        "name": "VERSION",
+        "value": "LATEST"
+      },
+      {
+        "service": "minecraft",
+        "name": "MEMORY",
+        "value": "2G"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "minecraft",
+        "source": "minecraft_data",
+        "target": "/data",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://minecraft.net"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Traefik",
+    "image": "traefik:latest",
+    "category": "Networking",
+    "description": "Cloud-native reverse proxy and load balancer",
+    "container_name": "traefik",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:443",
+        "http://localhost:80",
+        "http://localhost:8080"
+      ],
+      "ports": [
+        {
+          "service": "traefik",
+          "host": 80,
+          "container": 80,
+          "protocol": "tcp",
+          "url": "http://localhost:80"
+        },
+        {
+          "service": "traefik",
+          "host": 443,
+          "container": 443,
+          "protocol": "tcp",
+          "url": "http://localhost:443"
+        },
+        {
+          "service": "traefik",
+          "host": 8080,
+          "container": 8080,
+          "protocol": "tcp",
+          "url": "http://localhost:8080"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "traefik",
+        "source": "/var/run/docker.sock",
+        "target": "/var/run/docker.sock",
+        "read_only": false
+      },
+      {
+        "service": "traefik",
+        "source": "traefik_config",
+        "target": "/etc/traefik",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "traefik mounts a host path (/var/run/docker.sock); review host-data and privilege exposure before use."
+    ],
+    "documentation_urls": [
+      "https://traefik.io"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Netdata",
+    "image": "netdata/netdata:latest",
+    "category": "Monitoring",
+    "description": "Real-time server monitoring and dashboards",
+    "container_name": "netdata",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:19999"
+      ],
+      "ports": [
+        {
+          "service": "netdata",
+          "host": 19999,
+          "container": 19999,
+          "protocol": "tcp",
+          "url": "http://localhost:19999"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "netdata",
+        "source": "/etc/passwd",
+        "target": "/host/etc/passwd",
+        "read_only": true
+      },
+      {
+        "service": "netdata",
+        "source": "/etc/group",
+        "target": "/host/etc/group",
+        "read_only": true
+      },
+      {
+        "service": "netdata",
+        "source": "/proc",
+        "target": "/host/proc",
+        "read_only": true
+      },
+      {
+        "service": "netdata",
+        "source": "/sys",
+        "target": "/host/sys",
+        "read_only": true
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "netdata mounts a host path (/etc/passwd); review host-data and privilege exposure before use.",
+      "netdata mounts a host path (/etc/group); review host-data and privilege exposure before use.",
+      "netdata mounts a host path (/proc); review host-data and privilege exposure before use.",
+      "netdata mounts a host path (/sys); review host-data and privilege exposure before use."
+    ],
+    "documentation_urls": [
+      "https://netdata.cloud"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Forgejo",
+    "image": "codeberg.org/forgejo/forgejo:latest",
+    "category": "Git",
+    "description": "Lightweight self-hosted Git service",
+    "container_name": "forgejo",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:3000"
+      ],
+      "ports": [
+        {
+          "service": "forgejo",
+          "host": 3000,
+          "container": 3000,
+          "protocol": "tcp",
+          "url": "http://localhost:3000"
+        },
+        {
+          "service": "forgejo",
+          "host": 2222,
+          "container": 22,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "forgejo",
+        "source": "forgejo_data",
+        "target": "/data",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://forgejo.org"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Syncthing",
+    "image": "syncthing/syncthing:latest",
+    "category": "File Sync",
+    "description": "Continuous peer-to-peer file synchronization",
+    "container_name": "syncthing",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "syncthing",
+          "host": 8384,
+          "container": 8384,
+          "protocol": "tcp"
+        },
+        {
+          "service": "syncthing",
+          "host": 22000,
+          "container": 22000,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "syncthing",
+        "source": "syncthing_data",
+        "target": "/var/syncthing",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://syncthing.net"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "File Browser",
+    "image": "filebrowser/filebrowser:latest",
+    "category": "File Management",
+    "description": "Web-based file management interface",
+    "container_name": "filebrowser",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8080"
+      ],
+      "ports": [
+        {
+          "service": "filebrowser",
+          "host": 8080,
+          "container": 80,
+          "protocol": "tcp",
+          "url": "http://localhost:8080"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "filebrowser",
+        "source": "filebrowser_data",
+        "target": "/srv",
+        "read_only": false
+      },
+      {
+        "service": "filebrowser",
+        "source": "filebrowser_database",
+        "target": "/database",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://filebrowser.org"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Paperless-ngx",
+    "image": "ghcr.io/paperless-ngx/paperless-ngx:latest",
+    "category": "Documents",
+    "description": "Document management with OCR and full-text search",
+    "container_name": "paperless",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8000"
+      ],
+      "ports": [
+        {
+          "service": "paperless",
+          "host": 8000,
+          "container": 8000,
+          "protocol": "tcp",
+          "url": "http://localhost:8000"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "paperless",
+        "name": "PAPERLESS_REDIS",
+        "value": "redis://broker:6379"
+      },
+      {
+        "service": "paperless",
+        "name": "PAPERLESS_DBHOST",
+        "value": "db"
+      },
+      {
+        "service": "paperless",
+        "name": "PAPERLESS_URL",
+        "value": "http://localhost:8000"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_DB",
+        "value": "paperless"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_USER",
+        "value": "paperless"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_PASSWORD",
+        "value": "paperless"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "db",
+        "name": "POSTGRES_USER",
+        "value": "paperless",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_PASSWORD",
+        "value": "paperless",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "paperless",
+        "source": "paperless_data",
+        "target": "/usr/src/paperless/data",
+        "read_only": false
+      },
+      {
+        "service": "paperless",
+        "source": "paperless_media",
+        "target": "/usr/src/paperless/media",
+        "read_only": false
+      },
+      {
+        "service": "db",
+        "source": "paperless_db",
+        "target": "/var/lib/postgresql/data",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "db.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://docs.paperless-ngx.com"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Stirling-PDF",
+    "image": "stirlingtools/stirling-pdf:latest",
+    "category": "Documents",
+    "description": "Self-hosted PDF editing and conversion toolkit",
+    "container_name": "stirling-pdf",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8080"
+      ],
+      "ports": [
+        {
+          "service": "stirling-pdf",
+          "host": 8080,
+          "container": 8080,
+          "protocol": "tcp",
+          "url": "http://localhost:8080"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "stirling-pdf",
+        "source": "stirling_data",
+        "target": "/configs",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://stirlingpdf.com"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Mealie",
+    "image": "ghcr.io/mealie-recipes/mealie:latest",
+    "category": "Recipes",
+    "description": "Self-hosted recipe manager and meal planner",
+    "container_name": "mealie",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:9000"
+      ],
+      "ports": [
+        {
+          "service": "mealie",
+          "host": 9000,
+          "container": 9000,
+          "protocol": "tcp",
+          "url": "http://localhost:9000"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "mealie",
+        "name": "ALLOW_SIGNUP",
+        "value": "false"
+      },
+      {
+        "service": "mealie",
+        "name": "TZ",
+        "value": "UTC"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "mealie",
+        "source": "mealie_data",
+        "target": "/app/data",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://mealie.io"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Vikunja",
+    "image": "vikunja/vikunja:latest",
+    "category": "Tasks",
+    "description": "Open-source task and project management platform",
+    "container_name": "vikunja",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:3456"
+      ],
+      "ports": [
+        {
+          "service": "vikunja",
+          "host": 3456,
+          "container": 3456,
+          "protocol": "tcp",
+          "url": "http://localhost:3456"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "vikunja",
+        "name": "VIKUNJA_SERVICE_PUBLICURL",
+        "value": "http://localhost:3456"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "vikunja",
+        "source": "vikunja_data",
+        "target": "/app/vikunja/files",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://vikunja.io"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Memos",
+    "image": "ghcr.io/usememos/memos:stable",
+    "category": "Notes",
+    "description": "Fast self-hosted note-taking and knowledge capture",
+    "container_name": "memos",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:5230"
+      ],
+      "ports": [
+        {
+          "service": "memos",
+          "host": 5230,
+          "container": 5230,
+          "protocol": "tcp",
+          "url": "http://localhost:5230"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "memos",
+        "source": "memos_data",
+        "target": "/var/opt/memos",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://www.usememos.com"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "SearXNG",
+    "image": "searxng/searxng:latest",
+    "category": "Search",
+    "description": "Privacy-respecting metasearch engine",
+    "container_name": "searxng",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8080"
+      ],
+      "ports": [
+        {
+          "service": "searxng",
+          "host": 8080,
+          "container": 8080,
+          "protocol": "tcp",
+          "url": "http://localhost:8080"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "searxng",
+        "source": "searxng_config",
+        "target": "/etc/searxng",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://searxng.org"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "ntfy",
+    "image": "binwiederhier/ntfy:latest",
+    "category": "Notifications",
+    "description": "Simple self-hosted push notification service",
+    "container_name": "ntfy",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8080"
+      ],
+      "ports": [
+        {
+          "service": "ntfy",
+          "host": 8080,
+          "container": 80,
+          "protocol": "tcp",
+          "url": "http://localhost:8080"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "ntfy",
+        "source": "ntfy_cache",
+        "target": "/var/cache/ntfy",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://ntfy.sh"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Gotify",
+    "image": "gotify/server:latest",
+    "category": "Notifications",
+    "description": "Self-hosted real-time push notification server",
+    "container_name": "gotify",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8080"
+      ],
+      "ports": [
+        {
+          "service": "gotify",
+          "host": 8080,
+          "container": 80,
+          "protocol": "tcp",
+          "url": "http://localhost:8080"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "gotify",
+        "source": "gotify_data",
+        "target": "/app/data",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://gotify.net"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Audiobookshelf",
+    "image": "ghcr.io/advplyr/audiobookshelf:latest",
+    "category": "Audio Media",
+    "description": "Self-hosted audiobook and podcast server",
+    "container_name": "audiobookshelf",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8080"
+      ],
+      "ports": [
+        {
+          "service": "audiobookshelf",
+          "host": 8080,
+          "container": 80,
+          "protocol": "tcp",
+          "url": "http://localhost:8080"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "audiobookshelf",
+        "source": "audiobookshelf_config",
+        "target": "/config",
+        "read_only": false
+      },
+      {
+        "service": "audiobookshelf",
+        "source": "audiobookshelf_metadata",
+        "target": "/metadata",
+        "read_only": false
+      },
+      {
+        "service": "audiobookshelf",
+        "source": "/path/to/audiobooks",
+        "target": "/audiobooks",
+        "read_only": false
+      },
+      {
+        "service": "audiobookshelf",
+        "source": "/path/to/podcasts",
+        "target": "/podcasts",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "audiobookshelf mounts a host path (/path/to/audiobooks); review host-data and privilege exposure before use.",
+      "audiobookshelf mounts a host path (/path/to/podcasts); review host-data and privilege exposure before use."
+    ],
+    "documentation_urls": [
+      "https://www.audiobookshelf.org"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Calibre-Web",
+    "image": "lscr.io/linuxserver/calibre-web:latest",
+    "category": "E-books",
+    "description": "Web-based e-book library manager and reader",
+    "container_name": "calibre-web",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8083"
+      ],
+      "ports": [
+        {
+          "service": "calibre-web",
+          "host": 8083,
+          "container": 8083,
+          "protocol": "tcp",
+          "url": "http://localhost:8083"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "calibre-web",
+        "name": "PUID",
+        "value": 1000
+      },
+      {
+        "service": "calibre-web",
+        "name": "PGID",
+        "value": 1000
+      },
+      {
+        "service": "calibre-web",
+        "name": "TZ",
+        "value": "UTC"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "calibre-web",
+        "source": "calibre_config",
+        "target": "/config",
+        "read_only": false
+      },
+      {
+        "service": "calibre-web",
+        "source": "/path/to/books",
+        "target": "/books",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "calibre-web mounts a host path (/path/to/books); review host-data and privilege exposure before use."
+    ],
+    "documentation_urls": [
+      "https://github.com/janeczsupreme/calibre-web"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Jellyseerr",
+    "image": "fallenbagel/jellyseerr:latest",
+    "category": "Media Discovery",
+    "description": "Media request and discovery tool for Jellyfin and Plex",
+    "container_name": "jellyseerr",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:5055"
+      ],
+      "ports": [
+        {
+          "service": "jellyseerr",
+          "host": 5055,
+          "container": 5055,
+          "protocol": "tcp",
+          "url": "http://localhost:5055"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "jellyseerr",
+        "name": "LOG_LEVEL",
+        "value": "info"
+      },
+      {
+        "service": "jellyseerr",
+        "name": "TZ",
+        "value": "UTC"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "jellyseerr",
+        "source": "jellyseerr_config",
+        "target": "/app/config",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://github.com/Fallenbagel/jellyseerr"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "qBittorrent",
+    "image": "lscr.io/linuxserver/qbittorrent:latest",
+    "category": "Downloads",
+    "description": "Open-source BitTorrent client with web interface",
+    "container_name": "qbittorrent",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8080"
+      ],
+      "ports": [
+        {
+          "service": "qbittorrent",
+          "host": 8080,
+          "container": 8080,
+          "protocol": "tcp",
+          "url": "http://localhost:8080"
+        },
+        {
+          "service": "qbittorrent",
+          "host": 6881,
+          "container": 6881,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "qbittorrent",
+        "name": "PUID",
+        "value": 1000
+      },
+      {
+        "service": "qbittorrent",
+        "name": "PGID",
+        "value": 1000
+      },
+      {
+        "service": "qbittorrent",
+        "name": "TZ",
+        "value": "UTC"
+      },
+      {
+        "service": "qbittorrent",
+        "name": "WEBUI_PORT",
+        "value": 8080
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "qbittorrent",
+        "source": "qbittorrent_config",
+        "target": "/config",
+        "read_only": false
+      },
+      {
+        "service": "qbittorrent",
+        "source": "/path/to/data",
+        "target": "/data",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "qbittorrent mounts a host path (/path/to/data); review host-data and privilege exposure before use."
+    ],
+    "documentation_urls": [
+      "https://www.qbittorrent.org"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "SABnzbd",
+    "image": "lscr.io/linuxserver/sabnzbd:latest",
+    "category": "Downloads",
+    "description": "Usenet download client with web interface",
+    "container_name": "sabnzbd",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8080"
+      ],
+      "ports": [
+        {
+          "service": "sabnzbd",
+          "host": 8080,
+          "container": 8080,
+          "protocol": "tcp",
+          "url": "http://localhost:8080"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "sabnzbd",
+        "name": "PUID",
+        "value": 1000
+      },
+      {
+        "service": "sabnzbd",
+        "name": "PGID",
+        "value": 1000
+      },
+      {
+        "service": "sabnzbd",
+        "name": "TZ",
+        "value": "UTC"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "sabnzbd",
+        "source": "sabnzbd_config",
+        "target": "/config",
+        "read_only": false
+      },
+      {
+        "service": "sabnzbd",
+        "source": "/path/to/data",
+        "target": "/data",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "sabnzbd mounts a host path (/path/to/data); review host-data and privilege exposure before use."
+    ],
+    "documentation_urls": [
+      "https://sabnzbd.org"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Homebridge",
+    "image": "homebridge/homebridge:latest",
+    "category": "Home Automation",
+    "description": "HomeKit bridge for smart home devices",
+    "container_name": "homebridge",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8581"
+      ],
+      "ports": [
+        {
+          "service": "homebridge",
+          "host": 8581,
+          "container": 8581,
+          "protocol": "tcp",
+          "url": "http://localhost:8581"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "homebridge",
+        "source": "homebridge_data",
+        "target": "/homebridge",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://homebridge.io"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Eclipse Mosquitto",
+    "image": "eclipse-mosquitto:2",
+    "category": "IoT Messaging",
+    "description": "Lightweight MQTT message broker",
+    "container_name": "mosquitto",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "mosquitto",
+          "host": 1883,
+          "container": 1883,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "mosquitto",
+        "source": "mosquitto_data",
+        "target": "/mosquitto/data",
+        "read_only": false
+      },
+      {
+        "service": "mosquitto",
+        "source": "mosquitto_config",
+        "target": "/mosquitto/config",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://mosquitto.org"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Zigbee2MQTT",
+    "image": "koenkk/zigbee2mqtt:latest",
+    "category": "IoT",
+    "description": "Zigbee to MQTT bridge for smart home devices",
+    "container_name": "zigbee2mqtt",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8080"
+      ],
+      "ports": [
+        {
+          "service": "zigbee2mqtt",
+          "host": 8080,
+          "container": 8080,
+          "protocol": "tcp",
+          "url": "http://localhost:8080"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "zigbee2mqtt",
+        "name": "TZ",
+        "value": "UTC"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "zigbee2mqtt",
+        "source": "zigbee2mqtt_data",
+        "target": "/app/data",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://www.zigbee2mqtt.io"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "MinIO",
+    "image": "quay.io/minio/minio:latest",
+    "category": "Object Storage",
+    "description": "S3-compatible object storage server",
+    "container_name": "minio",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:9000"
+      ],
+      "ports": [
+        {
+          "service": "minio",
+          "host": 9000,
+          "container": 9000,
+          "protocol": "tcp",
+          "url": "http://localhost:9000"
+        },
+        {
+          "service": "minio",
+          "host": 9001,
+          "container": 9001,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "minio",
+        "name": "MINIO_ROOT_USER",
+        "value": "minioadmin"
+      },
+      {
+        "service": "minio",
+        "name": "MINIO_ROOT_PASSWORD",
+        "value": "minioadmin"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "minio",
+        "name": "MINIO_ROOT_USER",
+        "value": "minioadmin",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "minio",
+        "name": "MINIO_ROOT_PASSWORD",
+        "value": "minioadmin",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "minio",
+        "source": "minio_data",
+        "target": "/data",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "minio.MINIO_ROOT_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "minio.MINIO_ROOT_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://min.io"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "RabbitMQ",
+    "image": "rabbitmq:4-management",
+    "category": "Message Broker",
+    "description": "Reliable open-source message broker with management UI",
+    "container_name": "rabbitmq",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "rabbitmq",
+          "host": 5672,
+          "container": 5672,
+          "protocol": "tcp"
+        },
+        {
+          "service": "rabbitmq",
+          "host": 15672,
+          "container": 15672,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "rabbitmq",
+        "name": "RABBITMQ_DEFAULT_USER",
+        "value": "rabbitmq"
+      },
+      {
+        "service": "rabbitmq",
+        "name": "RABBITMQ_DEFAULT_PASS",
+        "value": "rabbitmq"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "rabbitmq",
+        "name": "RABBITMQ_DEFAULT_USER",
+        "value": "rabbitmq",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "rabbitmq",
+        "name": "RABBITMQ_DEFAULT_PASS",
+        "value": "rabbitmq",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "rabbitmq",
+        "source": "rabbitmq_data",
+        "target": "/var/lib/rabbitmq",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "rabbitmq.RABBITMQ_DEFAULT_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "rabbitmq.RABBITMQ_DEFAULT_PASS is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://www.rabbitmq.com"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Open WebUI",
+    "image": "ghcr.io/open-webui/open-webui:main",
+    "category": "AI Interface",
+    "description": "Self-hosted web interface for local and remote AI models",
+    "container_name": "open-webui",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:3000"
+      ],
+      "ports": [
+        {
+          "service": "open-webui",
+          "host": 3000,
+          "container": 8080,
+          "protocol": "tcp",
+          "url": "http://localhost:3000"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "open-webui",
+        "source": "open_webui_data",
+        "target": "/app/backend/data",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://openwebui.com"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Ollama",
+    "image": "ollama/ollama:latest",
+    "category": "Local AI",
+    "description": "Local large language model runtime",
+    "container_name": "ollama",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "ollama",
+          "host": 11434,
+          "container": 11434,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "ollama",
+        "source": "ollama_data",
+        "target": "/root/.ollama",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://ollama.com"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Headscale",
+    "image": "headscale/headscale:latest",
+    "category": "VPN Control Plane",
+    "description": "Open-source self-hosted control server for Tailscale clients",
+    "container_name": "headscale",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8080"
+      ],
+      "ports": [
+        {
+          "service": "headscale",
+          "host": 8080,
+          "container": 8080,
+          "protocol": "tcp",
+          "url": "http://localhost:8080"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "headscale",
+        "source": "headscale_config",
+        "target": "/etc/headscale",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "No literal credential or host-path warning was derived from templates.yaml; runtime security is unverified."
+    ],
+    "documentation_urls": [
+      "https://headscale.net"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Duplicati",
+    "image": "lscr.io/linuxserver/duplicati:latest",
+    "category": "Backup",
+    "description": "Encrypted, incremental backup client with web interface",
+    "container_name": "duplicati",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8200"
+      ],
+      "ports": [
+        {
+          "service": "duplicati",
+          "host": 8200,
+          "container": 8200,
+          "protocol": "tcp",
+          "url": "http://localhost:8200"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "duplicati",
+        "name": "PUID",
+        "value": 1000
+      },
+      {
+        "service": "duplicati",
+        "name": "PGID",
+        "value": 1000
+      },
+      {
+        "service": "duplicati",
+        "name": "TZ",
+        "value": "UTC"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "duplicati",
+        "source": "duplicati_config",
+        "target": "/config",
+        "read_only": false
+      },
+      {
+        "service": "duplicati",
+        "source": "/path/to/backups",
+        "target": "/backups",
+        "read_only": false
+      },
+      {
+        "service": "duplicati",
+        "source": "/path/to/source",
+        "target": "/source",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Use in a disposable test environment; version1.md describes these tools as testing/development software.",
+      "Run WinContainers as Administrator as advised by version1.md; exact runtime prerequisites are not verified here.",
+      "duplicati mounts a host path (/path/to/backups); review host-data and privilege exposure before use.",
+      "duplicati mounts a host path (/path/to/source); review host-data and privilege exposure before use."
+    ],
+    "documentation_urls": [
+      "https://www.duplicati.com"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and version1.md",
+      "runtime_test": "unknown"
+    }
+  }
+]
