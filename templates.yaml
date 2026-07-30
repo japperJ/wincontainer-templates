@@ -1202,3 +1202,501 @@
           - duplicati_config:/config
           - /path/to/backups:/backups
           - /path/to/source:/source
+
+- name: Immich
+  description: Self-hosted photo and video backup solution
+  category: Photo Management
+  image: ghcr.io/immich-app/immich-server:release
+  container_name: immich
+  website: https://immich.app
+  compose: |
+    services:
+      immich-server:
+        image: ghcr.io/immich-app/immich-server:release
+        ports:
+          - "2283:2283"
+        environment:
+          DB_HOST: db
+          DB_USERNAME: postgres
+          DB_PASSWORD: postgres
+          DB_DATABASE: immich
+          REDIS_HOST: redis
+        volumes:
+          - immich_photos:/usr/src/app/upload
+      redis:
+        image: redis:7-alpine
+      db:
+        image: postgres:16-alpine
+        environment:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: immich
+        volumes:
+          - immich_db:/var/lib/postgresql/data
+
+- name: FreshRSS
+  description: Self-hosted RSS feed aggregator and reader
+  category: Feed Reader
+  image: freshrss/freshrss:latest
+  container_name: freshrss
+  website: https://freshrss.org
+  compose: |
+    services:
+      freshrss:
+        image: freshrss/freshrss:latest
+        ports:
+          - "8080:80"
+        environment:
+          TZ: UTC
+          CRON_MIN: '1,31'
+        volumes:
+          - freshrss_data:/var/www/FreshRSS/data
+          - freshrss_extensions:/var/www/FreshRSS/extensions
+
+- name: GitLab CE
+  description: Complete DevOps platform with Git, CI/CD, and registry
+  category: Development
+  image: gitlab/gitlab-ce:latest
+  container_name: gitlab
+  website: https://about.gitlab.com
+  compose: |
+    services:
+      gitlab:
+        image: gitlab/gitlab-ce:latest
+        ports:
+          - "8080:80"
+          - "8443:443"
+          - "2222:22"
+        environment:
+          GITLAB_OMNIBUS_CONFIG: |
+            external_url 'http://localhost:8080'
+        volumes:
+          - gitlab_config:/etc/gitlab
+          - gitlab_logs:/var/log/gitlab
+          - gitlab_data:/var/opt/gitlab
+
+- name: RustDesk Server
+  description: Self-hosted remote desktop server
+  category: Remote Access
+  image: rustdesk/rustdesk-server:latest
+  container_name: rustdesk
+  website: https://rustdesk.com
+  compose: |
+    services:
+      hbbs:
+        image: rustdesk/rustdesk-server:latest
+        command: hbbs
+        ports:
+          - "21115:21115"
+          - "21116:21116"
+          - "21116:21116/udp"
+          - "21118:21118"
+        volumes:
+          - rustdesk_data:/data
+      hbbr:
+        image: rustdesk/rustdesk-server:latest
+        command: hbbr
+        ports:
+          - "21117:21117"
+          - "21119:21119"
+        volumes:
+          - rustdesk_data:/data
+
+- name: Shlink
+  description: Self-hosted URL shortener with REST API
+  category: URL Shorteners
+  image: shlinkio/shlink:latest
+  container_name: shlink
+  website: https://shlink.io
+  compose: |
+    services:
+      shlink:
+        image: shlinkio/shlink:latest
+        ports:
+          - "8080:8080"
+        environment:
+          DEFAULT_DOMAIN: localhost:8080
+          IS_HTTPS_ENABLED: "false"
+          DB_DRIVER: postgres
+          DB_HOST: db
+          DB_NAME: shlink
+          DB_USER: shlink
+          DB_PASSWORD: shlink
+        volumes:
+          - shlink_data:/etc/shlink
+      db:
+        image: postgres:16-alpine
+        environment:
+          POSTGRES_DB: shlink
+          POSTGRES_USER: shlink
+          POSTGRES_PASSWORD: shlink
+        volumes:
+          - shlink_db:/var/lib/postgresql/data
+
+- name: Grocy
+  description: Household management and grocery tracking
+  category: Home
+  image: ghcr.io/grocy/grocy:latest
+  container_name: grocy
+  website: https://grocy.info
+  compose: |
+    services:
+      grocy:
+        image: ghcr.io/grocy/grocy:latest
+        ports:
+          - "9283:80"
+        environment:
+          TZ: UTC
+        volumes:
+          - grocy_data:/var/www/html/data
+          - grocy_plugins:/var/www/html/plugins
+
+- name: Umami
+  description: Simple, fast, privacy-focused web analytics
+  category: Analytics
+  image: ghcr.io/umami-software/umami:latest
+  container_name: umami
+  website: https://umami.is
+  compose: |
+    services:
+      umami:
+        image: ghcr.io/umami-software/umami:latest
+        ports:
+          - "3000:3000"
+        environment:
+          DATABASE_URL: postgresql://umami:umami@db:5432/umami
+          DATABASE_TYPE: postgresql
+          APP_SECRET: change-me-to-a-random-string
+      db:
+        image: postgres:16-alpine
+        environment:
+          POSTGRES_DB: umami
+          POSTGRES_USER: umami
+          POSTGRES_PASSWORD: umami
+        volumes:
+          - umami_db:/var/lib/postgresql/data
+
+- name: Joplin Server
+  description: Note-taking and to-do app with synchronization
+  category: Notes
+  image: joplin/server:latest
+  container_name: joplin
+  website: https://joplinapp.org
+  compose: |
+    services:
+      joplin:
+        image: joplin/server:latest
+        ports:
+          - "22300:22300"
+        environment:
+          APP_BASE_URL: http://localhost:22300
+          DB_CLIENT: pg
+          POSTGRES_PASSWORD: joplin
+          POSTGRES_DATABASE: joplin
+          POSTGRES_USER: joplin
+          POSTGRES_PORT: 5432
+          POSTGRES_HOST: db
+        volumes:
+          - joplin_data:/home/joplin/data
+      db:
+        image: postgres:16-alpine
+        environment:
+          POSTGRES_DB: joplin
+          POSTGRES_USER: joplin
+          POSTGRES_PASSWORD: joplin
+        volumes:
+          - joplin_db:/var/lib/postgresql/data
+
+- name: Outline
+  description: Modern knowledge base and wiki for teams
+  category: Wiki
+  image: outlinewiki/outline:latest
+  container_name: outline
+  website: https://getoutline.com
+  compose: |
+    services:
+      outline:
+        image: outlinewiki/outline:latest
+        ports:
+          - "3000:3000"
+        environment:
+          PGSSLMODE: disable
+          DB_URL: postgres://outline:outline@db:5432/outline
+          SECRET_KEY: change-me-to-a-random-string
+          UTILS_SECRET: change-me-to-another-random-string
+          REDIS_URL: redis://redis:6379
+          URL: http://localhost:3000
+        volumes:
+          - outline_data:/var/lib/outline/data
+      redis:
+        image: redis:7-alpine
+      db:
+        image: postgres:16-alpine
+        environment:
+          POSTGRES_DB: outline
+          POSTGRES_USER: outline
+          POSTGRES_PASSWORD: outline
+        volumes:
+          - outline_db:/var/lib/postgresql/data
+
+- name: Lidarr
+  description: Music collection manager and download automator
+  category: Music
+  image: lscr.io/linuxserver/lidarr:latest
+  container_name: lidarr
+  website: https://lidarr.audio
+  compose: |
+    services:
+      lidarr:
+        image: lscr.io/linuxserver/lidarr:latest
+        ports:
+          - "8686:8686"
+        environment:
+          PUID: 1000
+          PGID: 1000
+          TZ: UTC
+        volumes:
+          - lidarr_config:/config
+          - /path/to/music:/music
+          - /path/to/downloads:/downloads
+
+- name: Bazarr
+  description: Subtitle management and download tool for Sonarr and Radarr
+  category: Media
+  image: lscr.io/linuxserver/bazarr:latest
+  container_name: bazarr
+  website: https://bazarr.media
+  compose: |
+    services:
+      bazarr:
+        image: lscr.io/linuxserver/bazarr:latest
+        ports:
+          - "6767:6767"
+        environment:
+          PUID: 1000
+          PGID: 1000
+          TZ: UTC
+        volumes:
+          - bazarr_config:/config
+          - /path/to/movies:/movies
+          - /path/to/tv:/tv
+
+- name: Jackett
+  description: Torrent indexer proxy and search aggregator
+  category: Downloads
+  image: lscr.io/linuxserver/jackett:latest
+  container_name: jackett
+  website: https://github.com/Jackett/Jackett
+  compose: |
+    services:
+      jackett:
+        image: lscr.io/linuxserver/jackett:latest
+        ports:
+          - "9117:9117"
+        environment:
+          PUID: 1000
+          PGID: 1000
+          TZ: UTC
+        volumes:
+          - jackett_config:/config
+          - /path/to/downloads:/downloads
+
+- name: NocoDB
+  description: Open-source Airtable alternative for building databases
+  category: Databases
+  image: nocodb/nocodb:latest
+  container_name: nocodb
+  website: https://nocodb.com
+  compose: |
+    services:
+      nocodb:
+        image: nocodb/nocodb:latest
+        ports:
+          - "8080:8080"
+        volumes:
+          - nocodb_data:/usr/app/data
+
+- name: InfluxDB
+  description: Time-series database for metrics and events
+  category: Databases
+  image: influxdb:latest
+  container_name: influxdb
+  website: https://influxdata.com
+  compose: |
+    services:
+      influxdb:
+        image: influxdb:latest
+        ports:
+          - "8086:8086"
+        environment:
+          INFLUXDB_DB: metrics
+          INFLUXDB_ADMIN_USER: admin
+          INFLUXDB_ADMIN_PASSWORD: admin123
+        volumes:
+          - influxdb_data:/var/lib/influxdb2
+
+- name: Frigate
+  description: AI-powered NVR for IP cameras with object detection
+  category: Video Surveillance
+  image: ghcr.io/blakeblackshear/frigate:stable
+  container_name: frigate
+  website: https://frigate.video
+  compose: |
+    services:
+      frigate:
+        image: ghcr.io/blakeblackshear/frigate:stable
+        ports:
+          - "5000:5000"
+          - "1935:1935"
+        volumes:
+          - frigate_config:/config
+          - frigate_media:/media/frigate
+          - /etc/localtime:/etc/localtime:ro
+          - type: tmpfs
+            target: /tmp/cache
+            tmpfs:
+              size: 1000000000
+
+- name: Activepieces
+  description: No-code workflow automation platform
+  category: Automation
+  image: activepieces/activepieces:latest
+  container_name: activepieces
+  website: https://activepieces.com
+  compose: |
+    services:
+      activepieces:
+        image: activepieces/activepieces:latest
+        ports:
+          - "8080:80"
+        environment:
+          AP_ENCRYPTION_KEY: change-me-to-a-random-string
+          AP_JWT_SECRET: change-me-to-another-string
+          AP_POSTGRES_DATABASE: activepieces
+          AP_POSTGRES_HOST: db
+          AP_POSTGRES_PORT: 5432
+          AP_POSTGRES_USERNAME: activepieces
+          AP_POSTGRES_PASSWORD: activepieces
+        volumes:
+          - activepieces_data:/usr/src/app/dist/packages
+      db:
+        image: postgres:16-alpine
+        environment:
+          POSTGRES_DB: activepieces
+          POSTGRES_USER: activepieces
+          POSTGRES_PASSWORD: activepieces
+        volumes:
+          - activepieces_db:/var/lib/postgresql/data
+
+- name: Changedetection.io
+  description: Monitor websites for changes and get notifications
+  category: Monitoring
+  image: ghcr.io/dgtlmoon/changedetection.io:latest
+  container_name: changedetection
+  website: https://changedetection.io
+  compose: |
+    services:
+      changedetection:
+        image: ghcr.io/dgtlmoon/changedetection.io:latest
+        ports:
+          - "5000:5000"
+        environment:
+          PUID: 1000
+          PGID: 1000
+        volumes:
+          - changedetection_data:/datastore
+
+- name: PostHog
+  description: Product analytics, feature flags, and session recording
+  category: Analytics
+  image: posthog/posthog:latest
+  container_name: posthog
+  website: https://posthog.com
+  compose: |
+    services:
+      posthog:
+        image: posthog/posthog:latest
+        ports:
+          - "8000:8000"
+        environment:
+          POSTHOG_REDIS_HOST: redis
+          POSTHOG_DB_HOST: db
+          POSTHOG_DB_NAME: posthog
+          POSTHOG_DB_USER: posthog
+          POSTHOG_DB_PASSWORD: posthog
+        volumes:
+          - posthog_data:/var/lib/posthog
+      redis:
+        image: redis:7-alpine
+      db:
+        image: postgres:16-alpine
+        environment:
+          POSTGRES_DB: posthog
+          POSTGRES_USER: posthog
+          POSTGRES_PASSWORD: posthog
+        volumes:
+          - posthog_db:/var/lib/postgresql/data
+
+- name: Wallabag
+  description: Self-hosted read-it-later and article saving service
+  category: Documents
+  image: wallabag/wallabag:latest
+  container_name: wallabag
+  website: https://wallabag.org
+  compose: |
+    services:
+      wallabag:
+        image: wallabag/wallabag:latest
+        ports:
+          - "8080:80"
+        environment:
+          SYMFONY__ENV__DATABASE_DRIVER: pdo_pgsql
+          SYMFONY__ENV__DATABASE_HOST: db
+          SYMFONY__ENV__DATABASE_PORT: 5432
+          SYMFONY__ENV__DATABASE_NAME: wallabag
+          SYMFONY__ENV__DATABASE_USER: wallabag
+          SYMFONY__ENV__DATABASE_PASSWORD: wallabag
+          SYMFONY__ENV__MAILER_HOST: 127.0.0.1
+          SYMFONY__ENV__MAILER_USER: ~
+          SYMFONY__ENV__MAILER_PASSWORD: ~
+          DOMAIN_NAME: http://localhost:8080
+        volumes:
+          - wallabag_data:/var/www/wallabag/data
+      db:
+        image: postgres:16-alpine
+        environment:
+          POSTGRES_DB: wallabag
+          POSTGRES_USER: wallabag
+          POSTGRES_PASSWORD: wallabag
+        volumes:
+          - wallabag_db:/var/lib/postgresql/data
+
+- name: Mattermost
+  description: Self-hosted team collaboration and messaging platform
+  category: Communication
+  image: mattermost/mattermost-team-edition:latest
+  container_name: mattermost
+  website: https://mattermost.com
+  compose: |
+    services:
+      mattermost:
+        image: mattermost/mattermost-team-edition:latest
+        ports:
+          - "8065:8065"
+        environment:
+          MM_USERNAME: mmuser
+          MM_PASSWORD: mmuser_password
+          MM_DBNAME: mattermost
+          MM_SQLSETTINGS_DATASOURCE: postgres://mmuser:mmuser_password@db:5432/mattermost?sslmode=disable
+        volumes:
+          - mattermost_config:/mattermost/config
+          - mattermost_data:/mattermost/data
+          - mattermost_logs:/mattermost/logs
+          - mattermost_plugins:/mattermost/client-plugins
+      db:
+        image: postgres:16-alpine
+        environment:
+          POSTGRES_DB: mattermost
+          POSTGRES_USER: mmuser
+          POSTGRES_PASSWORD: mmuser_password
+        volumes:
+          - mattermost_db:/var/lib/postgresql/data
