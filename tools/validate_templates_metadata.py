@@ -93,6 +93,26 @@ CURATED_SETUP = {
     "Ollama": ["The model store persists in ollama_data; pull a model after startup before expecting inference responses.", "The API is exposed on host port 11434 with no authentication configured. GPU/device access is not declared, so acceleration is unknown."],
     "Headscale": ["Known blocker: only an empty named /etc/headscale volume is mounted; no headscale config file is supplied, so `serve` is expected to fail or be unusable until configuration is added.", "Open host port 8080 only after a valid config is installed. Server URL, database, keys, and client login/bootstrap details are unknown."],
     "Duplicati": ["Replace /path/to/backups and /path/to/source with real host directories before creating a backup job.", "Open http://localhost:8200 and configure a destination and encryption passphrase during first run. No credentials are configured; PUID/PGID are 1000."],
+    "Activepieces": ["Open http://localhost:8080 and complete the initial setup after the PostgreSQL database initializes.", "Change AP_ENCRYPTION_KEY and AP_JWT_SECRET before exposing the platform; bundled database credentials are demo values."],
+    "Bazarr": ["Replace /path/to/movies and /path/to/tv with host media directories before starting; both are mounted into the container.", "Open http://localhost:6767 and configure Sonarr/Radarr connections during setup. No credentials are configured; PUID/PGID are 1000."],
+    "Changedetection.io": ["Open http://localhost:5000 and create the first account; watch data persists in changedetection_data.", "No SMTP or notification providers are configured. PUID/PGID are 1000; host port 5000 must be reachable from monitoring sources."],
+    "Frigate": ["Known hardware dependency: Frigate requires a GPU or AI accelerator (e.g., Google Coral) for real-time object detection.", "The config volume is mounted at /config but no frigate.yml is supplied; create one before first run with camera feeds and detection zones. HTTP and RTMP ports are exposed."],
+    "FreshRSS": ["Open http://localhost:8080 and complete the FreshRSS installation wizard; feeds and settings persist in freshrss_data.", "CRON_MIN=1,31 schedules the feed refresher twice per hour. No admin credentials are preconfigured in Compose; host port 8080 is shared by many templates."],
+    "GitLab CE": ["First run initializes the GitLab configuration and data directories; allow 3-5 minutes for startup before accessing http://localhost:8080.", "external_url is set to http://localhost:8080. The initial root password is generated and shown during first access; SSH is exposed on host port 2222 as an alternative."],
+    "Grocy": ["Open http://localhost:9283 and register the first user; household data persists in grocy_data.", "No demo credentials are supplied. Default location and stock settings are image-dependent; plugins directory is empty by default."],
+    "Immich": ["The bundled PostgreSQL and Redis services must be ready before the Immich server starts; allow a few minutes on first run.", "Open http://localhost:2283 and create the first admin account; photos persist in immich_photos. DB_USERNAME/DB_PASSWORD are demo credentials."],
+    "InfluxDB": ["Open http://localhost:8086 and complete the initial onboarding; time-series data persists in influxdb_data.", "INFLUXDB_ADMIN_USER and INFLUXDB_ADMIN_PASSWORD are demo credentials. Buckets, tokens, and retention policies are not configured by Compose."],
+    "Jackett": ["Replace /path/to/downloads with the host download directory before starting; it is mounted at /downloads.", "Open http://localhost:9117 and configure indexers during setup. No credentials are configured; PUID/PGID are 1000."],
+    "Joplin Server": ["The bundled PostgreSQL service initializes database joplin; wait for it before accessing the API at http://localhost:22300.", "All database credentials are demo values. APP_BASE_URL is fixed to localhost:22300; mail and email sync settings are not configured."],
+    "Lidarr": ["Replace /path/to/music and /path/to/downloads with host directories before starting; both are mounted into the container.", "Open http://localhost:8686 and complete application setup. No login is configured in Compose; PUID/PGID are 1000 and download client settings are unknown."],
+    "Mattermost": ["The bundled PostgreSQL service initializes database mattermost; allow database initialization before accessing http://localhost:8065.", "MM_USERNAME and MM_PASSWORD are demo database credentials. No admin account, email, or team settings are configured in Compose."],
+    "NocoDB": ["Open http://localhost:8080 and create the first project; data persists in nocodb_data using the built-in SQLite store.", "No external database, email, or credentials are configured. Production use should add a PostgreSQL backend; host port 8080 may conflict."],
+    "Outline": ["The bundled PostgreSQL and Redis services must be ready before Outline starts; allow their initialization on first run.", "Open http://localhost:3000 after startup. SECRET_KEY and UTILS_SECRET must be changed before production use; Slack/OIDC SSO and email are not configured."],
+    "PostHog": ["The bundled PostgreSQL and Redis services start alongside PostHog; allow a few minutes for database migrations before accessing http://localhost:8000.", "Database credentials are demo values. SMTP, SSO, and feature-flag configuration are not supplied; first access creates the initial organization and user."],
+    "RustDesk Server": ["The hbbs (signal) and hbbr (relay) services share the rustdesk_data volume; both must be running for peer-to-peer connections.", "Ports 21115-21119 are used for remote desktop protocol. No relays, keys, or authentication are configured in Compose; replace rustdesk.example.com with the actual server address in hbbs command if needed."],
+    "Shlink": ["The bundled PostgreSQL service initializes database shlink; wait for it before accessing the API at http://localhost:8080.", "DEFAULT_DOMAIN is localhost:8080 and database credentials are demo values. Short URLs created via the API will use the configured domain; the web interface is available through a separate Shlink web-client."],
+    "Umami": ["The bundled PostgreSQL service initializes database umami; wait for it before opening http://localhost:3000.", "APP_SECRET must be changed before production use. Database credentials are demo values; host port 3000 may conflict with other templates."],
+    "Wallabag": ["The bundled PostgreSQL service initializes database wallabag; allow database setup before completing the installer at http://localhost:8080.", "All database credentials are demo values. DOMAIN_NAME is set to http://localhost:8080 and mailer settings are left unconfigured (127.0.0.1 placeholder)."],
 }
 
 
@@ -318,8 +338,8 @@ def main() -> int:
     templates = parse_templates(TEMPLATES.read_text(encoding="utf-8"))
     generated = [metadata_for(template) for template in templates]
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
-    if schema.get("minItems") != 65 or schema.get("maxItems") != 65:
-        print("ERROR: schema must require exactly 65 entries")
+    if schema.get("minItems") != 85 or schema.get("maxItems") != 85:
+        print("ERROR: schema must require exactly 85 entries")
         return 1
     if args.generate:
         METADATA.write_text(json.dumps(generated, indent=2) + "\n", encoding="utf-8")

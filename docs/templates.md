@@ -2,7 +2,7 @@
 
 Generated from `templates.metadata.yaml` by `tools/validate_templates_metadata.py`.
 
-Catalog entries: **65**
+Catalog entries: **85**
 
 Unknown values are explicit. `partially_verified` means the record was derived from the catalog and checked for structural consistency, but the container was not started in a runtime.
 
@@ -19,6 +19,8 @@ Credentials shown here are local/demo values from the template. Change them befo
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
 | Matomo | `matomo:latest` | http://localhost:8080 | partially_verified |
+| Umami | `ghcr.io/umami-software/umami:latest` | http://localhost:3000 | partially_verified |
+| PostHog | `posthog/posthog:latest` | http://localhost:8000 | partially_verified |
 
 ## Audio Media
 
@@ -32,6 +34,7 @@ Credentials shown here are local/demo values from the template. Change them befo
 | --- | --- | --- | --- |
 | n8n | `n8nio/n8n:latest` | http://localhost:5678 | partially_verified |
 | Node-RED | `nodered/node-red:latest` | http://localhost:1880 | partially_verified |
+| Activepieces | `activepieces/activepieces:latest` | http://localhost:8080 | partially_verified |
 
 ## Backup
 
@@ -45,6 +48,12 @@ Credentials shown here are local/demo values from the template. Change them befo
 | --- | --- | --- | --- |
 | WordPress | `wordpress:latest` | http://localhost:8080 | partially_verified |
 | Ghost | `ghost:5-alpine` | http://localhost:2368 | partially_verified |
+
+## Communication
+
+| Template | Image | Access | Verification |
+| --- | --- | --- | --- |
+| Mattermost | `mattermost/mattermost-team-edition:latest` | 8065->8065/tcp | partially_verified |
 
 ## Dashboard
 
@@ -62,12 +71,15 @@ Credentials shown here are local/demo values from the template. Change them befo
 | MariaDB | `mariadb:lts` | 3307->3306/tcp | partially_verified |
 | Redis | `redis:latest` | 6379->6379/tcp | partially_verified |
 | MongoDB | `mongo:7` | 27017->27017/tcp | partially_verified |
+| NocoDB | `nocodb/nocodb:latest` | http://localhost:8080 | partially_verified |
+| InfluxDB | `influxdb:latest` | http://localhost:8086 | partially_verified |
 
 ## Development
 
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
 | Code-Server | `lscr.io/linuxserver/code-server:latest` | http://localhost:8443 | partially_verified |
+| GitLab CE | `gitlab/gitlab-ce:latest` | http://localhost:8080, http://localhost:8443 | partially_verified |
 
 ## Documents
 
@@ -75,6 +87,7 @@ Credentials shown here are local/demo values from the template. Change them befo
 | --- | --- | --- | --- |
 | Paperless-ngx | `ghcr.io/paperless-ngx/paperless-ngx:latest` | http://localhost:8000 | partially_verified |
 | Stirling-PDF | `stirlingtools/stirling-pdf:latest` | http://localhost:8080 | partially_verified |
+| Wallabag | `wallabag/wallabag:latest` | http://localhost:8080 | partially_verified |
 
 ## Downloads
 
@@ -82,12 +95,19 @@ Credentials shown here are local/demo values from the template. Change them befo
 | --- | --- | --- | --- |
 | qBittorrent | `lscr.io/linuxserver/qbittorrent:latest` | http://localhost:8080 | partially_verified |
 | SABnzbd | `lscr.io/linuxserver/sabnzbd:latest` | http://localhost:8080 | partially_verified |
+| Jackett | `lscr.io/linuxserver/jackett:latest` | 9117->9117/tcp | partially_verified |
 
 ## E-books
 
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
 | Calibre-Web | `lscr.io/linuxserver/calibre-web:latest` | http://localhost:8083 | partially_verified |
+
+## Feed Reader
+
+| Template | Image | Access | Verification |
+| --- | --- | --- | --- |
+| FreshRSS | `freshrss/freshrss:latest` | http://localhost:8080 | partially_verified |
 
 ## File Management
 
@@ -125,6 +145,7 @@ Credentials shown here are local/demo values from the template. Change them befo
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
 | Home Assistant | `ghcr.io/home-assistant/home-assistant:stable` | http://localhost:8123 | partially_verified |
+| Grocy | `ghcr.io/grocy/grocy:latest` | http://localhost:9283 | partially_verified |
 
 ## Home Automation
 
@@ -164,6 +185,7 @@ Credentials shown here are local/demo values from the template. Change them befo
 | --- | --- | --- | --- |
 | Jellyfin | `jellyfin/jellyfin:latest` | http://localhost:8096 | partially_verified |
 | Plex | `plexinc/pms-docker:latest` | http://localhost:32400 | partially_verified |
+| Bazarr | `lscr.io/linuxserver/bazarr:latest` | 6767->6767/tcp | partially_verified |
 
 ## Media Automation
 
@@ -193,12 +215,14 @@ Credentials shown here are local/demo values from the template. Change them befo
 | Prometheus | `prom/prometheus:latest` | http://localhost:9090 | partially_verified |
 | Uptime Kuma | `louislam/uptime-kuma:latest` | http://localhost:3001 | partially_verified |
 | Netdata | `netdata/netdata:latest` | http://localhost:19999 | partially_verified |
+| Changedetection.io | `ghcr.io/dgtlmoon/changedetection.io:latest` | 5000->5000/tcp | partially_verified |
 
 ## Music
 
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
 | Navidrome | `deluan/navidrome:latest` | http://localhost:4533 | partially_verified |
+| Lidarr | `lscr.io/linuxserver/lidarr:latest` | 8686->8686/tcp | partially_verified |
 
 ## Networking
 
@@ -213,6 +237,7 @@ Credentials shown here are local/demo values from the template. Change them befo
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
 | Memos | `ghcr.io/usememos/memos:stable` | http://localhost:5230 | partially_verified |
+| Joplin Server | `joplin/server:latest` | 22300->22300/tcp | partially_verified |
 
 ## Notifications
 
@@ -232,6 +257,7 @@ Credentials shown here are local/demo values from the template. Change them befo
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
 | PhotoPrism | `photoprism/photoprism:latest` | http://localhost:2342 | unknown |
+| Immich | `ghcr.io/immich-app/immich-server:release` | 2283->2283/tcp | partially_verified |
 
 ## Productivity
 
@@ -246,6 +272,12 @@ Credentials shown here are local/demo values from the template. Change them befo
 | --- | --- | --- | --- |
 | Mealie | `ghcr.io/mealie-recipes/mealie:latest` | http://localhost:9000 | partially_verified |
 
+## Remote Access
+
+| Template | Image | Access | Verification |
+| --- | --- | --- | --- |
+| RustDesk Server | `rustdesk/rustdesk-server:latest` | 21115->21115/tcp, 21116->21116/tcp, 21116->21116/udp, 21118->21118/tcp, 21117->21117/tcp, 21119->21119/tcp | partially_verified |
+
 ## Search
 
 | Template | Image | Access | Verification |
@@ -258,11 +290,23 @@ Credentials shown here are local/demo values from the template. Change them befo
 | --- | --- | --- | --- |
 | Vikunja | `vikunja/vikunja:latest` | http://localhost:3456 | partially_verified |
 
+## URL Shorteners
+
+| Template | Image | Access | Verification |
+| --- | --- | --- | --- |
+| Shlink | `shlinkio/shlink:latest` | http://localhost:8080 | partially_verified |
+
 ## VPN Control Plane
 
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
 | Headscale | `headscale/headscale:latest` | http://localhost:8080 | unknown |
+
+## Video Surveillance
+
+| Template | Image | Access | Verification |
+| --- | --- | --- | --- |
+| Frigate | `ghcr.io/blakeblackshear/frigate:stable` | 5000->5000/tcp, 1935->1935/tcp | partially_verified |
 
 ## Web
 
@@ -277,6 +321,7 @@ Credentials shown here are local/demo values from the template. Change them befo
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
 | BookStack | `lscr.io/linuxserver/bookstack:latest` | http://localhost:6875 | partially_verified |
+| Outline | `outlinewiki/outline:latest` | http://localhost:3000 | partially_verified |
 
 ## Per-template notes
 
@@ -1389,3 +1434,369 @@ Encrypted, incremental backup client with web interface
   - Open http://localhost:8200 and configure a destination and encryption passphrase during first run. No credentials are configured; PUID/PGID are 1000.
   - duplicati mounts a host path (/path/to/backups); review host-data and privilege exposure before use.
   - duplicati mounts a host path (/path/to/source); review host-data and privilege exposure before use.
+
+### Immich
+
+Self-hosted photo and video backup solution
+
+- Image: `ghcr.io/immich-app/immich-server:release`
+- Container name: `immich`
+- Documentation: https://immich.app
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 2283->2283/tcp
+- Environment: `DB_HOST=db` (immich-server), `DB_USERNAME=postgres` (immich-server), `DB_PASSWORD=postgres` (immich-server), `DB_DATABASE=immich` (immich-server), `REDIS_HOST=redis` (immich-server), `POSTGRES_PASSWORD=postgres` (db), `POSTGRES_DB=immich` (db)
+- Credentials: `DB_USERNAME=postgres` (configured; insecure demo default), `DB_PASSWORD=postgres` (configured; insecure demo default), `POSTGRES_PASSWORD=postgres` (configured; insecure demo default)
+- Volumes: `immich_photos->/usr/src/app/upload`, `immich_db->/var/lib/postgresql/data`
+- Setup notes:
+  - The bundled PostgreSQL and Redis services must be ready before the Immich server starts; allow a few minutes on first run.
+  - Open http://localhost:2283 and create the first admin account; photos persist in immich_photos. DB_USERNAME/DB_PASSWORD are demo credentials.
+  - immich-server.DB_USERNAME is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - immich-server.DB_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+
+### FreshRSS
+
+Self-hosted RSS feed aggregator and reader
+
+- Image: `freshrss/freshrss:latest`
+- Container name: `freshrss`
+- Documentation: https://freshrss.org
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 8080->80/tcp
+- Environment: `TZ=UTC` (freshrss), `CRON_MIN=1,31` (freshrss)
+- Credentials: unknown
+- Volumes: `freshrss_data->/var/www/FreshRSS/data`, `freshrss_extensions->/var/www/FreshRSS/extensions`
+- Setup notes:
+  - Open http://localhost:8080 and complete the FreshRSS installation wizard; feeds and settings persist in freshrss_data.
+  - CRON_MIN=1,31 schedules the feed refresher twice per hour. No admin credentials are preconfigured in Compose; host port 8080 is shared by many templates.
+
+### GitLab CE
+
+Complete DevOps platform with Git, CI/CD, and registry
+
+- Image: `gitlab/gitlab-ce:latest`
+- Container name: `gitlab`
+- Documentation: https://about.gitlab.com
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 8080->80/tcp, 8443->443/tcp, 2222->22/tcp
+- Environment: `GITLAB_OMNIBUS_CONFIG=|` (gitlab)
+- Credentials: unknown
+- Volumes: `gitlab_config->/etc/gitlab`, `gitlab_logs->/var/log/gitlab`, `gitlab_data->/var/opt/gitlab`
+- Setup notes:
+  - First run initializes the GitLab configuration and data directories; allow 3-5 minutes for startup before accessing http://localhost:8080.
+  - external_url is set to http://localhost:8080. The initial root password is generated and shown during first access; SSH is exposed on host port 2222 as an alternative.
+
+### RustDesk Server
+
+Self-hosted remote desktop server
+
+- Image: `rustdesk/rustdesk-server:latest`
+- Container name: `rustdesk`
+- Documentation: https://rustdesk.com
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 21115->21115/tcp, 21116->21116/tcp, 21116->21116/udp, 21118->21118/tcp, 21117->21117/tcp, 21119->21119/tcp
+- Environment: unknown
+- Credentials: unknown
+- Volumes: `rustdesk_data->/data`, `rustdesk_data->/data`
+- Setup notes:
+  - The hbbs (signal) and hbbr (relay) services share the rustdesk_data volume; both must be running for peer-to-peer connections.
+  - Ports 21115-21119 are used for remote desktop protocol. No relays, keys, or authentication are configured in Compose; replace rustdesk.example.com with the actual server address in hbbs command if needed.
+
+### Shlink
+
+Self-hosted URL shortener with REST API
+
+- Image: `shlinkio/shlink:latest`
+- Container name: `shlink`
+- Documentation: https://shlink.io
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 8080->8080/tcp
+- Environment: `DEFAULT_DOMAIN=localhost:8080` (shlink), `IS_HTTPS_ENABLED=false` (shlink), `DB_DRIVER=postgres` (shlink), `DB_HOST=db` (shlink), `DB_NAME=shlink` (shlink), `DB_USER=shlink` (shlink), `DB_PASSWORD=shlink` (shlink), `POSTGRES_DB=shlink` (db), `POSTGRES_USER=shlink` (db), `POSTGRES_PASSWORD=shlink` (db)
+- Credentials: `DB_USER=shlink` (configured; insecure demo default), `DB_PASSWORD=shlink` (configured; insecure demo default), `POSTGRES_USER=shlink` (configured; insecure demo default), `POSTGRES_PASSWORD=shlink` (configured; insecure demo default)
+- Volumes: `shlink_data->/etc/shlink`, `shlink_db->/var/lib/postgresql/data`
+- Setup notes:
+  - The bundled PostgreSQL service initializes database shlink; wait for it before accessing the API at http://localhost:8080.
+  - DEFAULT_DOMAIN is localhost:8080 and database credentials are demo values. Short URLs created via the API will use the configured domain; the web interface is available through a separate Shlink web-client.
+  - shlink.DB_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - shlink.DB_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - db.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+
+### Grocy
+
+Household management and grocery tracking
+
+- Image: `ghcr.io/grocy/grocy:latest`
+- Container name: `grocy`
+- Documentation: https://grocy.info
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 9283->80/tcp
+- Environment: `TZ=UTC` (grocy)
+- Credentials: unknown
+- Volumes: `grocy_data->/var/www/html/data`, `grocy_plugins->/var/www/html/plugins`
+- Setup notes:
+  - Open http://localhost:9283 and register the first user; household data persists in grocy_data.
+  - No demo credentials are supplied. Default location and stock settings are image-dependent; plugins directory is empty by default.
+
+### Umami
+
+Simple, fast, privacy-focused web analytics
+
+- Image: `ghcr.io/umami-software/umami:latest`
+- Container name: `umami`
+- Documentation: https://umami.is
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 3000->3000/tcp
+- Environment: `DATABASE_URL=postgresql://umami:umami@db:5432/umami` (umami), `DATABASE_TYPE=postgresql` (umami), `APP_SECRET=change-me-to-a-random-string` (umami), `POSTGRES_DB=umami` (db), `POSTGRES_USER=umami` (db), `POSTGRES_PASSWORD=umami` (db)
+- Credentials: `APP_SECRET=change-me-to-a-random-string` (configured; insecure demo default), `POSTGRES_USER=umami` (configured; insecure demo default), `POSTGRES_PASSWORD=umami` (configured; insecure demo default)
+- Volumes: `umami_db->/var/lib/postgresql/data`
+- Setup notes:
+  - The bundled PostgreSQL service initializes database umami; wait for it before opening http://localhost:3000.
+  - APP_SECRET must be changed before production use. Database credentials are demo values; host port 3000 may conflict with other templates.
+  - umami.APP_SECRET is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - db.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+
+### Joplin Server
+
+Note-taking and to-do app with synchronization
+
+- Image: `joplin/server:latest`
+- Container name: `joplin`
+- Documentation: https://joplinapp.org
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 22300->22300/tcp
+- Environment: `APP_BASE_URL=http://localhost:22300` (joplin), `DB_CLIENT=pg` (joplin), `POSTGRES_PASSWORD=joplin` (joplin), `POSTGRES_DATABASE=joplin` (joplin), `POSTGRES_USER=joplin` (joplin), `POSTGRES_PORT=5432` (joplin), `POSTGRES_HOST=db` (joplin), `POSTGRES_DB=joplin` (db), `POSTGRES_USER=joplin` (db), `POSTGRES_PASSWORD=joplin` (db)
+- Credentials: `POSTGRES_PASSWORD=joplin` (configured; insecure demo default), `POSTGRES_USER=joplin` (configured; insecure demo default), `POSTGRES_USER=joplin` (configured; insecure demo default), `POSTGRES_PASSWORD=joplin` (configured; insecure demo default)
+- Volumes: `joplin_data->/home/joplin/data`, `joplin_db->/var/lib/postgresql/data`
+- Setup notes:
+  - The bundled PostgreSQL service initializes database joplin; wait for it before accessing the API at http://localhost:22300.
+  - All database credentials are demo values. APP_BASE_URL is fixed to localhost:22300; mail and email sync settings are not configured.
+  - joplin.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - joplin.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - db.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+
+### Outline
+
+Modern knowledge base and wiki for teams
+
+- Image: `outlinewiki/outline:latest`
+- Container name: `outline`
+- Documentation: https://getoutline.com
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 3000->3000/tcp
+- Environment: `PGSSLMODE=disable` (outline), `DB_URL=postgres://outline:outline@db:5432/outline` (outline), `SECRET_KEY=change-me-to-a-random-string` (outline), `UTILS_SECRET=change-me-to-another-random-string` (outline), `REDIS_URL=redis://redis:6379` (outline), `URL=http://localhost:3000` (outline), `POSTGRES_DB=outline` (db), `POSTGRES_USER=outline` (db), `POSTGRES_PASSWORD=outline` (db)
+- Credentials: `SECRET_KEY=change-me-to-a-random-string` (configured; insecure demo default), `UTILS_SECRET=change-me-to-another-random-string` (configured; insecure demo default), `POSTGRES_USER=outline` (configured; insecure demo default), `POSTGRES_PASSWORD=outline` (configured; insecure demo default)
+- Volumes: `outline_data->/var/lib/outline/data`, `outline_db->/var/lib/postgresql/data`
+- Setup notes:
+  - The bundled PostgreSQL and Redis services must be ready before Outline starts; allow their initialization on first run.
+  - Open http://localhost:3000 after startup. SECRET_KEY and UTILS_SECRET must be changed before production use; Slack/OIDC SSO and email are not configured.
+  - outline.SECRET_KEY is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - outline.UTILS_SECRET is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - db.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+
+### Lidarr
+
+Music collection manager and download automator
+
+- Image: `lscr.io/linuxserver/lidarr:latest`
+- Container name: `lidarr`
+- Documentation: https://lidarr.audio
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 8686->8686/tcp
+- Environment: `PUID=1000` (lidarr), `PGID=1000` (lidarr), `TZ=UTC` (lidarr)
+- Credentials: unknown
+- Volumes: `lidarr_config->/config`, `/path/to/music->/music`, `/path/to/downloads->/downloads`
+- Setup notes:
+  - Replace /path/to/music and /path/to/downloads with host directories before starting; both are mounted into the container.
+  - Open http://localhost:8686 and complete application setup. No login is configured in Compose; PUID/PGID are 1000 and download client settings are unknown.
+  - lidarr mounts a host path (/path/to/music); review host-data and privilege exposure before use.
+  - lidarr mounts a host path (/path/to/downloads); review host-data and privilege exposure before use.
+
+### Bazarr
+
+Subtitle management and download tool for Sonarr and Radarr
+
+- Image: `lscr.io/linuxserver/bazarr:latest`
+- Container name: `bazarr`
+- Documentation: https://bazarr.media
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 6767->6767/tcp
+- Environment: `PUID=1000` (bazarr), `PGID=1000` (bazarr), `TZ=UTC` (bazarr)
+- Credentials: unknown
+- Volumes: `bazarr_config->/config`, `/path/to/movies->/movies`, `/path/to/tv->/tv`
+- Setup notes:
+  - Replace /path/to/movies and /path/to/tv with host media directories before starting; both are mounted into the container.
+  - Open http://localhost:6767 and configure Sonarr/Radarr connections during setup. No credentials are configured; PUID/PGID are 1000.
+  - bazarr mounts a host path (/path/to/movies); review host-data and privilege exposure before use.
+  - bazarr mounts a host path (/path/to/tv); review host-data and privilege exposure before use.
+
+### Jackett
+
+Torrent indexer proxy and search aggregator
+
+- Image: `lscr.io/linuxserver/jackett:latest`
+- Container name: `jackett`
+- Documentation: https://github.com/Jackett/Jackett
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 9117->9117/tcp
+- Environment: `PUID=1000` (jackett), `PGID=1000` (jackett), `TZ=UTC` (jackett)
+- Credentials: unknown
+- Volumes: `jackett_config->/config`, `/path/to/downloads->/downloads`
+- Setup notes:
+  - Replace /path/to/downloads with the host download directory before starting; it is mounted at /downloads.
+  - Open http://localhost:9117 and configure indexers during setup. No credentials are configured; PUID/PGID are 1000.
+  - jackett mounts a host path (/path/to/downloads); review host-data and privilege exposure before use.
+
+### NocoDB
+
+Open-source Airtable alternative for building databases
+
+- Image: `nocodb/nocodb:latest`
+- Container name: `nocodb`
+- Documentation: https://nocodb.com
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 8080->8080/tcp
+- Environment: unknown
+- Credentials: unknown
+- Volumes: `nocodb_data->/usr/app/data`
+- Setup notes:
+  - Open http://localhost:8080 and create the first project; data persists in nocodb_data using the built-in SQLite store.
+  - No external database, email, or credentials are configured. Production use should add a PostgreSQL backend; host port 8080 may conflict.
+
+### InfluxDB
+
+Time-series database for metrics and events
+
+- Image: `influxdb:latest`
+- Container name: `influxdb`
+- Documentation: https://influxdata.com
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 8086->8086/tcp
+- Environment: `INFLUXDB_DB=metrics` (influxdb), `INFLUXDB_ADMIN_USER=admin` (influxdb), `INFLUXDB_ADMIN_PASSWORD=admin123` (influxdb)
+- Credentials: `INFLUXDB_ADMIN_USER=admin` (configured; insecure demo default), `INFLUXDB_ADMIN_PASSWORD=admin123` (configured; insecure demo default)
+- Volumes: `influxdb_data->/var/lib/influxdb2`
+- Setup notes:
+  - Open http://localhost:8086 and complete the initial onboarding; time-series data persists in influxdb_data.
+  - INFLUXDB_ADMIN_USER and INFLUXDB_ADMIN_PASSWORD are demo credentials. Buckets, tokens, and retention policies are not configured by Compose.
+  - influxdb.INFLUXDB_ADMIN_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - influxdb.INFLUXDB_ADMIN_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+
+### Frigate
+
+AI-powered NVR for IP cameras with object detection
+
+- Image: `ghcr.io/blakeblackshear/frigate:stable`
+- Container name: `frigate`
+- Documentation: https://frigate.video
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 5000->5000/tcp, 1935->1935/tcp
+- Environment: unknown
+- Credentials: unknown
+- Volumes: `frigate_config->/config`, `frigate_media->/media/frigate`, `/etc/localtime->/etc/localtime`, `type-> tmpfs`
+- Setup notes:
+  - Known hardware dependency: Frigate requires a GPU or AI accelerator (e.g., Google Coral) for real-time object detection.
+  - The config volume is mounted at /config but no frigate.yml is supplied; create one before first run with camera feeds and detection zones. HTTP and RTMP ports are exposed.
+  - frigate mounts a host path (/etc/localtime); review host-data and privilege exposure before use.
+
+### Activepieces
+
+No-code workflow automation platform
+
+- Image: `activepieces/activepieces:latest`
+- Container name: `activepieces`
+- Documentation: https://activepieces.com
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 8080->80/tcp
+- Environment: `AP_ENCRYPTION_KEY=change-me-to-a-random-string` (activepieces), `AP_JWT_SECRET=change-me-to-another-string` (activepieces), `AP_POSTGRES_DATABASE=activepieces` (activepieces), `AP_POSTGRES_HOST=db` (activepieces), `AP_POSTGRES_PORT=5432` (activepieces), `AP_POSTGRES_USERNAME=activepieces` (activepieces), `AP_POSTGRES_PASSWORD=activepieces` (activepieces), `POSTGRES_DB=activepieces` (db), `POSTGRES_USER=activepieces` (db), `POSTGRES_PASSWORD=activepieces` (db)
+- Credentials: `AP_ENCRYPTION_KEY=change-me-to-a-random-string` (configured; insecure demo default), `AP_JWT_SECRET=change-me-to-another-string` (configured; insecure demo default), `AP_POSTGRES_USERNAME=activepieces` (configured; insecure demo default), `AP_POSTGRES_PASSWORD=activepieces` (configured; insecure demo default), `POSTGRES_USER=activepieces` (configured; insecure demo default), `POSTGRES_PASSWORD=activepieces` (configured; insecure demo default)
+- Volumes: `activepieces_data->/usr/src/app/dist/packages`, `activepieces_db->/var/lib/postgresql/data`
+- Setup notes:
+  - Open http://localhost:8080 and complete the initial setup after the PostgreSQL database initializes.
+  - Change AP_ENCRYPTION_KEY and AP_JWT_SECRET before exposing the platform; bundled database credentials are demo values.
+  - activepieces.AP_ENCRYPTION_KEY is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - activepieces.AP_JWT_SECRET is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - activepieces.AP_POSTGRES_USERNAME is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - activepieces.AP_POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - db.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+
+### Changedetection.io
+
+Monitor websites for changes and get notifications
+
+- Image: `ghcr.io/dgtlmoon/changedetection.io:latest`
+- Container name: `changedetection`
+- Documentation: https://changedetection.io
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 5000->5000/tcp
+- Environment: `PUID=1000` (changedetection), `PGID=1000` (changedetection)
+- Credentials: unknown
+- Volumes: `changedetection_data->/datastore`
+- Setup notes:
+  - Open http://localhost:5000 and create the first account; watch data persists in changedetection_data.
+  - No SMTP or notification providers are configured. PUID/PGID are 1000; host port 5000 must be reachable from monitoring sources.
+
+### PostHog
+
+Product analytics, feature flags, and session recording
+
+- Image: `posthog/posthog:latest`
+- Container name: `posthog`
+- Documentation: https://posthog.com
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 8000->8000/tcp
+- Environment: `POSTHOG_REDIS_HOST=redis` (posthog), `POSTHOG_DB_HOST=db` (posthog), `POSTHOG_DB_NAME=posthog` (posthog), `POSTHOG_DB_USER=posthog` (posthog), `POSTHOG_DB_PASSWORD=posthog` (posthog), `POSTGRES_DB=posthog` (db), `POSTGRES_USER=posthog` (db), `POSTGRES_PASSWORD=posthog` (db)
+- Credentials: `POSTHOG_DB_USER=posthog` (configured; insecure demo default), `POSTHOG_DB_PASSWORD=posthog` (configured; insecure demo default), `POSTGRES_USER=posthog` (configured; insecure demo default), `POSTGRES_PASSWORD=posthog` (configured; insecure demo default)
+- Volumes: `posthog_data->/var/lib/posthog`, `posthog_db->/var/lib/postgresql/data`
+- Setup notes:
+  - The bundled PostgreSQL and Redis services start alongside PostHog; allow a few minutes for database migrations before accessing http://localhost:8000.
+  - Database credentials are demo values. SMTP, SSO, and feature-flag configuration are not supplied; first access creates the initial organization and user.
+  - posthog.POSTHOG_DB_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - posthog.POSTHOG_DB_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - db.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+
+### Wallabag
+
+Self-hosted read-it-later and article saving service
+
+- Image: `wallabag/wallabag:latest`
+- Container name: `wallabag`
+- Documentation: https://wallabag.org
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 8080->80/tcp
+- Environment: `SYMFONY__ENV__DATABASE_DRIVER=pdo_pgsql` (wallabag), `SYMFONY__ENV__DATABASE_HOST=db` (wallabag), `SYMFONY__ENV__DATABASE_PORT=5432` (wallabag), `SYMFONY__ENV__DATABASE_NAME=wallabag` (wallabag), `SYMFONY__ENV__DATABASE_USER=wallabag` (wallabag), `SYMFONY__ENV__DATABASE_PASSWORD=wallabag` (wallabag), `SYMFONY__ENV__MAILER_HOST=127.0.0.1` (wallabag), `SYMFONY__ENV__MAILER_USER=~` (wallabag), `SYMFONY__ENV__MAILER_PASSWORD=~` (wallabag), `DOMAIN_NAME=http://localhost:8080` (wallabag), `POSTGRES_DB=wallabag` (db), `POSTGRES_USER=wallabag` (db), `POSTGRES_PASSWORD=wallabag` (db)
+- Credentials: `SYMFONY__ENV__DATABASE_USER=wallabag` (configured; insecure demo default), `SYMFONY__ENV__DATABASE_PASSWORD=wallabag` (configured; insecure demo default), `SYMFONY__ENV__MAILER_USER=~` (configured; insecure demo default), `SYMFONY__ENV__MAILER_PASSWORD=~` (configured; insecure demo default), `POSTGRES_USER=wallabag` (configured; insecure demo default), `POSTGRES_PASSWORD=wallabag` (configured; insecure demo default)
+- Volumes: `wallabag_data->/var/www/wallabag/data`, `wallabag_db->/var/lib/postgresql/data`
+- Setup notes:
+  - The bundled PostgreSQL service initializes database wallabag; allow database setup before completing the installer at http://localhost:8080.
+  - All database credentials are demo values. DOMAIN_NAME is set to http://localhost:8080 and mailer settings are left unconfigured (127.0.0.1 placeholder).
+  - wallabag.SYMFONY__ENV__DATABASE_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - wallabag.SYMFONY__ENV__DATABASE_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - wallabag.SYMFONY__ENV__MAILER_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - wallabag.SYMFONY__ENV__MAILER_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - db.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+
+### Mattermost
+
+Self-hosted team collaboration and messaging platform
+
+- Image: `mattermost/mattermost-team-edition:latest`
+- Container name: `mattermost`
+- Documentation: https://mattermost.com
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 8065->8065/tcp
+- Environment: `MM_USERNAME=mmuser` (mattermost), `MM_PASSWORD=mmuser_password` (mattermost), `MM_DBNAME=mattermost` (mattermost), `MM_SQLSETTINGS_DATASOURCE=postgres://mmuser:mmuser_password@db:5432/mattermost?sslmode=disable` (mattermost), `POSTGRES_DB=mattermost` (db), `POSTGRES_USER=mmuser` (db), `POSTGRES_PASSWORD=mmuser_password` (db)
+- Credentials: `MM_USERNAME=mmuser` (configured; insecure demo default), `MM_PASSWORD=mmuser_password` (configured; insecure demo default), `POSTGRES_USER=mmuser` (configured; insecure demo default), `POSTGRES_PASSWORD=mmuser_password` (configured; insecure demo default)
+- Volumes: `mattermost_config->/mattermost/config`, `mattermost_data->/mattermost/data`, `mattermost_logs->/mattermost/logs`, `mattermost_plugins->/mattermost/client-plugins`, `mattermost_db->/var/lib/postgresql/data`
+- Setup notes:
+  - The bundled PostgreSQL service initializes database mattermost; allow database initialization before accessing http://localhost:8065.
+  - MM_USERNAME and MM_PASSWORD are demo database credentials. No admin account, email, or team settings are configured in Compose.
+  - mattermost.MM_USERNAME is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - mattermost.MM_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - db.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.

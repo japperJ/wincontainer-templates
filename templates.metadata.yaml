@@ -4727,5 +4727,1993 @@
       "source": "templates.yaml and repository research table",
       "runtime_test": "unknown"
     }
+  },
+  {
+    "name": "Immich",
+    "image": "ghcr.io/immich-app/immich-server:release",
+    "category": "Photo Management",
+    "description": "Self-hosted photo and video backup solution",
+    "container_name": "immich",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "immich-server",
+          "host": 2283,
+          "container": 2283,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "immich-server",
+        "name": "DB_HOST",
+        "value": "db"
+      },
+      {
+        "service": "immich-server",
+        "name": "DB_USERNAME",
+        "value": "postgres"
+      },
+      {
+        "service": "immich-server",
+        "name": "DB_PASSWORD",
+        "value": "postgres"
+      },
+      {
+        "service": "immich-server",
+        "name": "DB_DATABASE",
+        "value": "immich"
+      },
+      {
+        "service": "immich-server",
+        "name": "REDIS_HOST",
+        "value": "redis"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_PASSWORD",
+        "value": "postgres"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_DB",
+        "value": "immich"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "immich-server",
+        "name": "DB_USERNAME",
+        "value": "postgres",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "immich-server",
+        "name": "DB_PASSWORD",
+        "value": "postgres",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_PASSWORD",
+        "value": "postgres",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "immich-server",
+        "source": "immich_photos",
+        "target": "/usr/src/app/upload",
+        "read_only": false
+      },
+      {
+        "service": "db",
+        "source": "immich_db",
+        "target": "/var/lib/postgresql/data",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "The bundled PostgreSQL and Redis services must be ready before the Immich server starts; allow a few minutes on first run.",
+      "Open http://localhost:2283 and create the first admin account; photos persist in immich_photos. DB_USERNAME/DB_PASSWORD are demo credentials.",
+      "immich-server.DB_USERNAME is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "immich-server.DB_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://immich.app"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "FreshRSS",
+    "image": "freshrss/freshrss:latest",
+    "category": "Feed Reader",
+    "description": "Self-hosted RSS feed aggregator and reader",
+    "container_name": "freshrss",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8080"
+      ],
+      "ports": [
+        {
+          "service": "freshrss",
+          "host": 8080,
+          "container": 80,
+          "protocol": "tcp",
+          "url": "http://localhost:8080"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "freshrss",
+        "name": "TZ",
+        "value": "UTC"
+      },
+      {
+        "service": "freshrss",
+        "name": "CRON_MIN",
+        "value": "1,31"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "freshrss",
+        "source": "freshrss_data",
+        "target": "/var/www/FreshRSS/data",
+        "read_only": false
+      },
+      {
+        "service": "freshrss",
+        "source": "freshrss_extensions",
+        "target": "/var/www/FreshRSS/extensions",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Open http://localhost:8080 and complete the FreshRSS installation wizard; feeds and settings persist in freshrss_data.",
+      "CRON_MIN=1,31 schedules the feed refresher twice per hour. No admin credentials are preconfigured in Compose; host port 8080 is shared by many templates."
+    ],
+    "documentation_urls": [
+      "https://freshrss.org"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "GitLab CE",
+    "image": "gitlab/gitlab-ce:latest",
+    "category": "Development",
+    "description": "Complete DevOps platform with Git, CI/CD, and registry",
+    "container_name": "gitlab",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8080",
+        "http://localhost:8443"
+      ],
+      "ports": [
+        {
+          "service": "gitlab",
+          "host": 8080,
+          "container": 80,
+          "protocol": "tcp",
+          "url": "http://localhost:8080"
+        },
+        {
+          "service": "gitlab",
+          "host": 8443,
+          "container": 443,
+          "protocol": "tcp",
+          "url": "http://localhost:8443"
+        },
+        {
+          "service": "gitlab",
+          "host": 2222,
+          "container": 22,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "gitlab",
+        "name": "GITLAB_OMNIBUS_CONFIG",
+        "value": "|"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "gitlab",
+        "source": "gitlab_config",
+        "target": "/etc/gitlab",
+        "read_only": false
+      },
+      {
+        "service": "gitlab",
+        "source": "gitlab_logs",
+        "target": "/var/log/gitlab",
+        "read_only": false
+      },
+      {
+        "service": "gitlab",
+        "source": "gitlab_data",
+        "target": "/var/opt/gitlab",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "First run initializes the GitLab configuration and data directories; allow 3-5 minutes for startup before accessing http://localhost:8080.",
+      "external_url is set to http://localhost:8080. The initial root password is generated and shown during first access; SSH is exposed on host port 2222 as an alternative."
+    ],
+    "documentation_urls": [
+      "https://about.gitlab.com"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "RustDesk Server",
+    "image": "rustdesk/rustdesk-server:latest",
+    "category": "Remote Access",
+    "description": "Self-hosted remote desktop server",
+    "container_name": "rustdesk",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "hbbs",
+          "host": 21115,
+          "container": 21115,
+          "protocol": "tcp"
+        },
+        {
+          "service": "hbbs",
+          "host": 21116,
+          "container": 21116,
+          "protocol": "tcp"
+        },
+        {
+          "service": "hbbs",
+          "host": 21116,
+          "container": 21116,
+          "protocol": "udp"
+        },
+        {
+          "service": "hbbs",
+          "host": 21118,
+          "container": 21118,
+          "protocol": "tcp"
+        },
+        {
+          "service": "hbbr",
+          "host": 21117,
+          "container": 21117,
+          "protocol": "tcp"
+        },
+        {
+          "service": "hbbr",
+          "host": 21119,
+          "container": 21119,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "hbbs",
+        "source": "rustdesk_data",
+        "target": "/data",
+        "read_only": false
+      },
+      {
+        "service": "hbbr",
+        "source": "rustdesk_data",
+        "target": "/data",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "The hbbs (signal) and hbbr (relay) services share the rustdesk_data volume; both must be running for peer-to-peer connections.",
+      "Ports 21115-21119 are used for remote desktop protocol. No relays, keys, or authentication are configured in Compose; replace rustdesk.example.com with the actual server address in hbbs command if needed."
+    ],
+    "documentation_urls": [
+      "https://rustdesk.com"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Shlink",
+    "image": "shlinkio/shlink:latest",
+    "category": "URL Shorteners",
+    "description": "Self-hosted URL shortener with REST API",
+    "container_name": "shlink",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8080"
+      ],
+      "ports": [
+        {
+          "service": "shlink",
+          "host": 8080,
+          "container": 8080,
+          "protocol": "tcp",
+          "url": "http://localhost:8080"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "shlink",
+        "name": "DEFAULT_DOMAIN",
+        "value": "localhost:8080"
+      },
+      {
+        "service": "shlink",
+        "name": "IS_HTTPS_ENABLED",
+        "value": "false"
+      },
+      {
+        "service": "shlink",
+        "name": "DB_DRIVER",
+        "value": "postgres"
+      },
+      {
+        "service": "shlink",
+        "name": "DB_HOST",
+        "value": "db"
+      },
+      {
+        "service": "shlink",
+        "name": "DB_NAME",
+        "value": "shlink"
+      },
+      {
+        "service": "shlink",
+        "name": "DB_USER",
+        "value": "shlink"
+      },
+      {
+        "service": "shlink",
+        "name": "DB_PASSWORD",
+        "value": "shlink"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_DB",
+        "value": "shlink"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_USER",
+        "value": "shlink"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_PASSWORD",
+        "value": "shlink"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "shlink",
+        "name": "DB_USER",
+        "value": "shlink",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "shlink",
+        "name": "DB_PASSWORD",
+        "value": "shlink",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_USER",
+        "value": "shlink",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_PASSWORD",
+        "value": "shlink",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "shlink",
+        "source": "shlink_data",
+        "target": "/etc/shlink",
+        "read_only": false
+      },
+      {
+        "service": "db",
+        "source": "shlink_db",
+        "target": "/var/lib/postgresql/data",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "The bundled PostgreSQL service initializes database shlink; wait for it before accessing the API at http://localhost:8080.",
+      "DEFAULT_DOMAIN is localhost:8080 and database credentials are demo values. Short URLs created via the API will use the configured domain; the web interface is available through a separate Shlink web-client.",
+      "shlink.DB_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "shlink.DB_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://shlink.io"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Grocy",
+    "image": "ghcr.io/grocy/grocy:latest",
+    "category": "Home",
+    "description": "Household management and grocery tracking",
+    "container_name": "grocy",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:9283"
+      ],
+      "ports": [
+        {
+          "service": "grocy",
+          "host": 9283,
+          "container": 80,
+          "protocol": "tcp",
+          "url": "http://localhost:9283"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "grocy",
+        "name": "TZ",
+        "value": "UTC"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "grocy",
+        "source": "grocy_data",
+        "target": "/var/www/html/data",
+        "read_only": false
+      },
+      {
+        "service": "grocy",
+        "source": "grocy_plugins",
+        "target": "/var/www/html/plugins",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Open http://localhost:9283 and register the first user; household data persists in grocy_data.",
+      "No demo credentials are supplied. Default location and stock settings are image-dependent; plugins directory is empty by default."
+    ],
+    "documentation_urls": [
+      "https://grocy.info"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Umami",
+    "image": "ghcr.io/umami-software/umami:latest",
+    "category": "Analytics",
+    "description": "Simple, fast, privacy-focused web analytics",
+    "container_name": "umami",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:3000"
+      ],
+      "ports": [
+        {
+          "service": "umami",
+          "host": 3000,
+          "container": 3000,
+          "protocol": "tcp",
+          "url": "http://localhost:3000"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "umami",
+        "name": "DATABASE_URL",
+        "value": "postgresql://umami:umami@db:5432/umami"
+      },
+      {
+        "service": "umami",
+        "name": "DATABASE_TYPE",
+        "value": "postgresql"
+      },
+      {
+        "service": "umami",
+        "name": "APP_SECRET",
+        "value": "change-me-to-a-random-string"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_DB",
+        "value": "umami"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_USER",
+        "value": "umami"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_PASSWORD",
+        "value": "umami"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "umami",
+        "name": "APP_SECRET",
+        "value": "change-me-to-a-random-string",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_USER",
+        "value": "umami",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_PASSWORD",
+        "value": "umami",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "db",
+        "source": "umami_db",
+        "target": "/var/lib/postgresql/data",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "The bundled PostgreSQL service initializes database umami; wait for it before opening http://localhost:3000.",
+      "APP_SECRET must be changed before production use. Database credentials are demo values; host port 3000 may conflict with other templates.",
+      "umami.APP_SECRET is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://umami.is"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Joplin Server",
+    "image": "joplin/server:latest",
+    "category": "Notes",
+    "description": "Note-taking and to-do app with synchronization",
+    "container_name": "joplin",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "joplin",
+          "host": 22300,
+          "container": 22300,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "joplin",
+        "name": "APP_BASE_URL",
+        "value": "http://localhost:22300"
+      },
+      {
+        "service": "joplin",
+        "name": "DB_CLIENT",
+        "value": "pg"
+      },
+      {
+        "service": "joplin",
+        "name": "POSTGRES_PASSWORD",
+        "value": "joplin"
+      },
+      {
+        "service": "joplin",
+        "name": "POSTGRES_DATABASE",
+        "value": "joplin"
+      },
+      {
+        "service": "joplin",
+        "name": "POSTGRES_USER",
+        "value": "joplin"
+      },
+      {
+        "service": "joplin",
+        "name": "POSTGRES_PORT",
+        "value": 5432
+      },
+      {
+        "service": "joplin",
+        "name": "POSTGRES_HOST",
+        "value": "db"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_DB",
+        "value": "joplin"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_USER",
+        "value": "joplin"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_PASSWORD",
+        "value": "joplin"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "joplin",
+        "name": "POSTGRES_PASSWORD",
+        "value": "joplin",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "joplin",
+        "name": "POSTGRES_USER",
+        "value": "joplin",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_USER",
+        "value": "joplin",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_PASSWORD",
+        "value": "joplin",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "joplin",
+        "source": "joplin_data",
+        "target": "/home/joplin/data",
+        "read_only": false
+      },
+      {
+        "service": "db",
+        "source": "joplin_db",
+        "target": "/var/lib/postgresql/data",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "The bundled PostgreSQL service initializes database joplin; wait for it before accessing the API at http://localhost:22300.",
+      "All database credentials are demo values. APP_BASE_URL is fixed to localhost:22300; mail and email sync settings are not configured.",
+      "joplin.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "joplin.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://joplinapp.org"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Outline",
+    "image": "outlinewiki/outline:latest",
+    "category": "Wiki",
+    "description": "Modern knowledge base and wiki for teams",
+    "container_name": "outline",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:3000"
+      ],
+      "ports": [
+        {
+          "service": "outline",
+          "host": 3000,
+          "container": 3000,
+          "protocol": "tcp",
+          "url": "http://localhost:3000"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "outline",
+        "name": "PGSSLMODE",
+        "value": "disable"
+      },
+      {
+        "service": "outline",
+        "name": "DB_URL",
+        "value": "postgres://outline:outline@db:5432/outline"
+      },
+      {
+        "service": "outline",
+        "name": "SECRET_KEY",
+        "value": "change-me-to-a-random-string"
+      },
+      {
+        "service": "outline",
+        "name": "UTILS_SECRET",
+        "value": "change-me-to-another-random-string"
+      },
+      {
+        "service": "outline",
+        "name": "REDIS_URL",
+        "value": "redis://redis:6379"
+      },
+      {
+        "service": "outline",
+        "name": "URL",
+        "value": "http://localhost:3000"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_DB",
+        "value": "outline"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_USER",
+        "value": "outline"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_PASSWORD",
+        "value": "outline"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "outline",
+        "name": "SECRET_KEY",
+        "value": "change-me-to-a-random-string",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "outline",
+        "name": "UTILS_SECRET",
+        "value": "change-me-to-another-random-string",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_USER",
+        "value": "outline",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_PASSWORD",
+        "value": "outline",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "outline",
+        "source": "outline_data",
+        "target": "/var/lib/outline/data",
+        "read_only": false
+      },
+      {
+        "service": "db",
+        "source": "outline_db",
+        "target": "/var/lib/postgresql/data",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "The bundled PostgreSQL and Redis services must be ready before Outline starts; allow their initialization on first run.",
+      "Open http://localhost:3000 after startup. SECRET_KEY and UTILS_SECRET must be changed before production use; Slack/OIDC SSO and email are not configured.",
+      "outline.SECRET_KEY is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "outline.UTILS_SECRET is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://getoutline.com"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Lidarr",
+    "image": "lscr.io/linuxserver/lidarr:latest",
+    "category": "Music",
+    "description": "Music collection manager and download automator",
+    "container_name": "lidarr",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "lidarr",
+          "host": 8686,
+          "container": 8686,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "lidarr",
+        "name": "PUID",
+        "value": 1000
+      },
+      {
+        "service": "lidarr",
+        "name": "PGID",
+        "value": 1000
+      },
+      {
+        "service": "lidarr",
+        "name": "TZ",
+        "value": "UTC"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "lidarr",
+        "source": "lidarr_config",
+        "target": "/config",
+        "read_only": false
+      },
+      {
+        "service": "lidarr",
+        "source": "/path/to/music",
+        "target": "/music",
+        "read_only": false
+      },
+      {
+        "service": "lidarr",
+        "source": "/path/to/downloads",
+        "target": "/downloads",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Replace /path/to/music and /path/to/downloads with host directories before starting; both are mounted into the container.",
+      "Open http://localhost:8686 and complete application setup. No login is configured in Compose; PUID/PGID are 1000 and download client settings are unknown.",
+      "lidarr mounts a host path (/path/to/music); review host-data and privilege exposure before use.",
+      "lidarr mounts a host path (/path/to/downloads); review host-data and privilege exposure before use."
+    ],
+    "documentation_urls": [
+      "https://lidarr.audio"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Bazarr",
+    "image": "lscr.io/linuxserver/bazarr:latest",
+    "category": "Media",
+    "description": "Subtitle management and download tool for Sonarr and Radarr",
+    "container_name": "bazarr",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "bazarr",
+          "host": 6767,
+          "container": 6767,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "bazarr",
+        "name": "PUID",
+        "value": 1000
+      },
+      {
+        "service": "bazarr",
+        "name": "PGID",
+        "value": 1000
+      },
+      {
+        "service": "bazarr",
+        "name": "TZ",
+        "value": "UTC"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "bazarr",
+        "source": "bazarr_config",
+        "target": "/config",
+        "read_only": false
+      },
+      {
+        "service": "bazarr",
+        "source": "/path/to/movies",
+        "target": "/movies",
+        "read_only": false
+      },
+      {
+        "service": "bazarr",
+        "source": "/path/to/tv",
+        "target": "/tv",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Replace /path/to/movies and /path/to/tv with host media directories before starting; both are mounted into the container.",
+      "Open http://localhost:6767 and configure Sonarr/Radarr connections during setup. No credentials are configured; PUID/PGID are 1000.",
+      "bazarr mounts a host path (/path/to/movies); review host-data and privilege exposure before use.",
+      "bazarr mounts a host path (/path/to/tv); review host-data and privilege exposure before use."
+    ],
+    "documentation_urls": [
+      "https://bazarr.media"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Jackett",
+    "image": "lscr.io/linuxserver/jackett:latest",
+    "category": "Downloads",
+    "description": "Torrent indexer proxy and search aggregator",
+    "container_name": "jackett",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "jackett",
+          "host": 9117,
+          "container": 9117,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "jackett",
+        "name": "PUID",
+        "value": 1000
+      },
+      {
+        "service": "jackett",
+        "name": "PGID",
+        "value": 1000
+      },
+      {
+        "service": "jackett",
+        "name": "TZ",
+        "value": "UTC"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "jackett",
+        "source": "jackett_config",
+        "target": "/config",
+        "read_only": false
+      },
+      {
+        "service": "jackett",
+        "source": "/path/to/downloads",
+        "target": "/downloads",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Replace /path/to/downloads with the host download directory before starting; it is mounted at /downloads.",
+      "Open http://localhost:9117 and configure indexers during setup. No credentials are configured; PUID/PGID are 1000.",
+      "jackett mounts a host path (/path/to/downloads); review host-data and privilege exposure before use."
+    ],
+    "documentation_urls": [
+      "https://github.com/Jackett/Jackett"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "NocoDB",
+    "image": "nocodb/nocodb:latest",
+    "category": "Databases",
+    "description": "Open-source Airtable alternative for building databases",
+    "container_name": "nocodb",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8080"
+      ],
+      "ports": [
+        {
+          "service": "nocodb",
+          "host": 8080,
+          "container": 8080,
+          "protocol": "tcp",
+          "url": "http://localhost:8080"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "nocodb",
+        "source": "nocodb_data",
+        "target": "/usr/app/data",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Open http://localhost:8080 and create the first project; data persists in nocodb_data using the built-in SQLite store.",
+      "No external database, email, or credentials are configured. Production use should add a PostgreSQL backend; host port 8080 may conflict."
+    ],
+    "documentation_urls": [
+      "https://nocodb.com"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "InfluxDB",
+    "image": "influxdb:latest",
+    "category": "Databases",
+    "description": "Time-series database for metrics and events",
+    "container_name": "influxdb",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8086"
+      ],
+      "ports": [
+        {
+          "service": "influxdb",
+          "host": 8086,
+          "container": 8086,
+          "protocol": "tcp",
+          "url": "http://localhost:8086"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "influxdb",
+        "name": "INFLUXDB_DB",
+        "value": "metrics"
+      },
+      {
+        "service": "influxdb",
+        "name": "INFLUXDB_ADMIN_USER",
+        "value": "admin"
+      },
+      {
+        "service": "influxdb",
+        "name": "INFLUXDB_ADMIN_PASSWORD",
+        "value": "admin123"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "influxdb",
+        "name": "INFLUXDB_ADMIN_USER",
+        "value": "admin",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "influxdb",
+        "name": "INFLUXDB_ADMIN_PASSWORD",
+        "value": "admin123",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "influxdb",
+        "source": "influxdb_data",
+        "target": "/var/lib/influxdb2",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Open http://localhost:8086 and complete the initial onboarding; time-series data persists in influxdb_data.",
+      "INFLUXDB_ADMIN_USER and INFLUXDB_ADMIN_PASSWORD are demo credentials. Buckets, tokens, and retention policies are not configured by Compose.",
+      "influxdb.INFLUXDB_ADMIN_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "influxdb.INFLUXDB_ADMIN_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://influxdata.com"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Frigate",
+    "image": "ghcr.io/blakeblackshear/frigate:stable",
+    "category": "Video Surveillance",
+    "description": "AI-powered NVR for IP cameras with object detection",
+    "container_name": "frigate",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "frigate",
+          "host": 5000,
+          "container": 5000,
+          "protocol": "tcp"
+        },
+        {
+          "service": "frigate",
+          "host": 1935,
+          "container": 1935,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "frigate",
+        "source": "frigate_config",
+        "target": "/config",
+        "read_only": false
+      },
+      {
+        "service": "frigate",
+        "source": "frigate_media",
+        "target": "/media/frigate",
+        "read_only": false
+      },
+      {
+        "service": "frigate",
+        "source": "/etc/localtime",
+        "target": "/etc/localtime",
+        "read_only": true
+      },
+      {
+        "service": "frigate",
+        "source": "type",
+        "target": " tmpfs",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Known hardware dependency: Frigate requires a GPU or AI accelerator (e.g., Google Coral) for real-time object detection.",
+      "The config volume is mounted at /config but no frigate.yml is supplied; create one before first run with camera feeds and detection zones. HTTP and RTMP ports are exposed.",
+      "frigate mounts a host path (/etc/localtime); review host-data and privilege exposure before use."
+    ],
+    "documentation_urls": [
+      "https://frigate.video"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Activepieces",
+    "image": "activepieces/activepieces:latest",
+    "category": "Automation",
+    "description": "No-code workflow automation platform",
+    "container_name": "activepieces",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8080"
+      ],
+      "ports": [
+        {
+          "service": "activepieces",
+          "host": 8080,
+          "container": 80,
+          "protocol": "tcp",
+          "url": "http://localhost:8080"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "activepieces",
+        "name": "AP_ENCRYPTION_KEY",
+        "value": "change-me-to-a-random-string"
+      },
+      {
+        "service": "activepieces",
+        "name": "AP_JWT_SECRET",
+        "value": "change-me-to-another-string"
+      },
+      {
+        "service": "activepieces",
+        "name": "AP_POSTGRES_DATABASE",
+        "value": "activepieces"
+      },
+      {
+        "service": "activepieces",
+        "name": "AP_POSTGRES_HOST",
+        "value": "db"
+      },
+      {
+        "service": "activepieces",
+        "name": "AP_POSTGRES_PORT",
+        "value": 5432
+      },
+      {
+        "service": "activepieces",
+        "name": "AP_POSTGRES_USERNAME",
+        "value": "activepieces"
+      },
+      {
+        "service": "activepieces",
+        "name": "AP_POSTGRES_PASSWORD",
+        "value": "activepieces"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_DB",
+        "value": "activepieces"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_USER",
+        "value": "activepieces"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_PASSWORD",
+        "value": "activepieces"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "activepieces",
+        "name": "AP_ENCRYPTION_KEY",
+        "value": "change-me-to-a-random-string",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "activepieces",
+        "name": "AP_JWT_SECRET",
+        "value": "change-me-to-another-string",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "activepieces",
+        "name": "AP_POSTGRES_USERNAME",
+        "value": "activepieces",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "activepieces",
+        "name": "AP_POSTGRES_PASSWORD",
+        "value": "activepieces",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_USER",
+        "value": "activepieces",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_PASSWORD",
+        "value": "activepieces",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "activepieces",
+        "source": "activepieces_data",
+        "target": "/usr/src/app/dist/packages",
+        "read_only": false
+      },
+      {
+        "service": "db",
+        "source": "activepieces_db",
+        "target": "/var/lib/postgresql/data",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Open http://localhost:8080 and complete the initial setup after the PostgreSQL database initializes.",
+      "Change AP_ENCRYPTION_KEY and AP_JWT_SECRET before exposing the platform; bundled database credentials are demo values.",
+      "activepieces.AP_ENCRYPTION_KEY is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "activepieces.AP_JWT_SECRET is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "activepieces.AP_POSTGRES_USERNAME is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "activepieces.AP_POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://activepieces.com"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Changedetection.io",
+    "image": "ghcr.io/dgtlmoon/changedetection.io:latest",
+    "category": "Monitoring",
+    "description": "Monitor websites for changes and get notifications",
+    "container_name": "changedetection",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "changedetection",
+          "host": 5000,
+          "container": 5000,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "changedetection",
+        "name": "PUID",
+        "value": 1000
+      },
+      {
+        "service": "changedetection",
+        "name": "PGID",
+        "value": 1000
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "changedetection",
+        "source": "changedetection_data",
+        "target": "/datastore",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "Open http://localhost:5000 and create the first account; watch data persists in changedetection_data.",
+      "No SMTP or notification providers are configured. PUID/PGID are 1000; host port 5000 must be reachable from monitoring sources."
+    ],
+    "documentation_urls": [
+      "https://changedetection.io"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "PostHog",
+    "image": "posthog/posthog:latest",
+    "category": "Analytics",
+    "description": "Product analytics, feature flags, and session recording",
+    "container_name": "posthog",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8000"
+      ],
+      "ports": [
+        {
+          "service": "posthog",
+          "host": 8000,
+          "container": 8000,
+          "protocol": "tcp",
+          "url": "http://localhost:8000"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "posthog",
+        "name": "POSTHOG_REDIS_HOST",
+        "value": "redis"
+      },
+      {
+        "service": "posthog",
+        "name": "POSTHOG_DB_HOST",
+        "value": "db"
+      },
+      {
+        "service": "posthog",
+        "name": "POSTHOG_DB_NAME",
+        "value": "posthog"
+      },
+      {
+        "service": "posthog",
+        "name": "POSTHOG_DB_USER",
+        "value": "posthog"
+      },
+      {
+        "service": "posthog",
+        "name": "POSTHOG_DB_PASSWORD",
+        "value": "posthog"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_DB",
+        "value": "posthog"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_USER",
+        "value": "posthog"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_PASSWORD",
+        "value": "posthog"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "posthog",
+        "name": "POSTHOG_DB_USER",
+        "value": "posthog",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "posthog",
+        "name": "POSTHOG_DB_PASSWORD",
+        "value": "posthog",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_USER",
+        "value": "posthog",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_PASSWORD",
+        "value": "posthog",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "posthog",
+        "source": "posthog_data",
+        "target": "/var/lib/posthog",
+        "read_only": false
+      },
+      {
+        "service": "db",
+        "source": "posthog_db",
+        "target": "/var/lib/postgresql/data",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "The bundled PostgreSQL and Redis services start alongside PostHog; allow a few minutes for database migrations before accessing http://localhost:8000.",
+      "Database credentials are demo values. SMTP, SSO, and feature-flag configuration are not supplied; first access creates the initial organization and user.",
+      "posthog.POSTHOG_DB_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "posthog.POSTHOG_DB_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://posthog.com"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Wallabag",
+    "image": "wallabag/wallabag:latest",
+    "category": "Documents",
+    "description": "Self-hosted read-it-later and article saving service",
+    "container_name": "wallabag",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [
+        "http://localhost:8080"
+      ],
+      "ports": [
+        {
+          "service": "wallabag",
+          "host": 8080,
+          "container": 80,
+          "protocol": "tcp",
+          "url": "http://localhost:8080"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "wallabag",
+        "name": "SYMFONY__ENV__DATABASE_DRIVER",
+        "value": "pdo_pgsql"
+      },
+      {
+        "service": "wallabag",
+        "name": "SYMFONY__ENV__DATABASE_HOST",
+        "value": "db"
+      },
+      {
+        "service": "wallabag",
+        "name": "SYMFONY__ENV__DATABASE_PORT",
+        "value": 5432
+      },
+      {
+        "service": "wallabag",
+        "name": "SYMFONY__ENV__DATABASE_NAME",
+        "value": "wallabag"
+      },
+      {
+        "service": "wallabag",
+        "name": "SYMFONY__ENV__DATABASE_USER",
+        "value": "wallabag"
+      },
+      {
+        "service": "wallabag",
+        "name": "SYMFONY__ENV__DATABASE_PASSWORD",
+        "value": "wallabag"
+      },
+      {
+        "service": "wallabag",
+        "name": "SYMFONY__ENV__MAILER_HOST",
+        "value": "127.0.0.1"
+      },
+      {
+        "service": "wallabag",
+        "name": "SYMFONY__ENV__MAILER_USER",
+        "value": "~"
+      },
+      {
+        "service": "wallabag",
+        "name": "SYMFONY__ENV__MAILER_PASSWORD",
+        "value": "~"
+      },
+      {
+        "service": "wallabag",
+        "name": "DOMAIN_NAME",
+        "value": "http://localhost:8080"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_DB",
+        "value": "wallabag"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_USER",
+        "value": "wallabag"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_PASSWORD",
+        "value": "wallabag"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "wallabag",
+        "name": "SYMFONY__ENV__DATABASE_USER",
+        "value": "wallabag",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "wallabag",
+        "name": "SYMFONY__ENV__DATABASE_PASSWORD",
+        "value": "wallabag",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "wallabag",
+        "name": "SYMFONY__ENV__MAILER_USER",
+        "value": "~",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "wallabag",
+        "name": "SYMFONY__ENV__MAILER_PASSWORD",
+        "value": "~",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_USER",
+        "value": "wallabag",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_PASSWORD",
+        "value": "wallabag",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "wallabag",
+        "source": "wallabag_data",
+        "target": "/var/www/wallabag/data",
+        "read_only": false
+      },
+      {
+        "service": "db",
+        "source": "wallabag_db",
+        "target": "/var/lib/postgresql/data",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "The bundled PostgreSQL service initializes database wallabag; allow database setup before completing the installer at http://localhost:8080.",
+      "All database credentials are demo values. DOMAIN_NAME is set to http://localhost:8080 and mailer settings are left unconfigured (127.0.0.1 placeholder).",
+      "wallabag.SYMFONY__ENV__DATABASE_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "wallabag.SYMFONY__ENV__DATABASE_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "wallabag.SYMFONY__ENV__MAILER_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "wallabag.SYMFONY__ENV__MAILER_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://wallabag.org"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": "unknown"
+    }
+  },
+  {
+    "name": "Mattermost",
+    "image": "mattermost/mattermost-team-edition:latest",
+    "category": "Communication",
+    "description": "Self-hosted team collaboration and messaging platform",
+    "container_name": "mattermost",
+    "source": "templates.yaml",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "mattermost",
+          "host": 8065,
+          "container": 8065,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "mattermost",
+        "name": "MM_USERNAME",
+        "value": "mmuser"
+      },
+      {
+        "service": "mattermost",
+        "name": "MM_PASSWORD",
+        "value": "mmuser_password"
+      },
+      {
+        "service": "mattermost",
+        "name": "MM_DBNAME",
+        "value": "mattermost"
+      },
+      {
+        "service": "mattermost",
+        "name": "MM_SQLSETTINGS_DATASOURCE",
+        "value": "postgres://mmuser:mmuser_password@db:5432/mattermost?sslmode=disable"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_DB",
+        "value": "mattermost"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_USER",
+        "value": "mmuser"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_PASSWORD",
+        "value": "mmuser_password"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "mattermost",
+        "name": "MM_USERNAME",
+        "value": "mmuser",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "mattermost",
+        "name": "MM_PASSWORD",
+        "value": "mmuser_password",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_USER",
+        "value": "mmuser",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_PASSWORD",
+        "value": "mmuser_password",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "mattermost",
+        "source": "mattermost_config",
+        "target": "/mattermost/config",
+        "read_only": false
+      },
+      {
+        "service": "mattermost",
+        "source": "mattermost_data",
+        "target": "/mattermost/data",
+        "read_only": false
+      },
+      {
+        "service": "mattermost",
+        "source": "mattermost_logs",
+        "target": "/mattermost/logs",
+        "read_only": false
+      },
+      {
+        "service": "mattermost",
+        "source": "mattermost_plugins",
+        "target": "/mattermost/client-plugins",
+        "read_only": false
+      },
+      {
+        "service": "db",
+        "source": "mattermost_db",
+        "target": "/var/lib/postgresql/data",
+        "read_only": false
+      }
+    ],
+    "setup_notes": [
+      "The bundled PostgreSQL service initializes database mattermost; allow database initialization before accessing http://localhost:8065.",
+      "MM_USERNAME and MM_PASSWORD are demo database credentials. No admin account, email, or team settings are configured in Compose.",
+      "mattermost.MM_USERNAME is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "mattermost.MM_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://mattermost.com"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": "unknown"
+    }
   }
 ]
