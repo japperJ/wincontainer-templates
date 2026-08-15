@@ -1700,3 +1700,183 @@
           POSTGRES_PASSWORD: mmuser_password
         volumes:
           - mattermost_db:/var/lib/postgresql/data
+
+- name: NATS
+  description: Lightweight high-performance publish/subscribe message broker
+  category: Message Broker
+  image: nats:latest
+  container_name: nats
+  website: https://nats.io
+  compose: |
+    services:
+      nats:
+        image: nats:latest
+        ports:
+          - "4222:4222"
+
+- name: Kafka
+  description: Distributed event streaming platform for high-throughput pipelines
+  category: Message Broker
+  image: bitnami/kafka:latest
+  container_name: kafka
+  website: https://kafka.apache.org
+  compose: |
+    services:
+      kafka:
+        image: bitnami/kafka:latest
+        ports:
+          - "9092:9092"
+        environment:
+          KAFKA_CFG_NODE_ID: 1
+          KAFKA_CFG_PROCESS_ROLES: controller,broker
+          KAFKA_CFG_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+          KAFKA_CFG_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+          KAFKA_CFG_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+          KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+          KAFKA_CFG_CONTROLLER_LISTENER_NAMES: CONTROLLER
+          ALLOW_PLAINTEXT_LISTENER: "yes"
+
+- name: LM Studio
+  description: Local AI model server exposing an OpenAI-compatible API
+  category: Local AI
+  image: lmstudio/server:latest
+  container_name: lm-studio
+  website: https://lmstudio.ai
+  compose: |
+    services:
+      lmstudio:
+        image: lmstudio/server:latest
+        ports:
+          - "1234:1234"
+
+- name: vLLM
+  description: High-throughput LLM inference server with OpenAI-compatible API
+  category: Local AI
+  image: vllm/vllm-openai:latest
+  container_name: vllm
+  website: https://docs.vllm.ai
+  compose: |
+    services:
+      vllm:
+        image: vllm/vllm-openai:latest
+        ports:
+          - "8000:8000"
+
+- name: Text Generation WebUI
+  description: Web interface for running local large language models (oobabooga)
+  category: Local AI
+  image: oobabooga/text-generation-webui:latest
+  container_name: tgwui
+  website: https://github.com/oobabooga/text-generation-webui
+  compose: |
+    services:
+      tgwui:
+        image: oobabooga/text-generation-webui:latest
+        ports:
+          - "7860:7860"
+
+- name: Node.js App
+  description: Node.js application runtime starter template
+  category: Development
+  image: node:latest
+  container_name: nodeapp
+  website: https://nodejs.org
+  compose: |
+    services:
+      nodeapp:
+        image: node:latest
+        ports:
+          - "8080:8080"
+
+- name: FastAPI
+  description: Python FastAPI application server starter template
+  category: Development
+  image: tiangolo/uvicorn-gunicorn-fastapi:latest
+  container_name: fastapi
+  website: https://fastapi.tiangolo.com
+  compose: |
+    services:
+      fastapi:
+        image: tiangolo/uvicorn-gunicorn-fastapi:latest
+        ports:
+          - "8000:8000"
+
+- name: ASP.NET
+  description: ASP.NET Core application runtime starter template
+  category: Development
+  image: mcr.microsoft.com/dotnet/aspnet:latest
+  container_name: aspnet
+  website: https://dotnet.microsoft.com/apps/aspnet
+  compose: |
+    services:
+      aspnet:
+        image: mcr.microsoft.com/dotnet/aspnet:latest
+        ports:
+          - "5000:5000"
+
+- name: Strapi
+  description: Headless CMS built on Node.js
+  category: CMS
+  image: strapi/strapi:latest
+  container_name: strapi
+  website: https://strapi.io
+  compose: |
+    services:
+      strapi:
+        image: strapi/strapi:latest
+        ports:
+          - "1337:1337"
+
+- name: Jenkins
+  description: Automation server for building and deploying CI/CD pipelines
+  category: CI/CD
+  image: jenkins/jenkins:lts
+  container_name: jenkins
+  website: https://www.jenkins.io
+  compose: |
+    services:
+      jenkins:
+        image: jenkins/jenkins:lts
+        ports:
+          - "8082:8080"
+
+- name: Gitea + Runner
+  description: Gitea Git service paired with a self-hosted Actions runner
+  category: CI/CD
+  image: gitea/gitea:latest
+  container_name: gitea-runner
+  website: https://about.gitea.com
+  compose: |
+    services:
+      gitea:
+        image: gitea/gitea:latest
+        ports:
+          - "3002:3000"
+      runner:
+        image: gitea/act_runner:latest
+
+- name: Vault
+  description: Secrets management and encryption as a service
+  category: Security
+  image: vault:latest
+  container_name: vault
+  website: https://www.vaultproject.io
+  compose: |
+    services:
+      vault:
+        image: vault:latest
+        ports:
+          - "8200:8200"
+
+- name: Keycloak
+  description: Identity and access management provider for modern applications
+  category: Security
+  image: quay.io/keycloak/keycloak:latest
+  container_name: keycloak
+  website: https://www.keycloak.org
+  compose: |
+    services:
+      keycloak:
+        image: quay.io/keycloak/keycloak:latest
+        ports:
+          - "8083:8080"

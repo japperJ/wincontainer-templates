@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "WinContainers template metadata",
   "type": "array",
-  "minItems": 85,
-  "maxItems": 85,
+  "minItems": 98,
+  "maxItems": 98,
   "items": {
     "type": "object",
     "required": ["name", "image", "category", "description", "container_name", "source", "access", "environment", "credentials", "volumes", "setup_notes", "documentation_urls", "verification"],

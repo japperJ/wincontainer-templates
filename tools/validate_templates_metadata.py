@@ -113,6 +113,19 @@ CURATED_SETUP = {
     "Shlink": ["The bundled PostgreSQL service initializes database shlink; wait for it before accessing the API at http://localhost:8080.", "DEFAULT_DOMAIN is localhost:8080 and database credentials are demo values. Short URLs created via the API will use the configured domain; the web interface is available through a separate Shlink web-client."],
     "Umami": ["The bundled PostgreSQL service initializes database umami; wait for it before opening http://localhost:3000.", "APP_SECRET must be changed before production use. Database credentials are demo values; host port 3000 may conflict with other templates."],
     "Wallabag": ["The bundled PostgreSQL service initializes database wallabag; allow database setup before completing the installer at http://localhost:8080.", "All database credentials are demo values. DOMAIN_NAME is set to http://localhost:8080 and mailer settings are left unconfigured (127.0.0.1 placeholder)."],
+    "NATS": ["Open http://localhost:4222 to reach the NATS client port; no HTTP UI is exposed by this image.", "Connect clients on host port 4222. Authentication and TLS are not configured by this Compose record; secure the broker before exposing it."],
+    "Kafka": ["The broker listens for client traffic on host port 9092 and uses an internal controller listener on 9093.", "ALLOW_PLAINTEXT_LISTENER=yes enables unauthenticated plaintext access; replace it with TLS/SASL before any non-local use."],
+    "LM Studio": ["Open http://localhost:1234 to use the OpenAI-compatible local model server after loading a model.", "No authentication is configured in Compose; the API is exposed on host port 1234. GPU/accelerator access is not declared."],
+    "vLLM": ["Open http://localhost:8000 for the OpenAI-compatible inference API after starting a served model.", "No authentication or TLS is configured; the API is exposed on host port 8000. GPU/accelerator access is not declared."],
+    "Text Generation WebUI": ["Open http://localhost:7860 to use the local LLM web interface after loading a model.", "No authentication is configured in Compose; the UI is exposed on host port 7860. Model storage and GPU access are not declared."],
+    "Node.js App": ["This starter runs the node:latest image with no application code or command; supply your own CMD/entrypoint to serve traffic.", "Host port 8080 is shared by many templates and may need remapping. No login or credentials are configured."],
+    "FastAPI": ["Open http://localhost:8000 to reach the uvicorn/gunicorn FastAPI server; supply your own application module to serve.", "No application code or authentication is configured in Compose; host port 8000 is shared by several templates."],
+    "ASP.NET": ["Open http://localhost:5000 to reach the ASP.NET Core runtime; supply your own application DLL/entrypoint to serve.", "No application code or authentication is configured in Compose; host port 5000 may be occupied by another service."],
+    "Strapi": ["Open http://localhost:1337 to access the Strapi admin after the first-run setup.", "No admin credentials or database connection are configured in this minimal Compose record; complete the setup in the UI."],
+    "Jenkins": ["First run prints the initial administrator password to the container logs; use it to unlock http://localhost:8082.", "No credentials are preconfigured in Compose; the web UI on host port 8082 may conflict with other local services."],
+    "Gitea + Runner": ["Open http://localhost:3002 and complete the Gitea initial setup; repository data persists in the gitea volume.", "The act_runner service has no registration token configured; register it against the Gitea instance before jobs will run. Host port 3002 may conflict with other local services."],
+    "Vault": ["The Vault listener is exposed on host port 8200; initialize and unseal it before use.", "No TLS, storage backend, or root token policy is configured in this minimal Compose record; secure the server before exposing it. Host port 8200 may conflict with Duplicati."],
+    "Keycloak": ["Open http://localhost:8083 to access the Keycloak admin console after first run.", "No admin credentials or database are configured in this minimal Compose record; complete realm setup in the UI. Host port 8083 may conflict with Heimdall or Calibre-Web."],
 }
 
 
@@ -338,7 +351,7 @@ def main() -> int:
     templates = parse_templates(TEMPLATES.read_text(encoding="utf-8"))
     generated = [metadata_for(template) for template in templates]
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
-    if schema.get("minItems") != 85 or schema.get("maxItems") != 85:
+    if schema.get("minItems") != 98 or schema.get("maxItems") != 98:
         print("ERROR: schema must require exactly 85 entries")
         return 1
     if args.generate:

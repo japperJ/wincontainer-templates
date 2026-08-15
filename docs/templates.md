@@ -2,7 +2,7 @@
 
 Generated from `templates.metadata.yaml` by `tools/validate_templates_metadata.py`.
 
-Catalog entries: **85**
+Catalog entries: **98**
 
 Unknown values are explicit. `partially_verified` means the record was derived from the catalog and checked for structural consistency, but the container was not started in a runtime.
 
@@ -42,12 +42,20 @@ Credentials shown here are local/demo values from the template. Change them befo
 | --- | --- | --- | --- |
 | Duplicati | `lscr.io/linuxserver/duplicati:latest` | http://localhost:8200 | partially_verified |
 
+## CI/CD
+
+| Template | Image | Access | Verification |
+| --- | --- | --- | --- |
+| Jenkins | `jenkins/jenkins:lts` | http://localhost:8082 | partially_verified |
+| Gitea + Runner | `gitea/gitea:latest` | http://localhost:3002 | partially_verified |
+
 ## CMS
 
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
 | WordPress | `wordpress:latest` | http://localhost:8080 | partially_verified |
 | Ghost | `ghost:5-alpine` | http://localhost:2368 | partially_verified |
+| Strapi | `strapi/strapi:latest` | 1337->1337/tcp | partially_verified |
 
 ## Communication
 
@@ -80,6 +88,9 @@ Credentials shown here are local/demo values from the template. Change them befo
 | --- | --- | --- | --- |
 | Code-Server | `lscr.io/linuxserver/code-server:latest` | http://localhost:8443 | partially_verified |
 | GitLab CE | `gitlab/gitlab-ce:latest` | http://localhost:8080, http://localhost:8443 | partially_verified |
+| Node.js App | `node:latest` | http://localhost:8080 | partially_verified |
+| FastAPI | `tiangolo/uvicorn-gunicorn-fastapi:latest` | http://localhost:8000 | partially_verified |
+| ASP.NET | `mcr.microsoft.com/dotnet/aspnet:latest` | 5000->5000/tcp | partially_verified |
 
 ## Documents
 
@@ -170,6 +181,9 @@ Credentials shown here are local/demo values from the template. Change them befo
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
 | Ollama | `ollama/ollama:latest` | 11434->11434/tcp | partially_verified |
+| LM Studio | `lmstudio/server:latest` | 1234->1234/tcp | partially_verified |
+| vLLM | `vllm/vllm-openai:latest` | http://localhost:8000 | partially_verified |
+| Text Generation WebUI | `oobabooga/text-generation-webui:latest` | 7860->7860/tcp | partially_verified |
 
 ## Management
 
@@ -206,6 +220,8 @@ Credentials shown here are local/demo values from the template. Change them befo
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
 | RabbitMQ | `rabbitmq:4-management` | 5672->5672/tcp, 15672->15672/tcp | partially_verified |
+| NATS | `nats:latest` | 4222->4222/tcp | partially_verified |
+| Kafka | `bitnami/kafka:latest` | 9092->9092/tcp | partially_verified |
 
 ## Monitoring
 
@@ -283,6 +299,13 @@ Credentials shown here are local/demo values from the template. Change them befo
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
 | SearXNG | `searxng/searxng:latest` | http://localhost:8080 | partially_verified |
+
+## Security
+
+| Template | Image | Access | Verification |
+| --- | --- | --- | --- |
+| Vault | `vault:latest` | http://localhost:8200 | partially_verified |
+| Keycloak | `quay.io/keycloak/keycloak:latest` | http://localhost:8083 | partially_verified |
 
 ## Tasks
 
@@ -1800,3 +1823,211 @@ Self-hosted team collaboration and messaging platform
   - mattermost.MM_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
   - db.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
   - db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+
+### NATS
+
+Lightweight high-performance publish/subscribe message broker
+
+- Image: `nats:latest`
+- Container name: `nats`
+- Documentation: https://nats.io
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 4222->4222/tcp
+- Environment: unknown
+- Credentials: unknown
+- Volumes: unknown
+- Setup notes:
+  - Open http://localhost:4222 to reach the NATS client port; no HTTP UI is exposed by this image.
+  - Connect clients on host port 4222. Authentication and TLS are not configured by this Compose record; secure the broker before exposing it.
+
+### Kafka
+
+Distributed event streaming platform for high-throughput pipelines
+
+- Image: `bitnami/kafka:latest`
+- Container name: `kafka`
+- Documentation: https://kafka.apache.org
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 9092->9092/tcp
+- Environment: `KAFKA_CFG_NODE_ID=1` (kafka), `KAFKA_CFG_PROCESS_ROLES=controller,broker` (kafka), `KAFKA_CFG_CONTROLLER_QUORUM_VOTERS=1@localhost:9093` (kafka), `KAFKA_CFG_LISTENERS=PLAINTEXT://:9092,CONTROLLER://:9093` (kafka), `KAFKA_CFG_ADVERTISED_LISTENERS=PLAINTEXT://localhost:9092` (kafka), `KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP=CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT` (kafka), `KAFKA_CFG_CONTROLLER_LISTENER_NAMES=CONTROLLER` (kafka), `ALLOW_PLAINTEXT_LISTENER=yes` (kafka)
+- Credentials: unknown
+- Volumes: unknown
+- Setup notes:
+  - The broker listens for client traffic on host port 9092 and uses an internal controller listener on 9093.
+  - ALLOW_PLAINTEXT_LISTENER=yes enables unauthenticated plaintext access; replace it with TLS/SASL before any non-local use.
+
+### LM Studio
+
+Local AI model server exposing an OpenAI-compatible API
+
+- Image: `lmstudio/server:latest`
+- Container name: `lm-studio`
+- Documentation: https://lmstudio.ai
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 1234->1234/tcp
+- Environment: unknown
+- Credentials: unknown
+- Volumes: unknown
+- Setup notes:
+  - Open http://localhost:1234 to use the OpenAI-compatible local model server after loading a model.
+  - No authentication is configured in Compose; the API is exposed on host port 1234. GPU/accelerator access is not declared.
+
+### vLLM
+
+High-throughput LLM inference server with OpenAI-compatible API
+
+- Image: `vllm/vllm-openai:latest`
+- Container name: `vllm`
+- Documentation: https://docs.vllm.ai
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 8000->8000/tcp
+- Environment: unknown
+- Credentials: unknown
+- Volumes: unknown
+- Setup notes:
+  - Open http://localhost:8000 for the OpenAI-compatible inference API after starting a served model.
+  - No authentication or TLS is configured; the API is exposed on host port 8000. GPU/accelerator access is not declared.
+
+### Text Generation WebUI
+
+Web interface for running local large language models (oobabooga)
+
+- Image: `oobabooga/text-generation-webui:latest`
+- Container name: `tgwui`
+- Documentation: https://github.com/oobabooga/text-generation-webui
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 7860->7860/tcp
+- Environment: unknown
+- Credentials: unknown
+- Volumes: unknown
+- Setup notes:
+  - Open http://localhost:7860 to use the local LLM web interface after loading a model.
+  - No authentication is configured in Compose; the UI is exposed on host port 7860. Model storage and GPU access are not declared.
+
+### Node.js App
+
+Node.js application runtime starter template
+
+- Image: `node:latest`
+- Container name: `nodeapp`
+- Documentation: https://nodejs.org
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 8080->8080/tcp
+- Environment: unknown
+- Credentials: unknown
+- Volumes: unknown
+- Setup notes:
+  - This starter runs the node:latest image with no application code or command; supply your own CMD/entrypoint to serve traffic.
+  - Host port 8080 is shared by many templates and may need remapping. No login or credentials are configured.
+
+### FastAPI
+
+Python FastAPI application server starter template
+
+- Image: `tiangolo/uvicorn-gunicorn-fastapi:latest`
+- Container name: `fastapi`
+- Documentation: https://fastapi.tiangolo.com
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 8000->8000/tcp
+- Environment: unknown
+- Credentials: unknown
+- Volumes: unknown
+- Setup notes:
+  - Open http://localhost:8000 to reach the uvicorn/gunicorn FastAPI server; supply your own application module to serve.
+  - No application code or authentication is configured in Compose; host port 8000 is shared by several templates.
+
+### ASP.NET
+
+ASP.NET Core application runtime starter template
+
+- Image: `mcr.microsoft.com/dotnet/aspnet:latest`
+- Container name: `aspnet`
+- Documentation: https://dotnet.microsoft.com/apps/aspnet
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 5000->5000/tcp
+- Environment: unknown
+- Credentials: unknown
+- Volumes: unknown
+- Setup notes:
+  - Open http://localhost:5000 to reach the ASP.NET Core runtime; supply your own application DLL/entrypoint to serve.
+  - No application code or authentication is configured in Compose; host port 5000 may be occupied by another service.
+
+### Strapi
+
+Headless CMS built on Node.js
+
+- Image: `strapi/strapi:latest`
+- Container name: `strapi`
+- Documentation: https://strapi.io
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 1337->1337/tcp
+- Environment: unknown
+- Credentials: unknown
+- Volumes: unknown
+- Setup notes:
+  - Open http://localhost:1337 to access the Strapi admin after the first-run setup.
+  - No admin credentials or database connection are configured in this minimal Compose record; complete the setup in the UI.
+
+### Jenkins
+
+Automation server for building and deploying CI/CD pipelines
+
+- Image: `jenkins/jenkins:lts`
+- Container name: `jenkins`
+- Documentation: https://www.jenkins.io
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 8082->8080/tcp
+- Environment: unknown
+- Credentials: unknown
+- Volumes: unknown
+- Setup notes:
+  - First run prints the initial administrator password to the container logs; use it to unlock http://localhost:8082.
+  - No credentials are preconfigured in Compose; the web UI on host port 8082 may conflict with other local services.
+
+### Gitea + Runner
+
+Gitea Git service paired with a self-hosted Actions runner
+
+- Image: `gitea/gitea:latest`
+- Container name: `gitea-runner`
+- Documentation: https://about.gitea.com
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 3002->3000/tcp
+- Environment: unknown
+- Credentials: unknown
+- Volumes: unknown
+- Setup notes:
+  - Open http://localhost:3002 and complete the Gitea initial setup; repository data persists in the gitea volume.
+  - The act_runner service has no registration token configured; register it against the Gitea instance before jobs will run. Host port 3002 may conflict with other local services.
+
+### Vault
+
+Secrets management and encryption as a service
+
+- Image: `vault:latest`
+- Container name: `vault`
+- Documentation: https://www.vaultproject.io
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 8200->8200/tcp
+- Environment: unknown
+- Credentials: unknown
+- Volumes: unknown
+- Setup notes:
+  - The Vault listener is exposed on host port 8200; initialize and unseal it before use.
+  - No TLS, storage backend, or root token policy is configured in this minimal Compose record; secure the server before exposing it. Host port 8200 may conflict with Duplicati.
+
+### Keycloak
+
+Identity and access management provider for modern applications
+
+- Image: `quay.io/keycloak/keycloak:latest`
+- Container name: `keycloak`
+- Documentation: https://www.keycloak.org
+- Verification: `partially_verified`; runtime test: `unknown`
+- Ports: 8083->8080/tcp
+- Environment: unknown
+- Credentials: unknown
+- Volumes: unknown
+- Setup notes:
+  - Open http://localhost:8083 to access the Keycloak admin console after first run.
+  - No admin credentials or database are configured in this minimal Compose record; complete realm setup in the UI. Host port 8083 may conflict with Heimdall or Calibre-Web.
