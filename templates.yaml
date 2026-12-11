@@ -2413,3 +2413,34 @@
     volumes:
       komga_config:
       komga_library:
+- name: Excalidraw
+  description: Virtual whiteboard for sketching hand-drawn diagrams and wireframes
+  category: Productivity & Documents
+  image: excalidraw/excalidraw:latest
+  container_name: excalidraw
+  website: https://excalidraw.com
+  compose: |
+    services:
+      excalidraw:
+        image: excalidraw/excalidraw:latest
+        ports:
+          - "18270:80"
+- name: Grist
+  description: Spreadsheet-database hybrid with Python formulas and dashboards
+  category: Productivity & Documents
+  image: gristlabs/grist:latest
+  container_name: grist
+  website: https://getgrist.com
+  compose: |
+    services:
+      grist:
+        image: gristlabs/grist:latest
+        ports:
+          - "18271:8484"
+        environment:
+          GRIST_SESSION_SECRET: change-me
+          GRIST_DEFAULT_EMAIL: admin@example.com
+        volumes:
+          - grist_data:/persist
+    volumes:
+      grist_data:

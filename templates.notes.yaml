@@ -480,5 +480,16 @@
     "Open http://localhost:18311. On the first visit the login page offers Create user account because the server has no users yet; create the first account there, then sign in.",
     "Komga serves comics from library folders. Add a library in the UI and point it at /data, or place comic folders in the komga_library volume before scanning; the empty volume contains no comics.",
     "Configuration and the database persist in komga_config, and the comic library persists in komga_library. Both volumes are required; removing them deletes the account and library data."
+  ],
+  "Excalidraw": [
+    "Open http://localhost:18270 to use the whiteboard. Scenes are saved only in the browser's local storage; the container is stateless and does not persist drawings on the server.",
+    "Export scenes to .excalidraw files before clearing browser data. Live collaboration rooms, sharing, and Excalidraw+ features require a separate collaboration backend and are not configured here.",
+    "No authentication is configured. Use this template on a trusted local network only; do not publish host port 18270 to the internet."
+  ],
+  "Grist": [
+    "Open http://localhost:18271 and complete first-run setup. Grist prints a one-time boot key in the container logs; enter it, confirm admin@example.com, and finish the Quick setup wizard.",
+    "GRIST_SESSION_SECRET is a demo value and must be changed before exposing Grist. Documents and the home database persist in the grist_data volume mounted at /persist; removing the volume deletes all documents.",
+    "The official image is gristlabs/grist. The grist/grist repository named in issue #27 does not exist on Docker Hub, so the catalog uses the upstream image.",
+    "No authentication provider is configured by Compose; the setup wizard can leave the server open for local use or add SSO. Enable gVisor sandboxing in the wizard when available so Python formulas are isolated."
   ]
 }

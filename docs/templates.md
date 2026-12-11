@@ -2,7 +2,7 @@
 
 Generated from `templates.metadata.yaml` by `tools/validate_templates_metadata.py`.
 
-Catalog entries: **112**
+Catalog entries: **114**
 
 Unknown values are explicit. `partially_verified` means the record was derived from the catalog and checked for structural consistency, but the container was not started in a runtime.
 
@@ -179,6 +179,8 @@ Credentials shown here are local/demo values from the template. Change them befo
 | Vikunja | `vikunja/vikunja:latest` | http://localhost:3456 | partially_verified |
 | SearXNG | `searxng/searxng:latest` | http://localhost:8080 | partially_verified |
 | Wallabag | `wallabag/wallabag:latest` | http://localhost:8080 | partially_verified |
+| Excalidraw | `excalidraw/excalidraw:latest` | http://localhost:18270 | verified |
+| Grist | `gristlabs/grist:latest` | http://localhost:18271 | verified |
 
 ## Remote Access
 
@@ -2531,3 +2533,45 @@ Comic and manga library server with a web reader and OPDS access
   - Open http://localhost:18311. On the first visit the login page offers Create user account because the server has no users yet; create the first account there, then sign in.
   - Komga serves comics from library folders. Add a library in the UI and point it at /data, or place comic folders in the komga_library volume before scanning; the empty volume contains no comics.
   - Configuration and the database persist in komga_config, and the comic library persists in komga_library. Both volumes are required; removing them deletes the account and library data.
+
+### Excalidraw
+
+Virtual whiteboard for sketching hand-drawn diagrams and wireframes
+
+- Image: `excalidraw/excalidraw:latest`
+- Platform: `linux/amd64`
+- Container name: `excalidraw`
+- Documentation: https://excalidraw.com
+- Verification: `verified`; runtime test: `passed (app_version=WinContainers in-app session (Wincontainer MCP), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/excalidraw.md)`
+- Ports: 18270->80/tcp
+- Connect: none
+- Requirements: none
+- Environment: unknown
+- Credentials: unknown
+- Volumes: unknown
+- Setup notes:
+  - Open http://localhost:18270 to use the whiteboard. Scenes are saved only in the browser's local storage; the container is stateless and does not persist drawings on the server.
+  - Export scenes to .excalidraw files before clearing browser data. Live collaboration rooms, sharing, and Excalidraw+ features require a separate collaboration backend and are not configured here.
+  - No authentication is configured. Use this template on a trusted local network only; do not publish host port 18270 to the internet.
+
+### Grist
+
+Spreadsheet-database hybrid with Python formulas and dashboards
+
+- Image: `gristlabs/grist:latest`
+- Platform: `linux/amd64`
+- Container name: `grist`
+- Documentation: https://getgrist.com
+- Verification: `verified`; runtime test: `passed (app_version=WinContainers in-app session (Wincontainer MCP), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/grist.md)`
+- Ports: 18271->8484/tcp
+- Connect: none
+- Requirements: none
+- Environment: `GRIST_SESSION_SECRET=change-me` (grist), `GRIST_DEFAULT_EMAIL=admin@example.com` (grist)
+- Credentials: `GRIST_SESSION_SECRET=change-me` (configured; insecure demo default)
+- Volumes: `grist_data->/persist`
+- Setup notes:
+  - Open http://localhost:18271 and complete first-run setup. Grist prints a one-time boot key in the container logs; enter it, confirm admin@example.com, and finish the Quick setup wizard.
+  - GRIST_SESSION_SECRET is a demo value and must be changed before exposing Grist. Documents and the home database persist in the grist_data volume mounted at /persist; removing the volume deletes all documents.
+  - The official image is gristlabs/grist. The grist/grist repository named in issue #27 does not exist on Docker Hub, so the catalog uses the upstream image.
+  - No authentication provider is configured by Compose; the setup wizard can leave the server open for local use or add SSO. Enable gVisor sandboxing in the wizard when available so Python formulas are isolated.
+  - grist.GRIST_SESSION_SECRET is a literal demo credential from templates.yaml; replace it before non-demo use.

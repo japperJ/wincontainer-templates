@@ -9905,5 +9905,154 @@
         "evidence_url": "docs/evidence/komga.md"
       }
     }
+  },
+  {
+    "name": "Excalidraw",
+    "image": "excalidraw/excalidraw:latest",
+    "category": "Productivity & Documents",
+    "description": "Virtual whiteboard for sketching hand-drawn diagrams and wireframes",
+    "container_name": "excalidraw",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [
+        "http://localhost:18270"
+      ],
+      "ports": [
+        {
+          "service": "excalidraw",
+          "host": 18270,
+          "container": 80,
+          "protocol": "tcp",
+          "url": "http://localhost:18270"
+        }
+      ],
+      "connect": []
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "unknown",
+        "source": "unknown",
+        "target": "unknown",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [],
+    "setup_notes": [
+      "Open http://localhost:18270 to use the whiteboard. Scenes are saved only in the browser's local storage; the container is stateless and does not persist drawings on the server.",
+      "Export scenes to .excalidraw files before clearing browser data. Live collaboration rooms, sharing, and Excalidraw+ features require a separate collaboration backend and are not configured here.",
+      "No authentication is configured. Use this template on a trusted local network only; do not publish host port 18270 to the internet."
+    ],
+    "documentation_urls": [
+      "https://excalidraw.com"
+    ],
+    "verification": {
+      "status": "verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "passed",
+        "app_version": "WinContainers in-app session (Wincontainer MCP)",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/excalidraw.md"
+      }
+    }
+  },
+  {
+    "name": "Grist",
+    "image": "gristlabs/grist:latest",
+    "category": "Productivity & Documents",
+    "description": "Spreadsheet-database hybrid with Python formulas and dashboards",
+    "container_name": "grist",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [
+        "http://localhost:18271"
+      ],
+      "ports": [
+        {
+          "service": "grist",
+          "host": 18271,
+          "container": 8484,
+          "protocol": "tcp",
+          "url": "http://localhost:18271"
+        }
+      ],
+      "connect": []
+    },
+    "environment": [
+      {
+        "service": "grist",
+        "name": "GRIST_SESSION_SECRET",
+        "value": "change-me"
+      },
+      {
+        "service": "grist",
+        "name": "GRIST_DEFAULT_EMAIL",
+        "value": "admin@example.com"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "grist",
+        "name": "GRIST_SESSION_SECRET",
+        "value": "change-me",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "grist",
+        "source": "grist_data",
+        "target": "/persist",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/persist"
+    ],
+    "setup_notes": [
+      "Open http://localhost:18271 and complete first-run setup. Grist prints a one-time boot key in the container logs; enter it, confirm admin@example.com, and finish the Quick setup wizard.",
+      "GRIST_SESSION_SECRET is a demo value and must be changed before exposing Grist. Documents and the home database persist in the grist_data volume mounted at /persist; removing the volume deletes all documents.",
+      "The official image is gristlabs/grist. The grist/grist repository named in issue #27 does not exist on Docker Hub, so the catalog uses the upstream image.",
+      "No authentication provider is configured by Compose; the setup wizard can leave the server open for local use or add SSO. Enable gVisor sandboxing in the wizard when available so Python formulas are isolated.",
+      "grist.GRIST_SESSION_SECRET is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://getgrist.com"
+    ],
+    "verification": {
+      "status": "verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "passed",
+        "app_version": "WinContainers in-app session (Wincontainer MCP)",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/grist.md"
+      }
+    }
   }
 ]
