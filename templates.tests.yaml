@@ -260,5 +260,32 @@
     "tested_at": "2026-12-11",
     "evidence_url": "docs/evidence/homebox.md",
     "reason": "Login and registration pages rendered, but account creation, login, and restart persistence were not verified before the test environment restarted. The image also exits at startup unless the mandatory HBOX_AUTH_API_KEY_PEPPER is set."
+  },
+  "SFTPGo": {
+    "status": "failed",
+    "app_version": "WinContainers in-app session (Wincontainer MCP)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/sftpgo.md",
+    "reason": "First-run setup page and admin login verified, and SFTP port 2022 was reachable. Browser automation disconnected before a screenshot/snapshot could be captured, and restart persistence was not run before the test stack was removed."
+  },
+  "Kopia": {
+    "status": "failed",
+    "app_version": "WinContainers in-app session (Wincontainer MCP)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/kopia.md",
+    "reason": "UI and Basic-auth login verified on host port 15151 because Windows excluded the assigned 51515 (51509-51608), and the command was tested as `server start` for Kopia 0.23.1. Exact 51515 access and restart persistence were not verified."
+  },
+  "Restic REST Server": {
+    "status": "failed",
+    "app_version": "WinContainers in-app session (Wincontainer MCP)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/restic-rest.md",
+    "reason": "Repository init, backup, restore and restic check passed, and /demo/config returned HTTP 200. Restart persistence was not run before the test stack was removed."
   }
 }

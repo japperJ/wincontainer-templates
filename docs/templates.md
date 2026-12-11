@@ -2,7 +2,7 @@
 
 Generated from `templates.metadata.yaml` by `tools/validate_templates_metadata.py`.
 
-Catalog entries: **125**
+Catalog entries: **128**
 
 Unknown values are explicit. `partially_verified` means the record was derived from the catalog and checked for structural consistency, but the container was not started in a runtime.
 
@@ -78,6 +78,9 @@ Credentials shown here are local/demo values from the template. Change them befo
 | File Browser | `filebrowser/filebrowser:latest` | http://localhost:8080 | partially_verified |
 | MinIO | `quay.io/minio/minio:latest` | http://localhost:9000 | partially_verified |
 | Duplicati | `lscr.io/linuxserver/duplicati:latest` | http://localhost:8200 | partially_verified |
+| SFTPGo | `drakkan/sftpgo:latest` | http://localhost:18250 | partially_verified |
+| Kopia | `kopia/kopia:latest` | 51515->51515/tcp | partially_verified |
+| Restic REST Server | `restic/rest-server:latest` | http://localhost:18251 | partially_verified |
 
 ## Games
 
@@ -2834,3 +2837,67 @@ Home inventory and asset organization system
   - Inventory data, photos, and attachments are stored in homebox_data under /data.
   - HomeBox 0.27.1 logs a non-fatal 'Failed to set theme' console error on a fresh browser profile; the login and registration pages still render.
   - homebox.HBOX_AUTH_API_KEY_PEPPER is a literal demo credential from templates.yaml; replace it before non-demo use.
+
+### SFTPGo
+
+Full-featured SFTP, HTTP/S, FTP/S, and WebDAV file transfer server
+
+- Image: `drakkan/sftpgo:latest`
+- Platform: `linux/amd64`
+- Container name: `sftpgo`
+- Documentation: https://sftpgo.com
+- Verification: `partially_verified`; runtime test: `failed (app_version=WinContainers in-app session (Wincontainer MCP), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/sftpgo.md, reason=First-run setup page and admin login verified, and SFTP port 2022 was reachable. Browser automation disconnected before a screenshot/snapshot could be captured, and restart persistence was not run before the test stack was removed.)`
+- Ports: 18250->8080/tcp, 2022->2022/tcp
+- Connect: none
+- Requirements: none
+- Environment: `SFTPGO_HTTPD__BINDINGS__0__PORT=8080` (sftpgo)
+- Credentials: unknown
+- Volumes: `sftpgo_data->/srv/sftpgo`, `sftpgo_home->/var/lib/sftpgo`
+- Setup notes:
+  - Open http://localhost:18250 for the web admin. The first run redirects to /web/admin/setup and asks you to create the first administrator; this image ships no default admin credentials.
+  - The embedded SQLite database and SSH host keys persist in sftpgo_home (/var/lib/sftpgo); uploaded files and backups use sftpgo_data (/srv/sftpgo).
+  - SFTP clients connect to host port 2022; the web admin and REST API use host port 18250.
+  - The web UI and API are served over plain HTTP by default. Put TLS in front of port 18250 before exposing the service beyond this machine, and change any demo administrator password.
+
+### Kopia
+
+Encrypted backup and snapshot server with a web UI
+
+- Image: `kopia/kopia:latest`
+- Platform: `linux/amd64`
+- Container name: `kopia`
+- Documentation: https://kopia.io
+- Verification: `partially_verified`; runtime test: `failed (app_version=WinContainers in-app session (Wincontainer MCP), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/kopia.md, reason=UI and Basic-auth login verified on host port 15151 because Windows excluded the assigned 51515 (51509-51608), and the command was tested as `server start` for Kopia 0.23.1. Exact 51515 access and restart persistence were not verified.)`
+- Ports: 51515->51515/tcp
+- Connect: none
+- Requirements: none
+- Environment: unknown
+- Credentials: unknown
+- Volumes: `kopia_config->/app/config`, `kopia_cache->/app/cache`, `kopia_logs->/app/logs`
+- Setup notes:
+  - Open http://localhost:51515. The server UI uses HTTP Basic authentication with the configured server credentials; admin / change-me is an insecure demo default.
+  - Kopia 0.23.1 requires the `server start` subcommand; plain `server` exits without starting the HTTP server.
+  - The server runs with --insecure, so the UI and API use plain HTTP. Terminate TLS in a reverse proxy before non-local use.
+  - Repository connection settings persist in kopia_config (/app/config); cache and logs use kopia_cache (/app/cache) and kopia_logs (/app/logs).
+  - If WinContainers reports WSAEACCES for host port 51515, the port falls inside a Windows/Hyper-V excluded port range; remap the host side to a free port.
+
+### Restic REST Server
+
+REST API backend for restic backups
+
+- Image: `restic/rest-server:latest`
+- Platform: `linux/amd64`
+- Container name: `restic-rest`
+- Documentation: https://github.com/restic/rest-server
+- Verification: `partially_verified`; runtime test: `failed (app_version=WinContainers in-app session (Wincontainer MCP), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/restic-rest.md, reason=Repository init, backup, restore and restic check passed, and /demo/config returned HTTP 200. Restart persistence was not run before the test stack was removed.)`
+- Ports: 18251->8000/tcp
+- Connect: none
+- Requirements: none
+- Environment: `OPTIONS=--no-auth` (rest-server)
+- Credentials: unknown
+- Volumes: `restic_data->/data`
+- Setup notes:
+  - GET http://localhost:18251/ returns 405 because rest-server has no root page; use a repository path such as http://localhost:18251/<repo>/.
+  - OPTIONS=--no-auth disables authentication for this demo, so anyone who can reach port 18251 can read and write every repository. Enable htpasswd authentication before exposing it.
+  - Initialize a repository with `restic init -r rest:http://localhost:18251/<repo>/` and use the same URL as RESTIC_REPOSITORY for backup and restore.
+  - Repository data persists in restic_data mounted at /data.

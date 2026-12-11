@@ -2727,3 +2727,66 @@
         restart: unless-stopped
     volumes:
       homebox_data:
+
+- name: SFTPGo
+  description: Full-featured SFTP, HTTP/S, FTP/S, and WebDAV file transfer server
+  category: Files & Backup
+  image: drakkan/sftpgo:latest
+  container_name: sftpgo
+  website: https://sftpgo.com
+  compose: |
+    services:
+      sftpgo:
+        image: drakkan/sftpgo:latest
+        ports:
+          - "18250:8080"
+          - "2022:2022"
+        environment:
+          SFTPGO_HTTPD__BINDINGS__0__PORT: 8080
+        volumes:
+          - sftpgo_data:/srv/sftpgo
+          - sftpgo_home:/var/lib/sftpgo
+    volumes:
+      sftpgo_data:
+      sftpgo_home:
+
+- name: Kopia
+  description: Encrypted backup and snapshot server with a web UI
+  category: Files & Backup
+  image: kopia/kopia:latest
+  container_name: kopia
+  website: https://kopia.io
+  compose: |
+    services:
+      kopia:
+        image: kopia/kopia:latest
+        ports:
+          - "51515:51515"
+        command: server start --insecure --address=0.0.0.0:51515 --server-username=admin --server-password=change-me
+        volumes:
+          - kopia_config:/app/config
+          - kopia_cache:/app/cache
+          - kopia_logs:/app/logs
+    volumes:
+      kopia_config:
+      kopia_cache:
+      kopia_logs:
+
+- name: Restic REST Server
+  description: REST API backend for restic backups
+  category: Files & Backup
+  image: restic/rest-server:latest
+  container_name: restic-rest
+  website: https://github.com/restic/rest-server
+  compose: |
+    services:
+      rest-server:
+        image: restic/rest-server:latest
+        ports:
+          - "18251:8000"
+        environment:
+          OPTIONS: --no-auth
+        volumes:
+          - restic_data:/data
+    volumes:
+      restic_data:
