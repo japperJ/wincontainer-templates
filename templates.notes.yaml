@@ -491,5 +491,23 @@
     "GRIST_SESSION_SECRET is a demo value and must be changed before exposing Grist. Documents and the home database persist in the grist_data volume mounted at /persist; removing the volume deletes all documents.",
     "The official image is gristlabs/grist. The grist/grist repository named in issue #27 does not exist on Docker Hub, so the catalog uses the upstream image.",
     "No authentication provider is configured by Compose; the setup wizard can leave the server open for local use or add SSO. Enable gVisor sandboxing in the wizard when available so Python formulas are isolated."
+  ],
+  "Tunarr": [
+    "Open http://localhost:18320; Tunarr redirects to the /web/welcome setup wizard. Its database, settings, and cache live under /config/tunarr in the tunarr_data volume.",
+    "Tunarr needs a media source (Plex, Jellyfin, Emby, or local folders) and a client. Add the M3U playlist (http://localhost:18320/api/channels.m3u) or the XMLTV guide (http://localhost:18320/api/xmltv.xml) to an IPTV client, or add Tunarr as an HDHomeRun tuner in Plex/Jellyfin/Emby.",
+    "No media source or tuner was available during the catalog test, so channel creation and playback were not exercised. Connect a library in the UI before creating channels.",
+    "Host port 18320 avoids the shared 8000 port used by other catalog templates."
+  ],
+  "Recyclarr": [
+    "Recyclarr v9 runs a small HTTP server inside the container but publishes no host ports; use docker exec recyclarr recyclarr <command> for CLI operations.",
+    "Create /config/recyclarr.yml (or generate one with recyclarr config create) and add your Sonarr/Radarr instances and API keys. Without it the server starts but has nothing to sync.",
+    "The upstream image has no latest tag; this template pins the major version tag 9. RECYCLARR_API_KEY must be at least 32 characters and the value here is an insecure demo placeholder.",
+    "A full sync requires reachable Sonarr and Radarr instances. Only the CLI help/version and server startup were verified in this catalog test."
+  ],
+  "Maintainerr": [
+    "Open http://localhost:18321; first-run setup opens on the Plex settings page. Plex, Jellyfin, or Emby plus Radarr/Sonarr connections are required before rules can collect data.",
+    "The SQLite database and logs persist in maintainerr_data mounted at /opt/data. The image runs as the node user, so a bind-mount replacement must be writable by UID/GID 1000.",
+    "No Plex/Jellyfin server was available during the catalog test, so rule evaluation, collection cleanup, and *arr actions could not be exercised.",
+    "Host port 18321 avoids collisions with the other media templates; the container listens on 6246."
   ]
 }

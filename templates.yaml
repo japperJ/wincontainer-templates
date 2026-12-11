@@ -2444,3 +2444,62 @@
           - grist_data:/persist
     volumes:
       grist_data:
+
+- name: Tunarr
+  description: IPTV channel generator that turns Plex, Jellyfin, Emby, or local media into live TV
+  category: Media Automation
+  image: ghcr.io/chrisbenincasa/tunarr:latest
+  container_name: tunarr
+  website: https://github.com/chrisbenincasa/tunarr
+  compose: |
+    services:
+      tunarr:
+        image: ghcr.io/chrisbenincasa/tunarr:latest
+        ports:
+          - "18320:8000"
+        environment:
+          TZ: UTC
+        volumes:
+          - tunarr_data:/config
+        restart: unless-stopped
+    volumes:
+      tunarr_data:
+
+- name: Recyclarr
+  description: Syncs TRaSH Guides quality profiles, custom formats, and naming rules into Sonarr and Radarr
+  category: Media Automation
+  image: ghcr.io/recyclarr/recyclarr:9
+  container_name: recyclarr
+  website: https://recyclarr.dev
+  compose: |
+    services:
+      recyclarr:
+        image: ghcr.io/recyclarr/recyclarr:9
+        environment:
+          TZ: UTC
+          RECYCLARR_API_KEY: "change-me-recyclarr-api-key-000000"
+        volumes:
+          - recyclarr_config:/config
+        restart: unless-stopped
+    volumes:
+      recyclarr_config:
+
+- name: Maintainerr
+  description: Rule-based cleanup that removes unwatched media from Plex, Jellyfin, and the *arr stack
+  category: Media Automation
+  image: ghcr.io/jorenn92/maintainerr:latest
+  container_name: maintainerr
+  website: https://github.com/jorenn92/maintainerr
+  compose: |
+    services:
+      maintainerr:
+        image: ghcr.io/jorenn92/maintainerr:latest
+        ports:
+          - "18321:6246"
+        environment:
+          TZ: UTC
+        volumes:
+          - maintainerr_data:/opt/data
+        restart: unless-stopped
+    volumes:
+      maintainerr_data:

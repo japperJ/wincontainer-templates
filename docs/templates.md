@@ -2,7 +2,7 @@
 
 Generated from `templates.metadata.yaml` by `tools/validate_templates_metadata.py`.
 
-Catalog entries: **114**
+Catalog entries: **117**
 
 Unknown values are explicit. `partially_verified` means the record was derived from the catalog and checked for structural consistency, but the container was not started in a runtime.
 
@@ -121,6 +121,9 @@ Credentials shown here are local/demo values from the template. Change them befo
 | Radarr | `lscr.io/linuxserver/radarr:latest` | 7878->7878/tcp | partially_verified |
 | Prowlarr | `lscr.io/linuxserver/prowlarr:latest` | http://localhost:9696 | partially_verified |
 | Jellyseerr | `fallenbagel/jellyseerr:latest` | http://localhost:5055 | partially_verified |
+| Tunarr | `ghcr.io/chrisbenincasa/tunarr:latest` | http://localhost:18320 | verified |
+| Recyclarr | `ghcr.io/recyclarr/recyclarr:9` | unknown | verified |
+| Maintainerr | `ghcr.io/jorenn92/maintainerr:latest` | http://localhost:18321 | verified |
 
 ## Monitoring & Management
 
@@ -2575,3 +2578,67 @@ Spreadsheet-database hybrid with Python formulas and dashboards
   - The official image is gristlabs/grist. The grist/grist repository named in issue #27 does not exist on Docker Hub, so the catalog uses the upstream image.
   - No authentication provider is configured by Compose; the setup wizard can leave the server open for local use or add SSO. Enable gVisor sandboxing in the wizard when available so Python formulas are isolated.
   - grist.GRIST_SESSION_SECRET is a literal demo credential from templates.yaml; replace it before non-demo use.
+
+### Tunarr
+
+IPTV channel generator that turns Plex, Jellyfin, Emby, or local media into live TV
+
+- Image: `ghcr.io/chrisbenincasa/tunarr:latest`
+- Platform: `linux/amd64`
+- Container name: `tunarr`
+- Documentation: https://github.com/chrisbenincasa/tunarr
+- Verification: `verified`; runtime test: `passed (app_version=2026.11.3, windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/tunarr.md)`
+- Ports: 18320->8000/tcp
+- Connect: none
+- Requirements: none
+- Environment: `TZ=UTC` (tunarr)
+- Credentials: unknown
+- Volumes: `tunarr_data->/config`
+- Setup notes:
+  - Open http://localhost:18320; Tunarr redirects to the /web/welcome setup wizard. Its database, settings, and cache live under /config/tunarr in the tunarr_data volume.
+  - Tunarr needs a media source (Plex, Jellyfin, Emby, or local folders) and a client. Add the M3U playlist (http://localhost:18320/api/channels.m3u) or the XMLTV guide (http://localhost:18320/api/xmltv.xml) to an IPTV client, or add Tunarr as an HDHomeRun tuner in Plex/Jellyfin/Emby.
+  - No media source or tuner was available during the catalog test, so channel creation and playback were not exercised. Connect a library in the UI before creating channels.
+  - Host port 18320 avoids the shared 8000 port used by other catalog templates.
+
+### Recyclarr
+
+Syncs TRaSH Guides quality profiles, custom formats, and naming rules into Sonarr and Radarr
+
+- Image: `ghcr.io/recyclarr/recyclarr:9`
+- Platform: `linux/amd64`
+- Container name: `recyclarr`
+- Documentation: https://recyclarr.dev
+- Verification: `verified`; runtime test: `passed (app_version=v9.0.0, windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/recyclarr.md)`
+- Ports: unknown
+- Connect: none
+- Requirements: none
+- Environment: `TZ=UTC` (recyclarr), `RECYCLARR_API_KEY=change-me-recyclarr-api-key-000000` (recyclarr)
+- Credentials: `RECYCLARR_API_KEY=change-me-recyclarr-api-key-000000` (configured; insecure demo default)
+- Volumes: `recyclarr_config->/config`
+- Setup notes:
+  - Recyclarr v9 runs a small HTTP server inside the container but publishes no host ports; use docker exec recyclarr recyclarr <command> for CLI operations.
+  - Create /config/recyclarr.yml (or generate one with recyclarr config create) and add your Sonarr/Radarr instances and API keys. Without it the server starts but has nothing to sync.
+  - The upstream image has no latest tag; this template pins the major version tag 9. RECYCLARR_API_KEY must be at least 32 characters and the value here is an insecure demo placeholder.
+  - A full sync requires reachable Sonarr and Radarr instances. Only the CLI help/version and server startup were verified in this catalog test.
+  - recyclarr.RECYCLARR_API_KEY is a literal demo credential from templates.yaml; replace it before non-demo use.
+
+### Maintainerr
+
+Rule-based cleanup that removes unwatched media from Plex, Jellyfin, and the *arr stack
+
+- Image: `ghcr.io/jorenn92/maintainerr:latest`
+- Platform: `linux/amd64`
+- Container name: `maintainerr`
+- Documentation: https://github.com/jorenn92/maintainerr
+- Verification: `verified`; runtime test: `passed (app_version=2.19 (jorenn92/maintainerr:latest, built 2025-08-17), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/maintainerr.md)`
+- Ports: 18321->6246/tcp
+- Connect: none
+- Requirements: none
+- Environment: `TZ=UTC` (maintainerr)
+- Credentials: unknown
+- Volumes: `maintainerr_data->/opt/data`
+- Setup notes:
+  - Open http://localhost:18321; first-run setup opens on the Plex settings page. Plex, Jellyfin, or Emby plus Radarr/Sonarr connections are required before rules can collect data.
+  - The SQLite database and logs persist in maintainerr_data mounted at /opt/data. The image runs as the node user, so a bind-mount replacement must be writable by UID/GID 1000.
+  - No Plex/Jellyfin server was available during the catalog test, so rule evaluation, collection cleanup, and *arr actions could not be exercised.
+  - Host port 18321 avoids collisions with the other media templates; the container listens on 6246.

@@ -10054,5 +10054,220 @@
         "evidence_url": "docs/evidence/grist.md"
       }
     }
+  },
+  {
+    "name": "Tunarr",
+    "image": "ghcr.io/chrisbenincasa/tunarr:latest",
+    "category": "Media Automation",
+    "description": "IPTV channel generator that turns Plex, Jellyfin, Emby, or local media into live TV",
+    "container_name": "tunarr",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [
+        "http://localhost:18320"
+      ],
+      "ports": [
+        {
+          "service": "tunarr",
+          "host": 18320,
+          "container": 8000,
+          "protocol": "tcp",
+          "url": "http://localhost:18320"
+        }
+      ],
+      "connect": []
+    },
+    "environment": [
+      {
+        "service": "tunarr",
+        "name": "TZ",
+        "value": "UTC"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "tunarr",
+        "source": "tunarr_data",
+        "target": "/config",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/config"
+    ],
+    "setup_notes": [
+      "Open http://localhost:18320; Tunarr redirects to the /web/welcome setup wizard. Its database, settings, and cache live under /config/tunarr in the tunarr_data volume.",
+      "Tunarr needs a media source (Plex, Jellyfin, Emby, or local folders) and a client. Add the M3U playlist (http://localhost:18320/api/channels.m3u) or the XMLTV guide (http://localhost:18320/api/xmltv.xml) to an IPTV client, or add Tunarr as an HDHomeRun tuner in Plex/Jellyfin/Emby.",
+      "No media source or tuner was available during the catalog test, so channel creation and playback were not exercised. Connect a library in the UI before creating channels.",
+      "Host port 18320 avoids the shared 8000 port used by other catalog templates."
+    ],
+    "documentation_urls": [
+      "https://github.com/chrisbenincasa/tunarr"
+    ],
+    "verification": {
+      "status": "verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "passed",
+        "app_version": "2026.11.3",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/tunarr.md"
+      }
+    }
+  },
+  {
+    "name": "Recyclarr",
+    "image": "ghcr.io/recyclarr/recyclarr:9",
+    "category": "Media Automation",
+    "description": "Syncs TRaSH Guides quality profiles, custom formats, and naming rules into Sonarr and Radarr",
+    "container_name": "recyclarr",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [],
+      "ports": [],
+      "connect": []
+    },
+    "environment": [
+      {
+        "service": "recyclarr",
+        "name": "TZ",
+        "value": "UTC"
+      },
+      {
+        "service": "recyclarr",
+        "name": "RECYCLARR_API_KEY",
+        "value": "change-me-recyclarr-api-key-000000"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "recyclarr",
+        "name": "RECYCLARR_API_KEY",
+        "value": "change-me-recyclarr-api-key-000000",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "recyclarr",
+        "source": "recyclarr_config",
+        "target": "/config",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/config"
+    ],
+    "setup_notes": [
+      "Recyclarr v9 runs a small HTTP server inside the container but publishes no host ports; use docker exec recyclarr recyclarr <command> for CLI operations.",
+      "Create /config/recyclarr.yml (or generate one with recyclarr config create) and add your Sonarr/Radarr instances and API keys. Without it the server starts but has nothing to sync.",
+      "The upstream image has no latest tag; this template pins the major version tag 9. RECYCLARR_API_KEY must be at least 32 characters and the value here is an insecure demo placeholder.",
+      "A full sync requires reachable Sonarr and Radarr instances. Only the CLI help/version and server startup were verified in this catalog test.",
+      "recyclarr.RECYCLARR_API_KEY is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://recyclarr.dev"
+    ],
+    "verification": {
+      "status": "verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "passed",
+        "app_version": "v9.0.0",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/recyclarr.md"
+      }
+    }
+  },
+  {
+    "name": "Maintainerr",
+    "image": "ghcr.io/jorenn92/maintainerr:latest",
+    "category": "Media Automation",
+    "description": "Rule-based cleanup that removes unwatched media from Plex, Jellyfin, and the *arr stack",
+    "container_name": "maintainerr",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [
+        "http://localhost:18321"
+      ],
+      "ports": [
+        {
+          "service": "maintainerr",
+          "host": 18321,
+          "container": 6246,
+          "protocol": "tcp",
+          "url": "http://localhost:18321"
+        }
+      ],
+      "connect": []
+    },
+    "environment": [
+      {
+        "service": "maintainerr",
+        "name": "TZ",
+        "value": "UTC"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "maintainerr",
+        "source": "maintainerr_data",
+        "target": "/opt/data",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/opt/data"
+    ],
+    "setup_notes": [
+      "Open http://localhost:18321; first-run setup opens on the Plex settings page. Plex, Jellyfin, or Emby plus Radarr/Sonarr connections are required before rules can collect data.",
+      "The SQLite database and logs persist in maintainerr_data mounted at /opt/data. The image runs as the node user, so a bind-mount replacement must be writable by UID/GID 1000.",
+      "No Plex/Jellyfin server was available during the catalog test, so rule evaluation, collection cleanup, and *arr actions could not be exercised.",
+      "Host port 18321 avoids collisions with the other media templates; the container listens on 6246."
+    ],
+    "documentation_urls": [
+      "https://github.com/jorenn92/maintainerr"
+    ],
+    "verification": {
+      "status": "verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "passed",
+        "app_version": "2.19 (jorenn92/maintainerr:latest, built 2025-08-17)",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/maintainerr.md"
+      }
+    }
   }
 ]
