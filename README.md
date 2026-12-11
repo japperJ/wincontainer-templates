@@ -2,7 +2,11 @@
 
 This repository is the public template catalog for WinContainers, a Windows app that runs Linux containers through WSLC/WSL on Windows 10 and 11.
 
-The catalog currently contains **105 templates** across 16 categories, from simple web servers and databases to media, automation, home, and game-server stacks. Many templates expose a web UI on host port 8080, so check the documented access URL and port mappings before starting more than one at a time.
+<<<<<<< HEAD
+The catalog currently contains **107 templates** across 16 categories, from simple web servers and databases to media, automation, home, and game-server stacks. Many templates expose a web UI on host port 8080, so check the documented access URL and port mappings before starting more than one at a time.
+=======
+The catalog currently contains **101 templates** across 16 categories, from simple web servers and databases to media, automation, home, and game-server stacks. Many templates expose a web UI on host port 8080, so check the documented access URL and port mappings before starting more than one at a time.
+>>>>>>> 64b8f5f (Add Miniflux and Linkwarden templates (#24))
 
 ## How WinContainers consumes the catalog
 

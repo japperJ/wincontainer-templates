@@ -2,7 +2,7 @@
 
 Generated from `templates.metadata.yaml` by `tools/validate_templates_metadata.py`.
 
-Catalog entries: **105**
+Catalog entries: **107**
 
 Unknown values are explicit. `partially_verified` means the record was derived from the catalog and checked for structural consistency, but the container was not started in a runtime.
 
@@ -159,6 +159,8 @@ Credentials shown here are local/demo values from the template. Change them befo
 | FreshRSS | `freshrss/freshrss:latest` | http://localhost:8080 | partially_verified |
 | Joplin Server | `joplin/server:latest` | 22300->22300/tcp | partially_verified |
 | Outline | `outlinewiki/outline:latest` | http://localhost:3000 | partially_verified |
+| Miniflux | `miniflux/miniflux:latest` | http://localhost:18240 | verified |
+| Linkwarden | `ghcr.io/linkwarden/linkwarden:latest` | http://localhost:18241 | verified |
 
 ## Productivity & Documents
 
@@ -2360,3 +2362,54 @@ Automated internet speed test history with dashboards and alerts
   - The image serves HTTP on container port 80, so the host mapping is 8088:80 (upstream documents 8080:80). Host port 8088 avoids the shared 8080 port.
   - The first start creates the admin account admin@example.com with password password. Sign in and change the password immediately.
   - speedtest-tracker.APP_KEY is a literal demo credential from templates.yaml; replace it before non-demo use.
+
+### Miniflux
+
+Minimalist self-hosted RSS and Atom feed reader
+
+- Image: `miniflux/miniflux:latest`
+- Platform: `linux/amd64`
+- Container name: `miniflux`
+- Documentation: https://miniflux.app
+- Verification: `verified`; runtime test: `passed (app_version=WinContainers in-app session (Wincontainer MCP), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/miniflux.md)`
+- Ports: 18240->8080/tcp
+- Connect: none
+- Requirements: none
+- Environment: `DATABASE_URL=postgres://miniflux:miniflux@db/miniflux?sslmode=disable` (miniflux), `RUN_MIGRATIONS=1` (miniflux), `CREATE_ADMIN=1` (miniflux), `ADMIN_USERNAME=admin` (miniflux), `ADMIN_PASSWORD=change-me` (miniflux), `POSTGRES_USER=miniflux` (db), `POSTGRES_PASSWORD=miniflux` (db), `POSTGRES_DB=miniflux` (db)
+- Credentials: `ADMIN_USERNAME=admin` (configured; insecure demo default), `ADMIN_PASSWORD=change-me` (configured; insecure demo default), `POSTGRES_USER=miniflux` (configured; insecure demo default), `POSTGRES_PASSWORD=miniflux` (configured; insecure demo default)
+- Volumes: `miniflux_db->/var/lib/postgresql/data`
+- Setup notes:
+  - Open http://localhost:18240 and sign in with admin / change-me; CREATE_ADMIN creates this account on the first start.
+  - Change ADMIN_PASSWORD before exposing the instance. The demo password is stored in plain text in templates.yaml, and CREATE_ADMIN can be removed after the first start once users are managed in the UI.
+  - Miniflux keeps feeds, entries, and accounts in the bundled PostgreSQL database (miniflux_db at /var/lib/postgresql/data); the app container itself is stateless.
+  - RUN_MIGRATIONS=1 applies schema migrations on every start, and the app connects to the database service by its Compose name db. Keep both services on the same Compose network.
+  - Host port 18240 maps to container port 8080 (HTTP). Miniflux refreshes feeds on its internal scheduler, so no separate cron container is needed.
+  - miniflux.ADMIN_USERNAME is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - miniflux.ADMIN_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - db.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+
+### Linkwarden
+
+Collaborative bookmark manager that preserves pages and screenshots
+
+- Image: `ghcr.io/linkwarden/linkwarden:latest`
+- Platform: `linux/amd64`
+- Container name: `linkwarden`
+- Documentation: https://linkwarden.app
+- Verification: `verified`; runtime test: `passed (app_version=WinContainers in-app session (Wincontainer MCP), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/linkwarden.md)`
+- Ports: 18241->3000/tcp
+- Connect: none
+- Requirements: none
+- Environment: `NEXTAUTH_URL=http://localhost:18241` (linkwarden), `NEXTAUTH_SECRET=change-me` (linkwarden), `DATABASE_URL=postgresql://linkwarden:linkwarden@db:5432/linkwarden` (linkwarden), `POSTGRES_USER=linkwarden` (db), `POSTGRES_PASSWORD=linkwarden` (db), `POSTGRES_DB=linkwarden` (db)
+- Credentials: `NEXTAUTH_SECRET=change-me` (configured; insecure demo default), `POSTGRES_USER=linkwarden` (configured; insecure demo default), `POSTGRES_PASSWORD=linkwarden` (configured; insecure demo default)
+- Volumes: `linkwarden_data->/data`, `linkwarden_db->/var/lib/postgresql/data`
+- Setup notes:
+  - Open http://localhost:18241; the root page redirects to /login. Create the first account with Sign Up, since there is no preconfigured administrator.
+  - Change NEXTAUTH_SECRET and the PostgreSQL password before exposing the instance. NEXTAUTH_URL must match the host URL used in the browser (http://localhost:18241 here).
+  - Linkwarden stores accounts, links, and collections in PostgreSQL (linkwarden_db) and archived pages, previews, and screenshots in linkwarden_data, mounted at /data (archive files live under /data/data/archives).
+  - This minimal stack omits Meilisearch. Bookmarking, archiving, and login work without it, but full-text search is limited; add a getmeili/meilisearch service and set MEILI_HOST and MEILI_MASTER_KEY to enable it.
+  - The first start applies 100+ Prisma migrations and can take a minute before the login page responds. Host port 18241 maps to container port 3000 (HTTP).
+  - linkwarden.NEXTAUTH_SECRET is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - db.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.

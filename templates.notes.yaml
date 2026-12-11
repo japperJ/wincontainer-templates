@@ -437,5 +437,19 @@
     "APP_URL must match the URL used in the browser (http://localhost:8088 here); change it if you remap the host port or use another hostname.",
     "The image serves HTTP on container port 80, so the host mapping is 8088:80 (upstream documents 8080:80). Host port 8088 avoids the shared 8080 port.",
     "The first start creates the admin account admin@example.com with password password. Sign in and change the password immediately."
+  ],
+  "Miniflux": [
+    "Open http://localhost:18240 and sign in with admin / change-me; CREATE_ADMIN creates this account on the first start.",
+    "Change ADMIN_PASSWORD before exposing the instance. The demo password is stored in plain text in templates.yaml, and CREATE_ADMIN can be removed after the first start once users are managed in the UI.",
+    "Miniflux keeps feeds, entries, and accounts in the bundled PostgreSQL database (miniflux_db at /var/lib/postgresql/data); the app container itself is stateless.",
+    "RUN_MIGRATIONS=1 applies schema migrations on every start, and the app connects to the database service by its Compose name db. Keep both services on the same Compose network.",
+    "Host port 18240 maps to container port 8080 (HTTP). Miniflux refreshes feeds on its internal scheduler, so no separate cron container is needed."
+  ],
+  "Linkwarden": [
+    "Open http://localhost:18241; the root page redirects to /login. Create the first account with Sign Up, since there is no preconfigured administrator.",
+    "Change NEXTAUTH_SECRET and the PostgreSQL password before exposing the instance. NEXTAUTH_URL must match the host URL used in the browser (http://localhost:18241 here).",
+    "Linkwarden stores accounts, links, and collections in PostgreSQL (linkwarden_db) and archived pages, previews, and screenshots in linkwarden_data, mounted at /data (archive files live under /data/data/archives).",
+    "This minimal stack omits Meilisearch. Bookmarking, archiving, and login work without it, but full-text search is limited; add a getmeili/meilisearch service and set MEILI_HOST and MEILI_MASTER_KEY to enable it.",
+    "The first start applies 100+ Prisma migrations and can take a minute before the login page responds. Host port 18241 maps to container port 3000 (HTTP)."
   ]
 }

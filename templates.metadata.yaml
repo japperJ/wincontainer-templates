@@ -9052,5 +9052,262 @@
         "evidence_url": "docs/evidence/speedtest-tracker.md"
       }
     }
+  },
+  {
+    "name": "Miniflux",
+    "image": "miniflux/miniflux:latest",
+    "category": "Notes & Knowledge",
+    "description": "Minimalist self-hosted RSS and Atom feed reader",
+    "container_name": "miniflux",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [
+        "http://localhost:18240"
+      ],
+      "ports": [
+        {
+          "service": "miniflux",
+          "host": 18240,
+          "container": 8080,
+          "protocol": "tcp",
+          "url": "http://localhost:18240"
+        }
+      ],
+      "connect": []
+    },
+    "environment": [
+      {
+        "service": "miniflux",
+        "name": "DATABASE_URL",
+        "value": "postgres://miniflux:miniflux@db/miniflux?sslmode=disable"
+      },
+      {
+        "service": "miniflux",
+        "name": "RUN_MIGRATIONS",
+        "value": "1"
+      },
+      {
+        "service": "miniflux",
+        "name": "CREATE_ADMIN",
+        "value": "1"
+      },
+      {
+        "service": "miniflux",
+        "name": "ADMIN_USERNAME",
+        "value": "admin"
+      },
+      {
+        "service": "miniflux",
+        "name": "ADMIN_PASSWORD",
+        "value": "change-me"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_USER",
+        "value": "miniflux"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_PASSWORD",
+        "value": "miniflux"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_DB",
+        "value": "miniflux"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "miniflux",
+        "name": "ADMIN_USERNAME",
+        "value": "admin",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "miniflux",
+        "name": "ADMIN_PASSWORD",
+        "value": "change-me",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_USER",
+        "value": "miniflux",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_PASSWORD",
+        "value": "miniflux",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "db",
+        "source": "miniflux_db",
+        "target": "/var/lib/postgresql/data",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/var/lib/postgresql/data"
+    ],
+    "setup_notes": [
+      "Open http://localhost:18240 and sign in with admin / change-me; CREATE_ADMIN creates this account on the first start.",
+      "Change ADMIN_PASSWORD before exposing the instance. The demo password is stored in plain text in templates.yaml, and CREATE_ADMIN can be removed after the first start once users are managed in the UI.",
+      "Miniflux keeps feeds, entries, and accounts in the bundled PostgreSQL database (miniflux_db at /var/lib/postgresql/data); the app container itself is stateless.",
+      "RUN_MIGRATIONS=1 applies schema migrations on every start, and the app connects to the database service by its Compose name db. Keep both services on the same Compose network.",
+      "Host port 18240 maps to container port 8080 (HTTP). Miniflux refreshes feeds on its internal scheduler, so no separate cron container is needed.",
+      "miniflux.ADMIN_USERNAME is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "miniflux.ADMIN_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://miniflux.app"
+    ],
+    "verification": {
+      "status": "verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "passed",
+        "app_version": "WinContainers in-app session (Wincontainer MCP)",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/miniflux.md"
+      }
+    }
+  },
+  {
+    "name": "Linkwarden",
+    "image": "ghcr.io/linkwarden/linkwarden:latest",
+    "category": "Notes & Knowledge",
+    "description": "Collaborative bookmark manager that preserves pages and screenshots",
+    "container_name": "linkwarden",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [
+        "http://localhost:18241"
+      ],
+      "ports": [
+        {
+          "service": "linkwarden",
+          "host": 18241,
+          "container": 3000,
+          "protocol": "tcp",
+          "url": "http://localhost:18241"
+        }
+      ],
+      "connect": []
+    },
+    "environment": [
+      {
+        "service": "linkwarden",
+        "name": "NEXTAUTH_URL",
+        "value": "http://localhost:18241"
+      },
+      {
+        "service": "linkwarden",
+        "name": "NEXTAUTH_SECRET",
+        "value": "change-me"
+      },
+      {
+        "service": "linkwarden",
+        "name": "DATABASE_URL",
+        "value": "postgresql://linkwarden:linkwarden@db:5432/linkwarden"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_USER",
+        "value": "linkwarden"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_PASSWORD",
+        "value": "linkwarden"
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_DB",
+        "value": "linkwarden"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "linkwarden",
+        "name": "NEXTAUTH_SECRET",
+        "value": "change-me",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_USER",
+        "value": "linkwarden",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "POSTGRES_PASSWORD",
+        "value": "linkwarden",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "linkwarden",
+        "source": "linkwarden_data",
+        "target": "/data",
+        "read_only": false
+      },
+      {
+        "service": "db",
+        "source": "linkwarden_db",
+        "target": "/var/lib/postgresql/data",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/data",
+      "/var/lib/postgresql/data"
+    ],
+    "setup_notes": [
+      "Open http://localhost:18241; the root page redirects to /login. Create the first account with Sign Up, since there is no preconfigured administrator.",
+      "Change NEXTAUTH_SECRET and the PostgreSQL password before exposing the instance. NEXTAUTH_URL must match the host URL used in the browser (http://localhost:18241 here).",
+      "Linkwarden stores accounts, links, and collections in PostgreSQL (linkwarden_db) and archived pages, previews, and screenshots in linkwarden_data, mounted at /data (archive files live under /data/data/archives).",
+      "This minimal stack omits Meilisearch. Bookmarking, archiving, and login work without it, but full-text search is limited; add a getmeili/meilisearch service and set MEILI_HOST and MEILI_MASTER_KEY to enable it.",
+      "The first start applies 100+ Prisma migrations and can take a minute before the login page responds. Host port 18241 maps to container port 3000 (HTTP).",
+      "linkwarden.NEXTAUTH_SECRET is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://linkwarden.app"
+    ],
+    "verification": {
+      "status": "verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "passed",
+        "app_version": "WinContainers in-app session (Wincontainer MCP)",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/linkwarden.md"
+      }
+    }
   }
 ]
