@@ -2790,3 +2790,80 @@
           - restic_data:/data
     volumes:
       restic_data:
+
+- name: Counter-Strike 2
+  description: Dedicated Counter-Strike 2 server with SteamCMD updates and SourceTV support
+  category: Games
+  image: joedwards32/cs2:latest
+  container_name: cs2
+  website: https://developer.valvesoftware.com/wiki/Counter-Strike_2
+  compose: |
+    services:
+      cs2:
+        image: joedwards32/cs2:latest
+        ports:
+          - "27015:27015/tcp"
+          - "27015:27015/udp"
+          - "27020:27020/udp"
+        environment:
+          SRCDS_TOKEN: replace-with-steam-game-server-token
+          CS2_SERVERNAME: WinContainers
+          CS2_PORT: "27015"
+          CS2_RCONPW: change-me
+        volumes:
+          - cs2_data:/home/steam/cs2-dedicated
+        restart: unless-stopped
+    volumes:
+      cs2_data:
+
+- name: 7 Days to Die
+  description: Dedicated 7 Days to Die server with LinuxGSM management and backup support
+  category: Games
+  image: vinanrra/7dtd-server:latest
+  container_name: 7dtd
+  website: https://7daystodie.com
+  compose: |
+    services:
+      game:
+        image: vinanrra/7dtd-server:latest
+        ports:
+          - "26900:26900/tcp"
+          - "26900:26900/udp"
+          - "26901:26901/udp"
+          - "26902:26902/udp"
+          - "26903:26903/udp"
+        environment:
+          START_MODE: "1"
+          VERSION: stable
+          PUID: "1000"
+          PGID: "1000"
+          TimeZone: UTC
+        volumes:
+          - 7dtd_data:/home/sdtdserver/.local/share/7DaysToDie
+        restart: unless-stopped
+        stop_grace_period: 2m
+    volumes:
+      7dtd_data:
+
+- name: Project Zomboid
+  description: Dedicated Project Zomboid server with SteamCMD updates and Workshop mod support
+  category: Games
+  image: zicstardust/project-zomboid-dedicated-server:latest
+  container_name: zomboid
+  website: https://projectzomboid.com
+  compose: |
+    services:
+      zomboid:
+        image: zicstardust/project-zomboid-dedicated-server:latest
+        ports:
+          - "16261:16261/udp"
+          - "16262:16262/udp"
+        environment:
+          SERVER_NAME: WinContainers
+          ADMIN_PASSWORD: change-me
+          MAX_RAM: 4g
+        volumes:
+          - zomboid_data:/data
+        restart: unless-stopped
+    volumes:
+      zomboid_data:

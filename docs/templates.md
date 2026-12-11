@@ -2,7 +2,7 @@
 
 Generated from `templates.metadata.yaml` by `tools/validate_templates_metadata.py`.
 
-Catalog entries: **128**
+Catalog entries: **131**
 
 Unknown values are explicit. `partially_verified` means the record was derived from the catalog and checked for structural consistency, but the container was not started in a runtime.
 
@@ -96,6 +96,9 @@ Credentials shown here are local/demo values from the template. Change them befo
 | Sunshine | `lizardbyte/sunshine:latest-ubuntu-24.04` | 14790->47990/tcp, 47984-47989:47984-47989->?/tcp, 48010->48010/tcp, 47998-48000:47998-48000->?/udp | verified |
 | Lancache | `lancachenet/monolithic:latest` | http://localhost:18190, https://localhost:18444 | verified |
 | Red-DiscordBot | `phasecorex/red-discordbot:latest` | unknown | partially_verified |
+| Counter-Strike 2 | `joedwards32/cs2:latest` | 27015->27015/tcp, 27015->27015/udp, 27020->27020/udp | partially_verified |
+| 7 Days to Die | `vinanrra/7dtd-server:latest` | 26900->26900/tcp, 26900->26900/udp, 26901->26901/udp, 26902->26902/udp, 26903->26903/udp | verified |
+| Project Zomboid | `zicstardust/project-zomboid-dedicated-server:latest` | 16261->16261/udp, 16262->16262/udp | verified |
 
 ## Home & IoT
 
@@ -2901,3 +2904,68 @@ REST API backend for restic backups
   - OPTIONS=--no-auth disables authentication for this demo, so anyone who can reach port 18251 can read and write every repository. Enable htpasswd authentication before exposing it.
   - Initialize a repository with `restic init -r rest:http://localhost:18251/<repo>/` and use the same URL as RESTIC_REPOSITORY for backup and restore.
   - Repository data persists in restic_data mounted at /data.
+
+### Counter-Strike 2
+
+Dedicated Counter-Strike 2 server with SteamCMD updates and SourceTV support
+
+- Image: `joedwards32/cs2:latest`
+- Platform: `linux/amd64`
+- Container name: `cs2`
+- Documentation: https://developer.valvesoftware.com/wiki/Counter-Strike_2
+- Verification: `partially_verified`; runtime test: `failed (app_version=1.42.0.1 (server build 2000952), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/cs2.md, reason=requires SRCDS_TOKEN: the image and map loaded, but Steam game server login failed with the placeholder token, so the server was not publicly joinable.)`
+- Ports: 27015->27015/tcp, 27015->27015/udp, 27020->27020/udp
+- Connect: localhost:27015 (tcp, 27015), localhost:27015 (udp, 27015), localhost:27020 (udp, 27020)
+- Requirements: none
+- Environment: `SRCDS_TOKEN=replace-with-steam-game-server-token` (cs2), `CS2_SERVERNAME=WinContainers` (cs2), `CS2_PORT=27015` (cs2), `CS2_RCONPW=change-me` (cs2)
+- Credentials: `SRCDS_TOKEN=replace-with-steam-game-server-token` (configured; insecure demo default)
+- Volumes: `cs2_data->/home/steam/cs2-dedicated`
+- Setup notes:
+  - Create a Steam Game Server Login Token (GSLT) at https://steamcommunity.com/dev/managegameservers with App ID 730, then replace the SRCDS_TOKEN placeholder before starting. Without a valid token the image still loads a map, but Steam authentication fails and the server is not publicly joinable.
+  - The first start downloads about 71 GB into cs2_data and needs roughly 60 GB of free disk space; later starts reuse the volume and apply updates.
+  - Connect on 27015/tcp and 27015/udp. SourceTV uses 27020/udp and is disabled until TV_ENABLE=1. Change CS2_RCONPW before exposing the server.
+  - UDP 27015 is also the Palworld template's optional Steam query port. CS2 keeps the upstream-native game port, so do not run CS2 and Palworld at the same time with their default mappings; stop one before starting the other.
+  - cs2.SRCDS_TOKEN is a literal demo credential from templates.yaml; replace it before non-demo use.
+
+### 7 Days to Die
+
+Dedicated 7 Days to Die server with LinuxGSM management and backup support
+
+- Image: `vinanrra/7dtd-server:latest`
+- Platform: `linux/amd64`
+- Container name: `7dtd`
+- Documentation: https://7daystodie.com
+- Verification: `verified`; runtime test: `passed (app_version=V 3.5.0 (b16), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/7dtd.md)`
+- Ports: 26900->26900/tcp, 26900->26900/udp, 26901->26901/udp, 26902->26902/udp, 26903->26903/udp
+- Connect: localhost:26900 (tcp, 26900), localhost:26900 (udp, 26900), localhost:26901 (udp, 26901), localhost:26902 (udp, 26902), localhost:26903 (udp, 26903)
+- Requirements: none
+- Environment: `START_MODE=1` (game), `VERSION=stable` (game), `PUID=1000` (game), `PGID=1000` (game), `TimeZone=UTC` (game)
+- Credentials: unknown
+- Volumes: `7dtd_data->/home/sdtdserver/.local/share/7DaysToDie`
+- Setup notes:
+  - The first start downloads the LinuxGSM-managed server (about 17 GB in the test) and generates the Navezgane world; wait for 'StartGame done' before joining.
+  - Join on 26900/tcp and 26900/udp. Ports 26901 and 26902/udp are the additional game and Steam query ports; 26903/udp is published to complete the documented 26900-26903 range.
+  - World saves persist in 7dtd_data mounted at /home/sdtdserver/.local/share/7DaysToDie. The image does not read a SAVE_NAME variable; the default world is Navezgane/MyGame. Edit /home/sdtdserver/serverfiles/sdtdserver.xml (GameWorld and WorldGenSeed) to change it.
+  - PUID and PGID default to 1000. Match them to the owner of the data volume when using a bind mount, and allow up to two minutes for the world to save on stop.
+
+### Project Zomboid
+
+Dedicated Project Zomboid server with SteamCMD updates and Workshop mod support
+
+- Image: `zicstardust/project-zomboid-dedicated-server:latest`
+- Platform: `linux/amd64`
+- Container name: `zomboid`
+- Documentation: https://projectzomboid.com
+- Verification: `verified`; runtime test: `passed (app_version=42.22.2, windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/project-zomboid.md)`
+- Ports: 16261->16261/udp, 16262->16262/udp
+- Connect: localhost:16261 (udp, 16261), localhost:16262 (udp, 16262)
+- Requirements: none
+- Environment: `SERVER_NAME=WinContainers` (zomboid), `ADMIN_PASSWORD=change-me` (zomboid), `MAX_RAM=4g` (zomboid)
+- Credentials: `ADMIN_PASSWORD=change-me` (configured; insecure demo default)
+- Volumes: `zomboid_data->/data`
+- Setup notes:
+  - The image downloads the Project Zomboid dedicated server (about 7.2 GB) through SteamCMD on first start; wait for '*** SERVER STARTED ****' and 'LuaNet: Initialization [DONE]'.
+  - Join on UDP 16261; UDP 16262 is the direct RakNet connection port. RCON 27015/tcp is intentionally not published.
+  - SERVER_NAME names the save and configuration file (WinContainers.ini). Change ADMIN_PASSWORD before use; saves and configuration persist in zomboid_data mounted at /data.
+  - This template uses the maintained zicstardust image because renegademaster/zomboid-dedicated-server has not been updated since 2024.
+  - zomboid.ADMIN_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.

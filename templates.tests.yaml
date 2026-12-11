@@ -287,5 +287,30 @@
     "tested_at": "2026-12-11",
     "evidence_url": "docs/evidence/restic-rest.md",
     "reason": "Repository init, backup, restore and restic check passed, and /demo/config returned HTTP 200. Restart persistence was not run before the test stack was removed."
+  },
+  "Counter-Strike 2": {
+    "status": "failed",
+    "app_version": "1.42.0.1 (server build 2000952)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/cs2.md",
+    "reason": "requires SRCDS_TOKEN: the image and map loaded, but Steam game server login failed with the placeholder token, so the server was not publicly joinable."
+  },
+  "7 Days to Die": {
+    "status": "passed",
+    "app_version": "V 3.5.0 (b16)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/7dtd.md"
+  },
+  "Project Zomboid": {
+    "status": "passed",
+    "app_version": "42.22.2",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/project-zomboid.md"
   }
 }

@@ -584,5 +584,23 @@
     "OPTIONS=--no-auth disables authentication for this demo, so anyone who can reach port 18251 can read and write every repository. Enable htpasswd authentication before exposing it.",
     "Initialize a repository with `restic init -r rest:http://localhost:18251/<repo>/` and use the same URL as RESTIC_REPOSITORY for backup and restore.",
     "Repository data persists in restic_data mounted at /data."
+  ],
+  "Counter-Strike 2": [
+    "Create a Steam Game Server Login Token (GSLT) at https://steamcommunity.com/dev/managegameservers with App ID 730, then replace the SRCDS_TOKEN placeholder before starting. Without a valid token the image still loads a map, but Steam authentication fails and the server is not publicly joinable.",
+    "The first start downloads about 71 GB into cs2_data and needs roughly 60 GB of free disk space; later starts reuse the volume and apply updates.",
+    "Connect on 27015/tcp and 27015/udp. SourceTV uses 27020/udp and is disabled until TV_ENABLE=1. Change CS2_RCONPW before exposing the server.",
+    "UDP 27015 is also the Palworld template's optional Steam query port. CS2 keeps the upstream-native game port, so do not run CS2 and Palworld at the same time with their default mappings; stop one before starting the other."
+  ],
+  "7 Days to Die": [
+    "The first start downloads the LinuxGSM-managed server (about 17 GB in the test) and generates the Navezgane world; wait for 'StartGame done' before joining.",
+    "Join on 26900/tcp and 26900/udp. Ports 26901 and 26902/udp are the additional game and Steam query ports; 26903/udp is published to complete the documented 26900-26903 range.",
+    "World saves persist in 7dtd_data mounted at /home/sdtdserver/.local/share/7DaysToDie. The image does not read a SAVE_NAME variable; the default world is Navezgane/MyGame. Edit /home/sdtdserver/serverfiles/sdtdserver.xml (GameWorld and WorldGenSeed) to change it.",
+    "PUID and PGID default to 1000. Match them to the owner of the data volume when using a bind mount, and allow up to two minutes for the world to save on stop."
+  ],
+  "Project Zomboid": [
+    "The image downloads the Project Zomboid dedicated server (about 7.2 GB) through SteamCMD on first start; wait for '*** SERVER STARTED ****' and 'LuaNet: Initialization [DONE]'.",
+    "Join on UDP 16261; UDP 16262 is the direct RakNet connection port. RCON 27015/tcp is intentionally not published.",
+    "SERVER_NAME names the save and configuration file (WinContainers.ini). Change ADMIN_PASSWORD before use; saves and configuration persist in zomboid_data mounted at /data.",
+    "This template uses the maintained zicstardust image because renegademaster/zomboid-dedicated-server has not been updated since 2024."
   ]
 }

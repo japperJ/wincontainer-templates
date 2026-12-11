@@ -11360,5 +11360,378 @@
         "reason": "Repository init, backup, restore and restic check passed, and /demo/config returned HTTP 200. Restart persistence was not run before the test stack was removed."
       }
     }
+  },
+  {
+    "name": "Counter-Strike 2",
+    "image": "joedwards32/cs2:latest",
+    "category": "Games",
+    "description": "Dedicated Counter-Strike 2 server with SteamCMD updates and SourceTV support",
+    "container_name": "cs2",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "cs2",
+          "host": 27015,
+          "container": 27015,
+          "protocol": "tcp"
+        },
+        {
+          "service": "cs2",
+          "host": 27015,
+          "container": 27015,
+          "protocol": "udp"
+        },
+        {
+          "service": "cs2",
+          "host": 27020,
+          "container": 27020,
+          "protocol": "udp"
+        }
+      ],
+      "connect": [
+        {
+          "service": "cs2",
+          "protocol": "tcp",
+          "host_port": 27015,
+          "container_port": 27015,
+          "address_hint": "localhost:27015"
+        },
+        {
+          "service": "cs2",
+          "protocol": "udp",
+          "host_port": 27015,
+          "container_port": 27015,
+          "address_hint": "localhost:27015"
+        },
+        {
+          "service": "cs2",
+          "protocol": "udp",
+          "host_port": 27020,
+          "container_port": 27020,
+          "address_hint": "localhost:27020"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "cs2",
+        "name": "SRCDS_TOKEN",
+        "value": "replace-with-steam-game-server-token"
+      },
+      {
+        "service": "cs2",
+        "name": "CS2_SERVERNAME",
+        "value": "WinContainers"
+      },
+      {
+        "service": "cs2",
+        "name": "CS2_PORT",
+        "value": "27015"
+      },
+      {
+        "service": "cs2",
+        "name": "CS2_RCONPW",
+        "value": "change-me"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "cs2",
+        "name": "SRCDS_TOKEN",
+        "value": "replace-with-steam-game-server-token",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "cs2",
+        "source": "cs2_data",
+        "target": "/home/steam/cs2-dedicated",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/home/steam/cs2-dedicated"
+    ],
+    "setup_notes": [
+      "Create a Steam Game Server Login Token (GSLT) at https://steamcommunity.com/dev/managegameservers with App ID 730, then replace the SRCDS_TOKEN placeholder before starting. Without a valid token the image still loads a map, but Steam authentication fails and the server is not publicly joinable.",
+      "The first start downloads about 71 GB into cs2_data and needs roughly 60 GB of free disk space; later starts reuse the volume and apply updates.",
+      "Connect on 27015/tcp and 27015/udp. SourceTV uses 27020/udp and is disabled until TV_ENABLE=1. Change CS2_RCONPW before exposing the server.",
+      "UDP 27015 is also the Palworld template's optional Steam query port. CS2 keeps the upstream-native game port, so do not run CS2 and Palworld at the same time with their default mappings; stop one before starting the other.",
+      "cs2.SRCDS_TOKEN is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://developer.valvesoftware.com/wiki/Counter-Strike_2"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "failed",
+        "app_version": "1.42.0.1 (server build 2000952)",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/cs2.md",
+        "reason": "requires SRCDS_TOKEN: the image and map loaded, but Steam game server login failed with the placeholder token, so the server was not publicly joinable."
+      }
+    }
+  },
+  {
+    "name": "7 Days to Die",
+    "image": "vinanrra/7dtd-server:latest",
+    "category": "Games",
+    "description": "Dedicated 7 Days to Die server with LinuxGSM management and backup support",
+    "container_name": "7dtd",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "game",
+          "host": 26900,
+          "container": 26900,
+          "protocol": "tcp"
+        },
+        {
+          "service": "game",
+          "host": 26900,
+          "container": 26900,
+          "protocol": "udp"
+        },
+        {
+          "service": "game",
+          "host": 26901,
+          "container": 26901,
+          "protocol": "udp"
+        },
+        {
+          "service": "game",
+          "host": 26902,
+          "container": 26902,
+          "protocol": "udp"
+        },
+        {
+          "service": "game",
+          "host": 26903,
+          "container": 26903,
+          "protocol": "udp"
+        }
+      ],
+      "connect": [
+        {
+          "service": "game",
+          "protocol": "tcp",
+          "host_port": 26900,
+          "container_port": 26900,
+          "address_hint": "localhost:26900"
+        },
+        {
+          "service": "game",
+          "protocol": "udp",
+          "host_port": 26900,
+          "container_port": 26900,
+          "address_hint": "localhost:26900"
+        },
+        {
+          "service": "game",
+          "protocol": "udp",
+          "host_port": 26901,
+          "container_port": 26901,
+          "address_hint": "localhost:26901"
+        },
+        {
+          "service": "game",
+          "protocol": "udp",
+          "host_port": 26902,
+          "container_port": 26902,
+          "address_hint": "localhost:26902"
+        },
+        {
+          "service": "game",
+          "protocol": "udp",
+          "host_port": 26903,
+          "container_port": 26903,
+          "address_hint": "localhost:26903"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "game",
+        "name": "START_MODE",
+        "value": "1"
+      },
+      {
+        "service": "game",
+        "name": "VERSION",
+        "value": "stable"
+      },
+      {
+        "service": "game",
+        "name": "PUID",
+        "value": "1000"
+      },
+      {
+        "service": "game",
+        "name": "PGID",
+        "value": "1000"
+      },
+      {
+        "service": "game",
+        "name": "TimeZone",
+        "value": "UTC"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "game",
+        "source": "7dtd_data",
+        "target": "/home/sdtdserver/.local/share/7DaysToDie",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/home/sdtdserver/.local/share/7DaysToDie"
+    ],
+    "setup_notes": [
+      "The first start downloads the LinuxGSM-managed server (about 17 GB in the test) and generates the Navezgane world; wait for 'StartGame done' before joining.",
+      "Join on 26900/tcp and 26900/udp. Ports 26901 and 26902/udp are the additional game and Steam query ports; 26903/udp is published to complete the documented 26900-26903 range.",
+      "World saves persist in 7dtd_data mounted at /home/sdtdserver/.local/share/7DaysToDie. The image does not read a SAVE_NAME variable; the default world is Navezgane/MyGame. Edit /home/sdtdserver/serverfiles/sdtdserver.xml (GameWorld and WorldGenSeed) to change it.",
+      "PUID and PGID default to 1000. Match them to the owner of the data volume when using a bind mount, and allow up to two minutes for the world to save on stop."
+    ],
+    "documentation_urls": [
+      "https://7daystodie.com"
+    ],
+    "verification": {
+      "status": "verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "passed",
+        "app_version": "V 3.5.0 (b16)",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/7dtd.md"
+      }
+    }
+  },
+  {
+    "name": "Project Zomboid",
+    "image": "zicstardust/project-zomboid-dedicated-server:latest",
+    "category": "Games",
+    "description": "Dedicated Project Zomboid server with SteamCMD updates and Workshop mod support",
+    "container_name": "zomboid",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "zomboid",
+          "host": 16261,
+          "container": 16261,
+          "protocol": "udp"
+        },
+        {
+          "service": "zomboid",
+          "host": 16262,
+          "container": 16262,
+          "protocol": "udp"
+        }
+      ],
+      "connect": [
+        {
+          "service": "zomboid",
+          "protocol": "udp",
+          "host_port": 16261,
+          "container_port": 16261,
+          "address_hint": "localhost:16261"
+        },
+        {
+          "service": "zomboid",
+          "protocol": "udp",
+          "host_port": 16262,
+          "container_port": 16262,
+          "address_hint": "localhost:16262"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "zomboid",
+        "name": "SERVER_NAME",
+        "value": "WinContainers"
+      },
+      {
+        "service": "zomboid",
+        "name": "ADMIN_PASSWORD",
+        "value": "change-me"
+      },
+      {
+        "service": "zomboid",
+        "name": "MAX_RAM",
+        "value": "4g"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "zomboid",
+        "name": "ADMIN_PASSWORD",
+        "value": "change-me",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "zomboid",
+        "source": "zomboid_data",
+        "target": "/data",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/data"
+    ],
+    "setup_notes": [
+      "The image downloads the Project Zomboid dedicated server (about 7.2 GB) through SteamCMD on first start; wait for '*** SERVER STARTED ****' and 'LuaNet: Initialization [DONE]'.",
+      "Join on UDP 16261; UDP 16262 is the direct RakNet connection port. RCON 27015/tcp is intentionally not published.",
+      "SERVER_NAME names the save and configuration file (WinContainers.ini). Change ADMIN_PASSWORD before use; saves and configuration persist in zomboid_data mounted at /data.",
+      "This template uses the maintained zicstardust image because renegademaster/zomboid-dedicated-server has not been updated since 2024.",
+      "zomboid.ADMIN_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://projectzomboid.com"
+    ],
+    "verification": {
+      "status": "verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "passed",
+        "app_version": "42.22.2",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/project-zomboid.md"
+      }
+    }
   }
 ]
