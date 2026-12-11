@@ -1,0 +1,364 @@
+{
+  "Nginx": {
+    "status": "passed",
+    "app_version": "WinContainers in-app session (Wincontainer MCP)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/nginx-port-remap.md"
+  },
+  "Nextcloud": {
+    "status": "passed",
+    "app_version": "WinContainers in-app session (Wincontainer MCP)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/nextcloud.md"
+  },
+  "PhotoPrism": {
+    "status": "passed",
+    "app_version": "WinContainers in-app session (Wincontainer MCP)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/photoprism.md"
+  },
+  "Headscale": {
+    "status": "passed",
+    "app_version": "WinContainers in-app session (Wincontainer MCP)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/headscale.md"
+  },
+  "Zigbee2MQTT": {
+    "status": "failed",
+    "app_version": "WinContainers in-app session (Wincontainer MCP)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/zigbee2mqtt.md",
+    "reason": "Bundled Mosquitto broker verified, but the bridge needs a Zigbee coordinator. WSLC has no USB passthrough; expose the adapter over TCP."
+  },
+  "Minecraft Bedrock": {
+    "status": "passed",
+    "app_version": "WinContainers in-app session (Wincontainer MCP)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/minecraft-bedrock.md"
+  },
+  "Valheim": {
+    "status": "passed",
+    "app_version": "WinContainers in-app session (Wincontainer MCP)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/valheim.md"
+  },
+  "Palworld": {
+    "status": "passed",
+    "app_version": "WinContainers in-app session (Wincontainer MCP)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/palworld.md"
+  },
+  "Homepage": {
+    "status": "passed",
+    "app_version": "v2.10.0",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/homepage.md"
+  },
+  "Beszel": {
+    "status": "passed",
+    "app_version": "0.21.2",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/beszel.md"
+  },
+  "Scrutiny": {
+    "status": "failed",
+    "app_version": "dev-0.8.2 (master#c95b272)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/scrutiny.md",
+    "reason": "WSLC has no block-device passthrough, so Scrutiny started and served the dashboard but could not see any disk. SMART monitoring could not be verified."
+  },
+  "Speedtest Tracker": {
+    "status": "passed",
+    "app_version": "v1.15.3 (LinuxServer v1.15.3-ls186)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/speedtest-tracker.md"
+  },
+  "Miniflux": {
+    "status": "passed",
+    "app_version": "WinContainers in-app session (Wincontainer MCP)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/miniflux.md"
+  },
+  "Linkwarden": {
+    "status": "passed",
+    "app_version": "WinContainers in-app session (Wincontainer MCP)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/linkwarden.md"
+  },
+  "Authentik": {
+    "status": "passed",
+    "app_version": "WinContainers in-app session (Wincontainer MCP)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/authentik.md"
+  },
+  "Nginx Proxy Manager": {
+    "status": "passed",
+    "app_version": "WinContainers in-app session (Wincontainer MCP)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/nginx-proxy-manager.md"
+  },
+  "wg-easy": {
+    "status": "failed",
+    "app_version": "WinContainers in-app session (Wincontainer MCP)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/wg-easy.md",
+    "reason": "The MCP run_container path cannot add NET_ADMIN or SYS_MODULE (CapAdd empty; ip link add wg0 returns Operation not permitted and /lib/modules is absent), so the container exits before the UI is reachable. Host port 51821 also falls inside this host's Windows excluded range 51776-51875; a retry on 15821 reached the same capability failure."
+  },
+  "Tautulli": {
+    "status": "passed",
+    "app_version": "v2.19.2-ls256 (LinuxServer build 2026-12-11)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/tautulli.md"
+  },
+  "Komga": {
+    "status": "passed",
+    "app_version": "v1.30.3-master",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/komga.md"
+  },
+  "Excalidraw": {
+    "status": "passed",
+    "app_version": "WinContainers in-app session (Wincontainer MCP)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/excalidraw.md"
+  },
+  "Grist": {
+    "status": "passed",
+    "app_version": "WinContainers in-app session (Wincontainer MCP)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/grist.md"
+  },
+  "Tunarr": {
+    "status": "passed",
+    "app_version": "2026.11.3",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/tunarr.md"
+  },
+  "Recyclarr": {
+    "status": "passed",
+    "app_version": "v9.0.0",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/recyclarr.md"
+  },
+  "Maintainerr": {
+    "status": "passed",
+    "app_version": "2.19 (jorenn92/maintainerr:latest, built 2025-08-17)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/maintainerr.md"
+  },
+  "Factorio": {
+    "status": "passed",
+    "app_version": "2.1.26",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/factorio.md"
+  },
+  "Terraria": {
+    "status": "passed",
+    "app_version": "TShock 6.2.1.0 / Terraria 1.4.5.8",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/terraria.md"
+  },
+  "RomM": {
+    "status": "passed",
+    "app_version": "5.5.2",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/romm.md"
+  },
+  "Sunshine": {
+    "status": "passed",
+    "app_version": "2026.1211.42514",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/sunshine.md",
+    "reason": "Web UI, first-run credential setup, and restart persistence verified. Streaming and Moonlight pairing were not tested: no GPU/display and no Moonlight client are available."
+  },
+  "Lancache": {
+    "status": "passed",
+    "app_version": "WinContainers in-app session (Wincontainer MCP)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/lancache.md"
+  },
+  "Red-DiscordBot": {
+    "status": "failed",
+    "app_version": "Red-DiscordBot 3.5.25 (phasecorex/red-discordbot:latest)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/red-discordbot.md",
+    "reason": "The placeholder token is rejected with 'The provided token doesn't look a valid Discord bot token' and the container exits 1; it requires a real Discord bot token."
+  },
+  "Actual Budget": {
+    "status": "passed",
+    "app_version": "WinContainers in-app session (Wincontainer MCP); Actual Server v26.12.0",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/actual-budget.md"
+  },
+  "HomeBox": {
+    "status": "failed",
+    "app_version": "WinContainers in-app session (Wincontainer MCP); HomeBox v0.27.1",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/homebox.md",
+    "reason": "Login and registration pages rendered, but account creation, login, and restart persistence were not verified before the test environment restarted. The image also exits at startup unless the mandatory HBOX_AUTH_API_KEY_PEPPER is set."
+  },
+  "SFTPGo": {
+    "status": "failed",
+    "app_version": "WinContainers in-app session (Wincontainer MCP)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/sftpgo.md",
+    "reason": "First-run setup page and admin login verified, and SFTP port 2022 was reachable. Browser automation disconnected before a screenshot/snapshot could be captured, and restart persistence was not run before the test stack was removed."
+  },
+  "Kopia": {
+    "status": "failed",
+    "app_version": "WinContainers in-app session (Wincontainer MCP)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/kopia.md",
+    "reason": "UI and Basic-auth login verified on host port 15151 because Windows excluded the assigned 51515 (51509-51608), and the command was tested as `server start` for Kopia 0.23.1. Exact 51515 access and restart persistence were not verified."
+  },
+  "Restic REST Server": {
+    "status": "failed",
+    "app_version": "WinContainers in-app session (Wincontainer MCP)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/restic-rest.md",
+    "reason": "Repository init, backup, restore and restic check passed, and /demo/config returned HTTP 200. Restart persistence was not run before the test stack was removed."
+  },
+  "Counter-Strike 2": {
+    "status": "failed",
+    "app_version": "1.42.0.1 (server build 2000952)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/cs2.md",
+    "reason": "requires SRCDS_TOKEN: the image and map loaded, but Steam game server login failed with the placeholder token, so the server was not publicly joinable."
+  },
+  "7 Days to Die": {
+    "status": "passed",
+    "app_version": "V 3.5.0 (b16)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/7dtd.md"
+  },
+  "Project Zomboid": {
+    "status": "passed",
+    "app_version": "42.22.2",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/project-zomboid.md"
+  },
+  "ComfyUI": {
+    "status": "passed",
+    "app_version": "ComfyUI frontend 1.2.47 / backend v0.2.2 (revision 2652)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/comfyui.md"
+  },
+  "faster-whisper": {
+    "status": "passed",
+    "app_version": "LinuxServer v3.12.0-ls23 / wyoming-faster-whisper 1.12.0 (faster-whisper 1.2.1)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/faster-whisper.md"
+  },
+  "LiteLLM": {
+    "status": "passed",
+    "app_version": "v1.115.0-dev.1 (main-latest)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/litellm.md"
+  },
+  "Flowise": {
+    "status": "passed",
+    "app_version": "3.1.2",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/flowise.md"
+  },
+  "ARK: Survival Evolved": {
+    "status": "passed",
+    "app_version": "ARK: Survival Evolved v361.7 (Steam build 21241282)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/ark.md"
+  },
+  "Rust": {
+    "status": "passed",
+    "app_version": "Rust release#131693-fea648 (App 258550)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/rust.md"
+  }
+}

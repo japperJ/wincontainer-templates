@@ -1,6 +1,8 @@
+
+
 - name: Nginx
   description: High-performance static web server and reverse proxy
-  category: Web
+  category: Web & CMS
   image: nginx:latest
   container_name: nginx-web
   website: https://nginx.org
@@ -9,11 +11,11 @@
       web:
         image: nginx:latest
         ports:
-          - "8080:80"
+          - "18080:80"
 
 - name: Apache HTTP Server
   description: Popular open-source web server
-  category: Web
+  category: Web & CMS
   image: httpd:latest
   container_name: apache-web
   website: https://httpd.apache.org
@@ -22,11 +24,11 @@
       web:
         image: httpd:latest
         ports:
-          - "8080:80"
+          - "18081:80"
 
 - name: Caddy
   description: Automatic HTTPS web server
-  category: Web
+  category: Web & CMS
   image: caddy:latest
   container_name: caddy-web
   website: https://caddyserver.com
@@ -35,13 +37,13 @@
       web:
         image: caddy:latest
         ports:
-          - "8080:80"
+          - "18082:80"
         volumes:
           - ./Caddyfile:/etc/caddy/Caddyfile
 
 - name: PostgreSQL
   description: Advanced open-source relational database
-  category: Databases
+  category: Databases & Messaging
   image: postgres:16
   container_name: postgres
   website: https://postgresql.org
@@ -55,10 +57,12 @@
           - "5432:5432"
         volumes:
           - pg_data:/var/lib/postgresql/data
+    volumes:
+      pg_data:
 
 - name: MySQL
   description: Popular open-source relational database
-  category: Databases
+  category: Databases & Messaging
   image: mysql:8
   container_name: mysql
   website: https://mysql.com
@@ -73,10 +77,12 @@
           - "3306:3306"
         volumes:
           - mysql_data:/var/lib/mysql
+    volumes:
+      mysql_data:
 
 - name: MariaDB
   description: Community-developed MySQL-compatible database
-  category: Databases
+  category: Databases & Messaging
   image: mariadb:lts
   container_name: mariadb
   website: https://mariadb.org
@@ -91,10 +97,12 @@
           - "3307:3306"
         volumes:
           - mariadb_data:/var/lib/mysql
+    volumes:
+      mariadb_data:
 
 - name: Redis
   description: In-memory data structure store, cache, and message broker
-  category: Databases
+  category: Databases & Messaging
   image: redis:latest
   container_name: redis
   website: https://redis.io
@@ -107,7 +115,7 @@
 
 - name: MongoDB
   description: Document-oriented NoSQL database
-  category: Databases
+  category: Databases & Messaging
   image: mongo:7
   container_name: mongo
   website: https://mongodb.com
@@ -122,10 +130,12 @@
           - "27017:27017"
         volumes:
           - mongo_data:/data/db
+    volumes:
+      mongo_data:
 
 - name: Portainer
   description: Lightweight container management UI
-  category: Management
+  category: Monitoring & Management
   image: portainer/portainer-ce:latest
   container_name: portainer
   website: https://portainer.io
@@ -140,7 +150,7 @@
 
 - name: Watchtower
   description: Automatically update running containers
-  category: Management
+  category: Monitoring & Management
   image: containrrr/watchtower:latest
   container_name: watchtower
   website: https://containrrr.dev/watchtower
@@ -153,7 +163,7 @@
 
 - name: Dozzle
   description: Realtime log viewer for containers
-  category: Management
+  category: Monitoring & Management
   image: amir20/dozzle:latest
   container_name: dozzle
   website: https://dozzle.dev
@@ -168,7 +178,7 @@
 
 - name: Home Assistant
   description: Open-source home automation platform
-  category: Home
+  category: Home & IoT
   image: ghcr.io/home-assistant/home-assistant:stable
   container_name: homeassistant
   website: https://home-assistant.io
@@ -183,7 +193,7 @@
 
 - name: n8n
   description: Workflow automation with visual editor
-  category: Automation
+  category: AI & Automation
   image: n8nio/n8n:latest
   container_name: n8n
   website: https://n8n.io
@@ -198,10 +208,12 @@
           N8N_PORT: 5678
         volumes:
           - n8n_data:/home/node/.n8n
+    volumes:
+      n8n_data:
 
 - name: Node-RED
   description: Low-code programming for event-driven applications
-  category: Automation
+  category: AI & Automation
   image: nodered/node-red:latest
   container_name: nodered
   website: https://nodered.org
@@ -213,10 +225,12 @@
           - "1880:1880"
         volumes:
           - nodered_data:/data
+    volumes:
+      nodered_data:
 
 - name: Homer
   description: Simple static homepage for your server
-  category: Dashboard
+  category: Monitoring & Management
   image: b4bz/homer:latest
   container_name: homer
   website: https://github.com/bastienwirtz/homer
@@ -231,7 +245,7 @@
 
 - name: Heimdall
   description: Application dashboard for your homelab
-  category: Dashboard
+  category: Monitoring & Management
   image: linuxserver/heimdall:latest
   container_name: heimdall
   website: https://heimdall.site
@@ -243,10 +257,12 @@
           - "8083:80"
         volumes:
           - heimdall_config:/config
+    volumes:
+      heimdall_config:
 
 - name: Jellyfin
   description: Free media server for streaming
-  category: Media
+  category: Media & Photos
   image: jellyfin/jellyfin:latest
   container_name: jellyfin
   website: https://jellyfin.org
@@ -259,10 +275,12 @@
         volumes:
           - jellyfin_config:/config
           - /path/to/media:/media
+    volumes:
+      jellyfin_config:
 
 - name: Plex
   description: Stream your media collection anywhere
-  category: Media
+  category: Media & Photos
   image: plexinc/pms-docker:latest
   container_name: plex
   website: https://plex.tv
@@ -277,10 +295,12 @@
         volumes:
           - plex_config:/config
           - /path/to/media:/data
+    volumes:
+      plex_config:
 
 - name: Grafana
   description: Analytics and monitoring dashboards
-  category: Monitoring
+  category: Monitoring & Management
   image: grafana/grafana:latest
   container_name: grafana
   website: https://grafana.com
@@ -292,10 +312,12 @@
           - "3000:3000"
         volumes:
           - grafana_data:/var/lib/grafana
+    volumes:
+      grafana_data:
 
 - name: Prometheus
   description: Metrics collection and alerting toolkit
-  category: Monitoring
+  category: Monitoring & Management
   image: prom/prometheus:latest
   container_name: prometheus
   website: https://prometheus.io
@@ -310,7 +332,7 @@
 
 - name: Uptime Kuma
   description: Self-hosted uptime monitoring
-  category: Monitoring
+  category: Monitoring & Management
   image: louislam/uptime-kuma:latest
   container_name: uptime-kuma
   website: https://github.com/louislam/uptime-kuma
@@ -322,10 +344,12 @@
           - "3001:3001"
         volumes:
           - uptime_kuma_data:/app/data
+    volumes:
+      uptime_kuma_data:
 
 - name: Nextcloud
   description: Self-hosted file sync and share platform
-  category: Productivity
+  category: Productivity & Documents
   image: nextcloud:latest
   container_name: nextcloud
   website: https://nextcloud.com
@@ -342,10 +366,30 @@
           MYSQL_PASSWORD: nextcloud
         volumes:
           - nextcloud_data:/var/www/html
+        depends_on:
+          db:
+            condition: service_healthy
+      db:
+        image: mariadb:11
+        environment:
+          MARIADB_ROOT_PASSWORD: nextcloud
+          MARIADB_DATABASE: nextcloud
+          MARIADB_USER: nextcloud
+          MARIADB_PASSWORD: nextcloud
+        volumes:
+          - nextcloud_db:/var/lib/mysql
+        healthcheck:
+          test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+          interval: 10s
+          timeout: 5s
+          retries: 10
+    volumes:
+      nextcloud_data:
+      nextcloud_db:
 
 - name: Vaultwarden
   description: Lightweight Bitwarden-compatible password manager
-  category: Productivity
+  category: Productivity & Documents
   image: vaultwarden/server:latest
   container_name: vaultwarden
   website: https://github.com/dani-garcia/vaultwarden
@@ -359,10 +403,12 @@
           SIGNUPS_ALLOWED: "true"
         volumes:
           - vaultwarden_data:/data
+    volumes:
+      vaultwarden_data:
 
 - name: Pi-hole
   description: Network-wide ad blocking and DNS sinkhole
-  category: Networking
+  category: Networking & Security
   image: pihole/pihole:latest
   container_name: pihole
   website: https://pi-hole.net
@@ -379,10 +425,12 @@
           WEBPASSWORD: admin
         volumes:
           - pihole_config:/etc/pihole
+    volumes:
+      pihole_config:
 
 - name: AdGuard Home
   description: Network-wide ad and tracker blocking DNS server
-  category: Networking
+  category: Networking & Security
   image: adguard/adguardhome:latest
   container_name: adguard
   website: https://adguard.com/adguard-home
@@ -396,10 +444,12 @@
           - "8086:80"
         volumes:
           - adguard_data:/opt/adguardhome/work
+    volumes:
+      adguard_data:
 
 - name: Gitea
   description: Lightweight self-hosted Git service
-  category: Git
+  category: Developer Tools
   image: gitea/gitea:latest
   container_name: gitea
   website: https://about.gitea.com
@@ -414,10 +464,12 @@
           - gitea_data:/data
           - /etc/timezone:/etc/timezone:ro
           - /etc/localtime:/etc/localtime:ro
+    volumes:
+      gitea_data:
 
 - name: WordPress
   description: Open-source CMS and blogging platform
-  category: CMS
+  category: Web & CMS
   image: wordpress:latest
   container_name: wordpress
   website: https://wordpress.org
@@ -443,10 +495,13 @@
           MYSQL_RANDOM_ROOT_PASSWORD: "1"
         volumes:
           - wp_db:/var/lib/mysql
+    volumes:
+      wordpress_data:
+      wp_db:
 
 - name: Ghost
   description: Modern publishing platform for newsletters and content
-  category: CMS
+  category: Web & CMS
   image: ghost:5-alpine
   container_name: ghost
   website: https://ghost.org
@@ -471,10 +526,13 @@
           MYSQL_ROOT_PASSWORD: example
         volumes:
           - ghost_db:/var/lib/mysql
+    volumes:
+      ghost_data:
+      ghost_db:
 
 - name: Matomo
   description: Privacy-friendly web analytics platform
-  category: Analytics
+  category: Analytics & Downloads
   image: matomo:latest
   container_name: matomo
   website: https://matomo.org
@@ -502,10 +560,13 @@
           MYSQL_ROOT_PASSWORD: root
         volumes:
           - matomo_db:/var/lib/mysql
+    volumes:
+      matomo_data:
+      matomo_db:
 
 - name: Firefly III
   description: Self-hosted personal finance manager
-  category: Finance
+  category: Productivity & Documents
   image: fireflyiii/core:latest
   container_name: firefly
   website: https://firefly-iii.org
@@ -536,10 +597,13 @@
           POSTGRES_PASSWORD: firefly_pass
         volumes:
           - firefly_db:/var/lib/postgresql/data
+    volumes:
+      firefly_db:
+      firefly_upload:
 
 - name: Code-Server
   description: VS Code in the browser
-  category: Development
+  category: Developer Tools
   image: lscr.io/linuxserver/code-server:latest
   container_name: code-server
   website: https://coder.com
@@ -558,6 +622,8 @@
           DEFAULT_WORKSPACE: /config/workspace
         volumes:
           - code_server_config:/config
+    volumes:
+      code_server_config:
 
 - name: Sonarr
   description: TV show download automation and library manager
@@ -578,6 +644,8 @@
         volumes:
           - sonarr_config:/config
           - /path/to/data:/data
+    volumes:
+      sonarr_config:
 
 - name: Radarr
   description: Movie download automation and library manager
@@ -598,6 +666,8 @@
         volumes:
           - radarr_config:/config
           - /path/to/data:/data
+    volumes:
+      radarr_config:
 
 - name: Prowlarr
   description: Centralized indexer manager for media automation
@@ -617,10 +687,12 @@
           TZ: UTC
         volumes:
           - prowlarr_config:/config
+    volumes:
+      prowlarr_config:
 
 - name: Navidrome
   description: Open-source music server and streamer
-  category: Music
+  category: Media & Photos
   image: deluan/navidrome:latest
   container_name: navidrome
   website: https://navidrome.org
@@ -636,10 +708,12 @@
         volumes:
           - navidrome_data:/data
           - /path/to/music:/music
+    volumes:
+      navidrome_data:
 
 - name: PhotoPrism
   description: AI-powered photo management application
-  category: Photo Management
+  category: Media & Photos
   image: photoprism/photoprism:latest
   container_name: photoprism
   website: https://photoprism.app
@@ -652,7 +726,7 @@
         environment:
           PHOTOPRISM_ADMIN_PASSWORD: admin
           PHOTOPRISM_DATABASE_DRIVER: mysql
-          PHOTOPRISM_DATABASE_SERVER: db:4001
+          PHOTOPRISM_DATABASE_SERVER: db:3306
           PHOTOPRISM_DATABASE_NAME: photoprism
           PHOTOPRISM_DATABASE_USER: photoprism
           PHOTOPRISM_DATABASE_PASSWORD: photoprism
@@ -668,10 +742,13 @@
           MYSQL_PASSWORD: photoprism
         volumes:
           - photoprism_db:/var/lib/mysql
+    volumes:
+      photoprism_data:
+      photoprism_db:
 
 - name: BookStack
   description: Self-hosted wiki and documentation platform
-  category: Wiki
+  category: Notes & Knowledge
   image: lscr.io/linuxserver/bookstack:latest
   container_name: bookstack
   website: https://bookstackapp.com
@@ -701,6 +778,9 @@
           MYSQL_PASSWORD: bookstack
         volumes:
           - bookstack_db:/var/lib/mysql
+    volumes:
+      bookstack_data:
+      bookstack_db:
 
 - name: Minecraft Server
   description: Java Edition Minecraft game server
@@ -721,10 +801,12 @@
           MEMORY: 2G
         volumes:
           - minecraft_data:/data
+    volumes:
+      minecraft_data:
 
 - name: Traefik
   description: Cloud-native reverse proxy and load balancer
-  category: Networking
+  category: Networking & Security
   image: traefik:latest
   container_name: traefik
   website: https://traefik.io
@@ -739,10 +821,12 @@
         volumes:
           - /var/run/docker.sock:/var/run/docker.sock
           - traefik_config:/etc/traefik
+    volumes:
+      traefik_config:
 
 - name: Netdata
   description: Real-time server monitoring and dashboards
-  category: Monitoring
+  category: Monitoring & Management
   image: netdata/netdata:latest
   container_name: netdata
   website: https://netdata.cloud
@@ -764,7 +848,7 @@
 
 - name: Forgejo
   description: Lightweight self-hosted Git service
-  category: Git
+  category: Developer Tools
   image: codeberg.org/forgejo/forgejo:latest
   container_name: forgejo
   website: https://forgejo.org
@@ -777,10 +861,12 @@
           - "2222:22"
         volumes:
           - forgejo_data:/data
+    volumes:
+      forgejo_data:
 
 - name: Syncthing
   description: Continuous peer-to-peer file synchronization
-  category: File Sync
+  category: Files & Backup
   image: syncthing/syncthing:latest
   container_name: syncthing
   website: https://syncthing.net
@@ -793,10 +879,12 @@
           - "22000:22000"
         volumes:
           - syncthing_data:/var/syncthing
+    volumes:
+      syncthing_data:
 
 - name: File Browser
   description: Web-based file management interface
-  category: File Management
+  category: Files & Backup
   image: filebrowser/filebrowser:latest
   container_name: filebrowser
   website: https://filebrowser.org
@@ -809,10 +897,13 @@
         volumes:
           - filebrowser_data:/srv
           - filebrowser_database:/database
+    volumes:
+      filebrowser_data:
+      filebrowser_database:
 
 - name: Paperless-ngx
   description: Document management with OCR and full-text search
-  category: Documents
+  category: Productivity & Documents
   image: ghcr.io/paperless-ngx/paperless-ngx:latest
   container_name: paperless
   website: https://docs.paperless-ngx.com
@@ -839,10 +930,14 @@
           POSTGRES_PASSWORD: paperless
         volumes:
           - paperless_db:/var/lib/postgresql/data
+    volumes:
+      paperless_data:
+      paperless_db:
+      paperless_media:
 
 - name: Stirling-PDF
   description: Self-hosted PDF editing and conversion toolkit
-  category: Documents
+  category: Productivity & Documents
   image: stirlingtools/stirling-pdf:latest
   container_name: stirling-pdf
   website: https://stirlingpdf.com
@@ -854,10 +949,12 @@
           - "8080:8080"
         volumes:
           - stirling_data:/configs
+    volumes:
+      stirling_data:
 
 - name: Mealie
   description: Self-hosted recipe manager and meal planner
-  category: Recipes
+  category: Productivity & Documents
   image: ghcr.io/mealie-recipes/mealie:latest
   container_name: mealie
   website: https://mealie.io
@@ -872,10 +969,12 @@
           TZ: UTC
         volumes:
           - mealie_data:/app/data
+    volumes:
+      mealie_data:
 
 - name: Vikunja
   description: Open-source task and project management platform
-  category: Tasks
+  category: Productivity & Documents
   image: vikunja/vikunja:latest
   container_name: vikunja
   website: https://vikunja.io
@@ -889,10 +988,12 @@
           VIKUNJA_SERVICE_PUBLICURL: http://localhost:3456
         volumes:
           - vikunja_data:/app/vikunja/files
+    volumes:
+      vikunja_data:
 
 - name: Memos
   description: Fast self-hosted note-taking and knowledge capture
-  category: Notes
+  category: Notes & Knowledge
   image: ghcr.io/usememos/memos:stable
   container_name: memos
   website: https://www.usememos.com
@@ -904,10 +1005,12 @@
           - "5230:5230"
         volumes:
           - memos_data:/var/opt/memos
+    volumes:
+      memos_data:
 
 - name: SearXNG
   description: Privacy-respecting metasearch engine
-  category: Search
+  category: Productivity & Documents
   image: searxng/searxng:latest
   container_name: searxng
   website: https://searxng.org
@@ -919,10 +1022,12 @@
           - "8080:8080"
         volumes:
           - searxng_config:/etc/searxng
+    volumes:
+      searxng_config:
 
 - name: ntfy
   description: Simple self-hosted push notification service
-  category: Notifications
+  category: Communication & Notifications
   image: binwiederhier/ntfy:latest
   container_name: ntfy
   website: https://ntfy.sh
@@ -935,10 +1040,12 @@
           - "8080:80"
         volumes:
           - ntfy_cache:/var/cache/ntfy
+    volumes:
+      ntfy_cache:
 
 - name: Gotify
   description: Self-hosted real-time push notification server
-  category: Notifications
+  category: Communication & Notifications
   image: gotify/server:latest
   container_name: gotify
   website: https://gotify.net
@@ -950,10 +1057,12 @@
           - "8080:80"
         volumes:
           - gotify_data:/app/data
+    volumes:
+      gotify_data:
 
 - name: Audiobookshelf
   description: Self-hosted audiobook and podcast server
-  category: Audio Media
+  category: Media & Photos
   image: ghcr.io/advplyr/audiobookshelf:latest
   container_name: audiobookshelf
   website: https://www.audiobookshelf.org
@@ -968,10 +1077,13 @@
           - audiobookshelf_metadata:/metadata
           - /path/to/audiobooks:/audiobooks
           - /path/to/podcasts:/podcasts
+    volumes:
+      audiobookshelf_config:
+      audiobookshelf_metadata:
 
 - name: Calibre-Web
   description: Web-based e-book library manager and reader
-  category: E-books
+  category: Notes & Knowledge
   image: lscr.io/linuxserver/calibre-web:latest
   container_name: calibre-web
   website: https://github.com/janeczsupreme/calibre-web
@@ -988,10 +1100,12 @@
         volumes:
           - calibre_config:/config
           - /path/to/books:/books
+    volumes:
+      calibre_config:
 
 - name: Jellyseerr
   description: Media request and discovery tool for Jellyfin and Plex
-  category: Media Discovery
+  category: Media Automation
   image: fallenbagel/jellyseerr:latest
   container_name: jellyseerr
   website: https://github.com/Fallenbagel/jellyseerr
@@ -1006,10 +1120,12 @@
           TZ: UTC
         volumes:
           - jellyseerr_config:/app/config
+    volumes:
+      jellyseerr_config:
 
 - name: qBittorrent
   description: Open-source BitTorrent client with web interface
-  category: Downloads
+  category: Analytics & Downloads
   image: lscr.io/linuxserver/qbittorrent:latest
   container_name: qbittorrent
   website: https://www.qbittorrent.org
@@ -1028,10 +1144,12 @@
         volumes:
           - qbittorrent_config:/config
           - /path/to/data:/data
+    volumes:
+      qbittorrent_config:
 
 - name: SABnzbd
   description: Usenet download client with web interface
-  category: Downloads
+  category: Analytics & Downloads
   image: lscr.io/linuxserver/sabnzbd:latest
   container_name: sabnzbd
   website: https://sabnzbd.org
@@ -1048,10 +1166,12 @@
         volumes:
           - sabnzbd_config:/config
           - /path/to/data:/data
+    volumes:
+      sabnzbd_config:
 
 - name: Homebridge
   description: HomeKit bridge for smart home devices
-  category: Home Automation
+  category: Home & IoT
   image: homebridge/homebridge:latest
   container_name: homebridge
   website: https://homebridge.io
@@ -1063,10 +1183,12 @@
           - "8581:8581"
         volumes:
           - homebridge_data:/homebridge
+    volumes:
+      homebridge_data:
 
 - name: Eclipse Mosquitto
   description: Lightweight MQTT message broker
-  category: IoT Messaging
+  category: Databases & Messaging
   image: eclipse-mosquitto:2
   container_name: mosquitto
   website: https://mosquitto.org
@@ -1079,10 +1201,13 @@
         volumes:
           - mosquitto_data:/mosquitto/data
           - mosquitto_config:/mosquitto/config
+    volumes:
+      mosquitto_config:
+      mosquitto_data:
 
 - name: Zigbee2MQTT
   description: Zigbee to MQTT bridge for smart home devices
-  category: IoT
+  category: Home & IoT
   image: koenkk/zigbee2mqtt:latest
   container_name: zigbee2mqtt
   website: https://www.zigbee2mqtt.io
@@ -1096,10 +1221,21 @@
           TZ: UTC
         volumes:
           - zigbee2mqtt_data:/app/data
+        depends_on:
+          - mqtt
+      mqtt:
+        image: eclipse-mosquitto:2
+        volumes:
+          - mosquitto_data:/mosquitto/data
+          - mosquitto_config:/mosquitto/config
+    volumes:
+      zigbee2mqtt_data:
+      mosquitto_data:
+      mosquitto_config:
 
 - name: MinIO
   description: S3-compatible object storage server
-  category: Object Storage
+  category: Files & Backup
   image: quay.io/minio/minio:latest
   container_name: minio
   website: https://min.io
@@ -1116,10 +1252,12 @@
           MINIO_ROOT_PASSWORD: minioadmin
         volumes:
           - minio_data:/data
+    volumes:
+      minio_data:
 
 - name: RabbitMQ
   description: Reliable open-source message broker with management UI
-  category: Message Broker
+  category: Databases & Messaging
   image: rabbitmq:4-management
   container_name: rabbitmq
   website: https://www.rabbitmq.com
@@ -1135,10 +1273,12 @@
           RABBITMQ_DEFAULT_PASS: rabbitmq
         volumes:
           - rabbitmq_data:/var/lib/rabbitmq
+    volumes:
+      rabbitmq_data:
 
 - name: Open WebUI
   description: Self-hosted web interface for local and remote AI models
-  category: AI Interface
+  category: AI & Automation
   image: ghcr.io/open-webui/open-webui:main
   container_name: open-webui
   website: https://openwebui.com
@@ -1150,10 +1290,12 @@
           - "3000:8080"
         volumes:
           - open_webui_data:/app/backend/data
+    volumes:
+      open_webui_data:
 
 - name: Ollama
   description: Local large language model runtime
-  category: Local AI
+  category: AI & Automation
   image: ollama/ollama:latest
   container_name: ollama
   website: https://ollama.com
@@ -1165,10 +1307,12 @@
           - "11434:11434"
         volumes:
           - ollama_data:/root/.ollama
+    volumes:
+      ollama_data:
 
 - name: Headscale
   description: Open-source self-hosted control server for Tailscale clients
-  category: VPN Control Plane
+  category: Remote Access
   image: headscale/headscale:latest
   container_name: headscale
   website: https://headscale.net
@@ -1180,11 +1324,14 @@
         ports:
           - "8080:8080"
         volumes:
-          - headscale_config:/etc/headscale
+          - headscale_data:/var/lib/headscale
+          - ./headscale/config.yaml:/etc/headscale/config.yaml
+    volumes:
+      headscale_data:
 
 - name: Duplicati
   description: Encrypted, incremental backup client with web interface
-  category: Backup
+  category: Files & Backup
   image: lscr.io/linuxserver/duplicati:latest
   container_name: duplicati
   website: https://www.duplicati.com
@@ -1202,10 +1349,12 @@
           - duplicati_config:/config
           - /path/to/backups:/backups
           - /path/to/source:/source
+    volumes:
+      duplicati_config:
 
 - name: Immich
   description: Self-hosted photo and video backup solution
-  category: Photo Management
+  category: Media & Photos
   image: ghcr.io/immich-app/immich-server:release
   container_name: immich
   website: https://immich.app
@@ -1232,10 +1381,13 @@
           POSTGRES_DB: immich
         volumes:
           - immich_db:/var/lib/postgresql/data
+    volumes:
+      immich_db:
+      immich_photos:
 
 - name: FreshRSS
   description: Self-hosted RSS feed aggregator and reader
-  category: Feed Reader
+  category: Notes & Knowledge
   image: freshrss/freshrss:latest
   container_name: freshrss
   website: https://freshrss.org
@@ -1251,10 +1403,13 @@
         volumes:
           - freshrss_data:/var/www/FreshRSS/data
           - freshrss_extensions:/var/www/FreshRSS/extensions
+    volumes:
+      freshrss_data:
+      freshrss_extensions:
 
 - name: GitLab CE
   description: Complete DevOps platform with Git, CI/CD, and registry
-  category: Development
+  category: Developer Tools
   image: gitlab/gitlab-ce:latest
   container_name: gitlab
   website: https://about.gitlab.com
@@ -1273,6 +1428,10 @@
           - gitlab_config:/etc/gitlab
           - gitlab_logs:/var/log/gitlab
           - gitlab_data:/var/opt/gitlab
+    volumes:
+      gitlab_config:
+      gitlab_data:
+      gitlab_logs:
 
 - name: RustDesk Server
   description: Self-hosted remote desktop server
@@ -1300,10 +1459,12 @@
           - "21119:21119"
         volumes:
           - rustdesk_data:/data
+    volumes:
+      rustdesk_data:
 
 - name: Shlink
   description: Self-hosted URL shortener with REST API
-  category: URL Shorteners
+  category: Web & CMS
   image: shlinkio/shlink:latest
   container_name: shlink
   website: https://shlink.io
@@ -1331,10 +1492,13 @@
           POSTGRES_PASSWORD: shlink
         volumes:
           - shlink_db:/var/lib/postgresql/data
+    volumes:
+      shlink_data:
+      shlink_db:
 
 - name: Grocy
   description: Household management and grocery tracking
-  category: Home
+  category: Home & IoT
   image: ghcr.io/grocy/grocy:latest
   container_name: grocy
   website: https://grocy.info
@@ -1349,10 +1513,13 @@
         volumes:
           - grocy_data:/var/www/html/data
           - grocy_plugins:/var/www/html/plugins
+    volumes:
+      grocy_data:
+      grocy_plugins:
 
 - name: Umami
   description: Simple, fast, privacy-focused web analytics
-  category: Analytics
+  category: Analytics & Downloads
   image: ghcr.io/umami-software/umami:latest
   container_name: umami
   website: https://umami.is
@@ -1374,10 +1541,12 @@
           POSTGRES_PASSWORD: umami
         volumes:
           - umami_db:/var/lib/postgresql/data
+    volumes:
+      umami_db:
 
 - name: Joplin Server
   description: Note-taking and to-do app with synchronization
-  category: Notes
+  category: Notes & Knowledge
   image: joplin/server:latest
   container_name: joplin
   website: https://joplinapp.org
@@ -1405,10 +1574,13 @@
           POSTGRES_PASSWORD: joplin
         volumes:
           - joplin_db:/var/lib/postgresql/data
+    volumes:
+      joplin_data:
+      joplin_db:
 
 - name: Outline
   description: Modern knowledge base and wiki for teams
-  category: Wiki
+  category: Notes & Knowledge
   image: outlinewiki/outline:latest
   container_name: outline
   website: https://getoutline.com
@@ -1437,10 +1609,13 @@
           POSTGRES_PASSWORD: outline
         volumes:
           - outline_db:/var/lib/postgresql/data
+    volumes:
+      outline_data:
+      outline_db:
 
 - name: Lidarr
   description: Music collection manager and download automator
-  category: Music
+  category: Media & Photos
   image: lscr.io/linuxserver/lidarr:latest
   container_name: lidarr
   website: https://lidarr.audio
@@ -1458,10 +1633,12 @@
           - lidarr_config:/config
           - /path/to/music:/music
           - /path/to/downloads:/downloads
+    volumes:
+      lidarr_config:
 
 - name: Bazarr
   description: Subtitle management and download tool for Sonarr and Radarr
-  category: Media
+  category: Media & Photos
   image: lscr.io/linuxserver/bazarr:latest
   container_name: bazarr
   website: https://bazarr.media
@@ -1479,10 +1656,12 @@
           - bazarr_config:/config
           - /path/to/movies:/movies
           - /path/to/tv:/tv
+    volumes:
+      bazarr_config:
 
 - name: Jackett
   description: Torrent indexer proxy and search aggregator
-  category: Downloads
+  category: Analytics & Downloads
   image: lscr.io/linuxserver/jackett:latest
   container_name: jackett
   website: https://github.com/Jackett/Jackett
@@ -1499,10 +1678,12 @@
         volumes:
           - jackett_config:/config
           - /path/to/downloads:/downloads
+    volumes:
+      jackett_config:
 
 - name: NocoDB
   description: Open-source Airtable alternative for building databases
-  category: Databases
+  category: Databases & Messaging
   image: nocodb/nocodb:latest
   container_name: nocodb
   website: https://nocodb.com
@@ -1514,10 +1695,12 @@
           - "8080:8080"
         volumes:
           - nocodb_data:/usr/app/data
+    volumes:
+      nocodb_data:
 
 - name: InfluxDB
   description: Time-series database for metrics and events
-  category: Databases
+  category: Databases & Messaging
   image: influxdb:latest
   container_name: influxdb
   website: https://influxdata.com
@@ -1533,10 +1716,12 @@
           INFLUXDB_ADMIN_PASSWORD: admin123
         volumes:
           - influxdb_data:/var/lib/influxdb2
+    volumes:
+      influxdb_data:
 
 - name: Frigate
   description: AI-powered NVR for IP cameras with object detection
-  category: Video Surveillance
+  category: Home & IoT
   image: ghcr.io/blakeblackshear/frigate:stable
   container_name: frigate
   website: https://frigate.video
@@ -1555,10 +1740,13 @@
             target: /tmp/cache
             tmpfs:
               size: 1000000000
+    volumes:
+      frigate_config:
+      frigate_media:
 
 - name: Activepieces
   description: No-code workflow automation platform
-  category: Automation
+  category: AI & Automation
   image: activepieces/activepieces:latest
   container_name: activepieces
   website: https://activepieces.com
@@ -1586,10 +1774,13 @@
           POSTGRES_PASSWORD: activepieces
         volumes:
           - activepieces_db:/var/lib/postgresql/data
+    volumes:
+      activepieces_data:
+      activepieces_db:
 
 - name: Changedetection.io
   description: Monitor websites for changes and get notifications
-  category: Monitoring
+  category: Monitoring & Management
   image: ghcr.io/dgtlmoon/changedetection.io:latest
   container_name: changedetection
   website: https://changedetection.io
@@ -1604,10 +1795,12 @@
           PGID: 1000
         volumes:
           - changedetection_data:/datastore
+    volumes:
+      changedetection_data:
 
 - name: PostHog
   description: Product analytics, feature flags, and session recording
-  category: Analytics
+  category: Analytics & Downloads
   image: posthog/posthog:latest
   container_name: posthog
   website: https://posthog.com
@@ -1635,10 +1828,13 @@
           POSTGRES_PASSWORD: posthog
         volumes:
           - posthog_db:/var/lib/postgresql/data
+    volumes:
+      posthog_data:
+      posthog_db:
 
 - name: Wallabag
   description: Self-hosted read-it-later and article saving service
-  category: Documents
+  category: Productivity & Documents
   image: wallabag/wallabag:latest
   container_name: wallabag
   website: https://wallabag.org
@@ -1669,10 +1865,13 @@
           POSTGRES_PASSWORD: wallabag
         volumes:
           - wallabag_db:/var/lib/postgresql/data
+    volumes:
+      wallabag_data:
+      wallabag_db:
 
 - name: Mattermost
   description: Self-hosted team collaboration and messaging platform
-  category: Communication
+  category: Communication & Notifications
   image: mattermost/mattermost-team-edition:latest
   container_name: mattermost
   website: https://mattermost.com
@@ -1700,10 +1899,16 @@
           POSTGRES_PASSWORD: mmuser_password
         volumes:
           - mattermost_db:/var/lib/postgresql/data
+    volumes:
+      mattermost_config:
+      mattermost_data:
+      mattermost_db:
+      mattermost_logs:
+      mattermost_plugins:
 
 - name: NATS
   description: Lightweight high-performance publish/subscribe message broker
-  category: Message Broker
+  category: Databases & Messaging
   image: nats:latest
   container_name: nats
   website: https://nats.io
@@ -1716,7 +1921,7 @@
 
 - name: Kafka
   description: Distributed event streaming platform for high-throughput pipelines
-  category: Message Broker
+  category: Databases & Messaging
   image: bitnami/kafka:latest
   container_name: kafka
   website: https://kafka.apache.org
@@ -1738,7 +1943,7 @@
 
 - name: LM Studio
   description: Local AI model server exposing an OpenAI-compatible API
-  category: Local AI
+  category: AI & Automation
   image: lmstudio/server:latest
   container_name: lm-studio
   website: https://lmstudio.ai
@@ -1751,7 +1956,7 @@
 
 - name: vLLM
   description: High-throughput LLM inference server with OpenAI-compatible API
-  category: Local AI
+  category: AI & Automation
   image: vllm/vllm-openai:latest
   container_name: vllm
   website: https://docs.vllm.ai
@@ -1764,7 +1969,7 @@
 
 - name: Text Generation WebUI
   description: Web interface for running local large language models (oobabooga)
-  category: Local AI
+  category: AI & Automation
   image: oobabooga/text-generation-webui:latest
   container_name: tgwui
   website: https://github.com/oobabooga/text-generation-webui
@@ -1777,7 +1982,7 @@
 
 - name: Node.js App
   description: Node.js application runtime starter template
-  category: Development
+  category: Developer Tools
   image: node:latest
   container_name: nodeapp
   website: https://nodejs.org
@@ -1790,7 +1995,7 @@
 
 - name: FastAPI
   description: Python FastAPI application server starter template
-  category: Development
+  category: Developer Tools
   image: tiangolo/uvicorn-gunicorn-fastapi:latest
   container_name: fastapi
   website: https://fastapi.tiangolo.com
@@ -1803,7 +2008,7 @@
 
 - name: ASP.NET
   description: ASP.NET Core application runtime starter template
-  category: Development
+  category: Developer Tools
   image: mcr.microsoft.com/dotnet/aspnet:latest
   container_name: aspnet
   website: https://dotnet.microsoft.com/apps/aspnet
@@ -1816,7 +2021,7 @@
 
 - name: Strapi
   description: Headless CMS built on Node.js
-  category: CMS
+  category: Web & CMS
   image: strapi/strapi:latest
   container_name: strapi
   website: https://strapi.io
@@ -1829,7 +2034,7 @@
 
 - name: Jenkins
   description: Automation server for building and deploying CI/CD pipelines
-  category: CI/CD
+  category: Developer Tools
   image: jenkins/jenkins:lts
   container_name: jenkins
   website: https://www.jenkins.io
@@ -1840,24 +2045,28 @@
         ports:
           - "8082:8080"
 
-- name: Gitea + Runner
-  description: Gitea Git service paired with a self-hosted Actions runner
-  category: CI/CD
-  image: gitea/gitea:latest
+- name: Gitea Actions Runner
+  description: Self-hosted CI runner for an existing Gitea instance
+  category: Developer Tools
+  image: gitea/act_runner:latest
   container_name: gitea-runner
   website: https://about.gitea.com
   compose: |
     services:
-      gitea:
-        image: gitea/gitea:latest
-        ports:
-          - "3002:3000"
       runner:
         image: gitea/act_runner:latest
+        environment:
+          GITEA_INSTANCE_URL: http://host.docker.internal:3000
+          GITEA_RUNNER_REGISTRATION_TOKEN: replace-with-your-runner-token
+          GITEA_RUNNER_NAME: wincontainer-runner
+        volumes:
+          - runner_data:/data
+    volumes:
+      runner_data:
 
 - name: Vault
   description: Secrets management and encryption as a service
-  category: Security
+  category: Networking & Security
   image: vault:latest
   container_name: vault
   website: https://www.vaultproject.io
@@ -1870,7 +2079,7 @@
 
 - name: Keycloak
   description: Identity and access management provider for modern applications
-  category: Security
+  category: Networking & Security
   image: quay.io/keycloak/keycloak:latest
   container_name: keycloak
   website: https://www.keycloak.org
@@ -1880,3 +2089,1022 @@
         image: quay.io/keycloak/keycloak:latest
         ports:
           - "8083:8080"
+
+- name: Minecraft Bedrock
+  description: Bedrock Edition Minecraft game server
+  category: Games
+  image: itzg/minecraft-bedrock-server:latest
+  container_name: minecraft-bedrock
+  website: https://github.com/itzg/docker-minecraft-bedrock-server
+  compose: |
+    services:
+      bedrock:
+        image: itzg/minecraft-bedrock-server:latest
+        ports:
+          - "19132:19132/tcp"
+          - "19140-19155:19140-19155/udp"
+        environment:
+          EULA: "TRUE"
+          SERVER_NAME: WinContainers
+          GAMEMODE: survival
+          DIFFICULTY: normal
+          SERVER_UDP_PORTS: 19140-19155
+        volumes:
+          - minecraft_bedrock_data:/data
+    volumes:
+      minecraft_bedrock_data:
+
+- name: Valheim
+  description: Dedicated Valheim game server with automatic updates and world backups
+  category: Games
+  image: lloesche/valheim-server:latest
+  container_name: valheim
+  website: https://github.com/community-valheim-tools/valheim-server-docker
+  compose: |
+    services:
+      valheim:
+        image: lloesche/valheim-server:latest
+        ports:
+          - "2456:2456/udp"
+          - "2457:2457/udp"
+        environment:
+          SERVER_NAME: WinContainers
+          WORLD_NAME: WinContainers
+          SERVER_PASS: change-me
+          SERVER_PUBLIC: "false"
+        volumes:
+          - valheim_config:/config
+          - valheim_data:/opt/valheim
+    volumes:
+      valheim_config:
+      valheim_data:
+
+- name: Palworld
+  description: Dedicated Palworld game server with REST API and automatic backups
+  category: Games
+  image: thijsvanloef/palworld-server-docker:latest
+  container_name: palworld
+  website: https://github.com/thijsvanloef/palworld-server-docker
+  compose: |
+    services:
+      palworld:
+        image: thijsvanloef/palworld-server-docker:latest
+        ports:
+          - "8211:8211/udp"
+          - "27015:27015/udp"
+        environment:
+          SERVER_NAME: WinContainers
+          SERVER_PASSWORD: change-me
+          ADMIN_PASSWORD: change-me-admin
+          COMMUNITY: "false"
+        volumes:
+          - palworld_data:/palworld
+    volumes:
+      palworld_data:
+
+- name: Homepage
+  description: Customizable dashboard for homelab services, bookmarks, and widgets
+  category: Monitoring & Management
+  image: ghcr.io/gethomepage/homepage:latest
+  container_name: homepage
+  website: https://gethomepage.dev
+  compose: |
+    services:
+      homepage:
+        image: ghcr.io/gethomepage/homepage:latest
+        ports:
+          - "3010:3000"
+        environment:
+          HOMEPAGE_ALLOWED_HOSTS: "localhost:3010"
+        volumes:
+          - homepage_config:/app/config
+        restart: unless-stopped
+    volumes:
+      homepage_config:
+
+- name: Beszel
+  description: Lightweight server monitoring hub with historical metrics and alerts
+  category: Monitoring & Management
+  image: henrygd/beszel:latest
+  container_name: beszel
+  website: https://beszel.dev
+  compose: |
+    services:
+      beszel:
+        image: henrygd/beszel:latest
+        ports:
+          - "8091:8090"
+        volumes:
+          - beszel_data:/beszel_data
+        restart: unless-stopped
+    volumes:
+      beszel_data:
+
+- name: Scrutiny
+  description: Hard drive S.M.A.R.T. health monitoring with historical trends
+  category: Monitoring & Management
+  image: ghcr.io/analogj/scrutiny:master-omnibus
+  container_name: scrutiny
+  website: https://github.com/AnalogJ/scrutiny
+  compose: |
+    services:
+      scrutiny:
+        image: ghcr.io/analogj/scrutiny:master-omnibus
+        ports:
+          - "8087:8080"
+        volumes:
+          - scrutiny_config:/opt/scrutiny/config
+          - scrutiny_influx:/opt/scrutiny/influxdb
+        restart: unless-stopped
+    volumes:
+      scrutiny_config:
+      scrutiny_influx:
+
+- name: Speedtest Tracker
+  description: Automated internet speed test history with dashboards and alerts
+  category: Monitoring & Management
+  image: lscr.io/linuxserver/speedtest-tracker:latest
+  container_name: speedtest-tracker
+  website: https://docs.speedtest-tracker.dev
+  compose: |
+    services:
+      speedtest-tracker:
+        image: lscr.io/linuxserver/speedtest-tracker:latest
+        ports:
+          - "8088:80"
+        environment:
+          PUID: "1000"
+          PGID: "1000"
+          TZ: UTC
+          APP_KEY: "base64:replace-me"
+          APP_URL: "http://localhost:8088"
+        volumes:
+          - speedtest_config:/config
+        restart: unless-stopped
+    volumes:
+      speedtest_config:
+
+- name: Miniflux
+  description: Minimalist self-hosted RSS and Atom feed reader
+  category: Notes & Knowledge
+  image: miniflux/miniflux:latest
+  container_name: miniflux
+  website: https://miniflux.app
+  compose: |
+    services:
+      miniflux:
+        image: miniflux/miniflux:latest
+        ports:
+          - "18240:8080"
+        environment:
+          DATABASE_URL: postgres://miniflux:miniflux@db/miniflux?sslmode=disable
+          RUN_MIGRATIONS: "1"
+          CREATE_ADMIN: "1"
+          ADMIN_USERNAME: admin
+          ADMIN_PASSWORD: change-me
+        depends_on:
+          db:
+            condition: service_healthy
+      db:
+        image: postgres:16-alpine
+        environment:
+          POSTGRES_USER: miniflux
+          POSTGRES_PASSWORD: miniflux
+          POSTGRES_DB: miniflux
+        volumes:
+          - miniflux_db:/var/lib/postgresql/data
+        healthcheck:
+          test: ["CMD", "pg_isready", "-U", "miniflux"]
+          interval: 10s
+          timeout: 5s
+          retries: 5
+    volumes:
+      miniflux_db:
+
+- name: Linkwarden
+  description: Collaborative bookmark manager that preserves pages and screenshots
+  category: Notes & Knowledge
+  image: ghcr.io/linkwarden/linkwarden:latest
+  container_name: linkwarden
+  website: https://linkwarden.app
+  compose: |
+    services:
+      linkwarden:
+        image: ghcr.io/linkwarden/linkwarden:latest
+        ports:
+          - "18241:3000"
+        environment:
+          NEXTAUTH_URL: http://localhost:18241
+          NEXTAUTH_SECRET: change-me
+          DATABASE_URL: postgresql://linkwarden:linkwarden@db:5432/linkwarden
+        volumes:
+          - linkwarden_data:/data
+        depends_on:
+          db:
+            condition: service_healthy
+      db:
+        image: postgres:16-alpine
+        environment:
+          POSTGRES_USER: linkwarden
+          POSTGRES_PASSWORD: linkwarden
+          POSTGRES_DB: linkwarden
+        volumes:
+          - linkwarden_db:/var/lib/postgresql/data
+        healthcheck:
+          test: ["CMD", "pg_isready", "-U", "linkwarden"]
+          interval: 10s
+          timeout: 5s
+          retries: 5
+    volumes:
+      linkwarden_data:
+      linkwarden_db:
+
+- name: Authentik
+  description: Open-source identity provider for single sign-on, MFA, and access control
+  category: Networking & Security
+  image: ghcr.io/goauthentik/server:2026.11.0
+  container_name: authentik
+  website: https://goauthentik.io
+  compose: |
+    services:
+      postgresql:
+        image: postgres:16-alpine
+        environment:
+          POSTGRES_DB: authentik
+          POSTGRES_USER: authentik
+          POSTGRES_PASSWORD: change-me-authentik-db
+        volumes:
+          - authentik_db:/var/lib/postgresql/data
+        healthcheck:
+          test: ["CMD-SHELL", "pg_isready -d authentik -U authentik"]
+          interval: 10s
+          timeout: 5s
+          retries: 10
+      redis:
+        image: redis:alpine
+        command: --save 60 1 --loglevel warning
+        volumes:
+          - authentik_redis:/data
+        healthcheck:
+          test: ["CMD-SHELL", "redis-cli ping | grep PONG"]
+          interval: 10s
+          timeout: 5s
+          retries: 10
+      server:
+        image: ghcr.io/goauthentik/server:2026.11.0
+        container_name: authentik
+        command: server
+        environment:
+          AUTHENTIK_SECRET_KEY: change-me-authentik-secret-key-0123456789abcdefghijklmnopqrstuvwxyz
+          AUTHENTIK_POSTGRESQL__HOST: postgresql
+          AUTHENTIK_POSTGRESQL__NAME: authentik
+          AUTHENTIK_POSTGRESQL__USER: authentik
+          AUTHENTIK_POSTGRESQL__PASSWORD: change-me-authentik-db
+          AUTHENTIK_REDIS__HOST: redis
+          AUTHENTIK_STORAGE__MEDIA__FILE__PATH: /media
+        ports:
+          - "19000:9000"
+          - "19443:9443"
+        volumes:
+          - authentik_media:/media
+          - authentik_certs:/certs
+        depends_on:
+          postgresql:
+            condition: service_healthy
+          redis:
+            condition: service_healthy
+        restart: unless-stopped
+      worker:
+        image: ghcr.io/goauthentik/server:2026.11.0
+        command: worker
+        environment:
+          AUTHENTIK_SECRET_KEY: change-me-authentik-secret-key-0123456789abcdefghijklmnopqrstuvwxyz
+          AUTHENTIK_POSTGRESQL__HOST: postgresql
+          AUTHENTIK_POSTGRESQL__NAME: authentik
+          AUTHENTIK_POSTGRESQL__USER: authentik
+          AUTHENTIK_POSTGRESQL__PASSWORD: change-me-authentik-db
+          AUTHENTIK_REDIS__HOST: redis
+          AUTHENTIK_STORAGE__MEDIA__FILE__PATH: /media
+        volumes:
+          - authentik_media:/media
+          - authentik_certs:/certs
+        depends_on:
+          postgresql:
+            condition: service_healthy
+          redis:
+            condition: service_healthy
+        restart: unless-stopped
+    volumes:
+      authentik_db:
+      authentik_redis:
+      authentik_media:
+      authentik_certs:
+
+- name: Nginx Proxy Manager
+  description: Web UI for managing Nginx reverse proxy hosts and Let's Encrypt certificates
+  category: Networking & Security
+  image: jc21/nginx-proxy-manager:latest
+  container_name: nginx-proxy-manager
+  website: https://nginxproxymanager.com
+  compose: |
+    services:
+      app:
+        image: jc21/nginx-proxy-manager:latest
+        container_name: nginx-proxy-manager
+        ports:
+          - "18180:80"
+          - "18181:81"
+          - "18443:443"
+        volumes:
+          - npm_data:/data
+          - npm_letsencrypt:/etc/letsencrypt
+        restart: unless-stopped
+    volumes:
+      npm_data:
+      npm_letsencrypt:
+
+- name: wg-easy
+  description: WireGuard VPN server with a web UI for managing clients and configurations
+  category: Remote Access
+  image: ghcr.io/wg-easy/wg-easy:latest
+  container_name: wg-easy
+  website: https://github.com/wg-easy/wg-easy
+  compose: |
+    services:
+      wg-easy:
+        image: ghcr.io/wg-easy/wg-easy:latest
+        container_name: wg-easy
+        environment:
+          WG_HOST: localhost
+          PASSWORD: change-me
+        ports:
+          - "51821:51821/tcp"
+          - "51820:51820/udp"
+        cap_add:
+          - NET_ADMIN
+          - SYS_MODULE
+        sysctls:
+          - net.ipv4.ip_forward=1
+          - net.ipv4.conf.all.src_valid_mark=1
+        volumes:
+          - wg_data:/etc/wireguard
+        restart: unless-stopped
+    volumes:
+      wg_data:
+
+- name: Tautulli
+  description: Plex media server monitoring, analytics, and notification dashboard
+  category: Media & Photos
+  image: lscr.io/linuxserver/tautulli:latest
+  container_name: tautulli
+  website: https://tautulli.com
+  compose: |
+    services:
+      tautulli:
+        image: lscr.io/linuxserver/tautulli:latest
+        ports:
+          - "18310:8181"
+        environment:
+          PUID: 1000
+          PGID: 1000
+          TZ: UTC
+        volumes:
+          - tautulli_config:/config
+        restart: unless-stopped
+    volumes:
+      tautulli_config:
+
+- name: Komga
+  description: Comic and manga library server with a web reader and OPDS access
+  category: Media & Photos
+  image: gotson/komga:latest
+  container_name: komga
+  website: https://komga.org
+  compose: |
+    services:
+      komga:
+        image: gotson/komga:latest
+        ports:
+          - "18311:25600"
+        volumes:
+          - komga_config:/config
+          - komga_library:/data
+        restart: unless-stopped
+    volumes:
+      komga_config:
+      komga_library:
+
+- name: Excalidraw
+  description: Virtual whiteboard for sketching hand-drawn diagrams and wireframes
+  category: Productivity & Documents
+  image: excalidraw/excalidraw:latest
+  container_name: excalidraw
+  website: https://excalidraw.com
+  compose: |
+    services:
+      excalidraw:
+        image: excalidraw/excalidraw:latest
+        ports:
+          - "18270:80"
+
+- name: Grist
+  description: Spreadsheet-database hybrid with Python formulas and dashboards
+  category: Productivity & Documents
+  image: gristlabs/grist:latest
+  container_name: grist
+  website: https://getgrist.com
+  compose: |
+    services:
+      grist:
+        image: gristlabs/grist:latest
+        ports:
+          - "18271:8484"
+        environment:
+          GRIST_SESSION_SECRET: change-me
+          GRIST_DEFAULT_EMAIL: admin@example.com
+        volumes:
+          - grist_data:/persist
+    volumes:
+      grist_data:
+
+- name: Tunarr
+  description: IPTV channel generator that turns Plex, Jellyfin, Emby, or local media into live TV
+  category: Media Automation
+  image: ghcr.io/chrisbenincasa/tunarr:latest
+  container_name: tunarr
+  website: https://github.com/chrisbenincasa/tunarr
+  compose: |
+    services:
+      tunarr:
+        image: ghcr.io/chrisbenincasa/tunarr:latest
+        ports:
+          - "18320:8000"
+        environment:
+          TZ: UTC
+        volumes:
+          - tunarr_data:/config
+        restart: unless-stopped
+    volumes:
+      tunarr_data:
+
+- name: Recyclarr
+  description: Syncs TRaSH Guides quality profiles, custom formats, and naming rules into Sonarr and Radarr
+  category: Media Automation
+  image: ghcr.io/recyclarr/recyclarr:9
+  container_name: recyclarr
+  website: https://recyclarr.dev
+  compose: |
+    services:
+      recyclarr:
+        image: ghcr.io/recyclarr/recyclarr:9
+        environment:
+          TZ: UTC
+          RECYCLARR_API_KEY: "change-me-recyclarr-api-key-000000"
+        volumes:
+          - recyclarr_config:/config
+        restart: unless-stopped
+    volumes:
+      recyclarr_config:
+
+- name: Maintainerr
+  description: Rule-based cleanup that removes unwatched media from Plex, Jellyfin, and the *arr stack
+  category: Media Automation
+  image: ghcr.io/jorenn92/maintainerr:latest
+  container_name: maintainerr
+  website: https://github.com/jorenn92/maintainerr
+  compose: |
+    services:
+      maintainerr:
+        image: ghcr.io/jorenn92/maintainerr:latest
+        ports:
+          - "18321:6246"
+        environment:
+          TZ: UTC
+        volumes:
+          - maintainerr_data:/opt/data
+        restart: unless-stopped
+    volumes:
+      maintainerr_data:
+
+- name: Factorio
+  description: Dedicated Factorio game server with automatic world generation and RCON
+  category: Games
+  image: factoriotools/factorio:latest
+  container_name: factorio
+  website: https://factorio.com
+  compose: |
+    services:
+      factorio:
+        image: factoriotools/factorio:latest
+        ports:
+          - "34197:34197/udp"
+          - "27016:27015/tcp"
+        environment:
+          GENERATE_NEW_SAVE: "true"
+          SAVE_NAME: WinContainers
+          UPDATE_MODS_ON_START: "false"
+        volumes:
+          - factorio_data:/factorio
+        restart: unless-stopped
+    volumes:
+      factorio_data:
+
+- name: Terraria
+  description: Dedicated Terraria game server (TShock) with a generated world
+  category: Games
+  image: ryshe/terraria:latest
+  container_name: terraria
+  website: https://terraria.org
+  compose: |
+    services:
+      terraria:
+        image: ryshe/terraria:latest
+        ports:
+          - "17777:7777"
+        environment:
+          WORLD_FILENAME: WinContainers.wld
+          WORLD_SIZE: "2"
+          PASSWORD: change-me
+        command:
+          - "-autocreate"
+          - "2"
+        volumes:
+          - terraria_data:/root/.local/share/Terraria/Worlds
+        restart: unless-stopped
+    volumes:
+      terraria_data:
+
+- name: RomM
+  description: Self-hosted ROM manager and browser-based retro game player
+  category: Games
+  image: rommapp/romm:latest
+  container_name: romm
+  website: https://romm.app
+  compose: |
+    services:
+      romm:
+        image: rommapp/romm:latest
+        container_name: romm
+        ports:
+          - "18300:8080"
+        environment:
+          DB_HOST: db
+          DB_NAME: romm
+          DB_USER: romm
+          DB_PASSWD: romm
+          REDIS_HOST: redis
+        volumes:
+          - romm_library:/romm/library
+          - romm_assets:/romm/assets
+          - romm_config:/romm/config
+        depends_on:
+          db:
+            condition: service_healthy
+          redis:
+            condition: service_started
+        restart: unless-stopped
+      db:
+        image: mariadb:11
+        environment:
+          MARIADB_ROOT_PASSWORD: romm
+          MARIADB_DATABASE: romm
+          MARIADB_USER: romm
+          MARIADB_PASSWORD: romm
+        volumes:
+          - romm_db:/var/lib/mysql
+        healthcheck:
+          test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+          interval: 10s
+          timeout: 5s
+          retries: 10
+        restart: unless-stopped
+      redis:
+        image: redis:7-alpine
+        restart: unless-stopped
+    volumes:
+      romm_db:
+      romm_library:
+      romm_assets:
+      romm_config:
+
+- name: Sunshine
+  description: Moonlight-compatible game streaming host with a web UI for pairing and configuration
+  category: Games
+  image: lizardbyte/sunshine:latest-ubuntu-24.04
+  container_name: sunshine
+  website: https://github.com/LizardByte/Sunshine
+  compose: |
+    services:
+      sunshine:
+        image: lizardbyte/sunshine:latest-ubuntu-24.04
+        ports:
+          - "14790:47990"
+          - "47984-47989:47984-47989/tcp"
+          - "48010:48010/tcp"
+          - "47998-48000:47998-48000/udp"
+        environment:
+          PUID: "1000"
+          PGID: "1000"
+          TZ: UTC
+        volumes:
+          - sunshine_config:/config
+        restart: unless-stopped
+    volumes:
+      sunshine_config:
+
+- name: Lancache
+  description: LAN-party game download cache for Steam, Epic, and other CDN content
+  category: Games
+  image: lancachenet/monolithic:latest
+  container_name: lancache
+  website: https://lancache.net
+  compose: |
+    services:
+      lancache:
+        image: lancachenet/monolithic:latest
+        container_name: lancache
+        ports:
+          - "18190:80/tcp"
+          - "18444:443/tcp"
+        environment:
+          CACHE_DOMAIN: lancache.local
+          CACHE_IP: host.docker.internal
+          CACHE_DISK_SIZE: 1000g
+        volumes:
+          - lancache_data:/data/cache
+        restart: unless-stopped
+      dns:
+        image: lancachenet/lancache-dns:latest
+        container_name: lancache-dns
+        ports:
+          - "15353:53/tcp"
+          - "15353:53/udp"
+        environment:
+          CACHE_DOMAIN: lancache.local
+          CACHE_IP: host.docker.internal
+          DNS_BIND_IP: 0.0.0.0
+          UPSTREAM_DNS: 1.1.1.1
+          USE_GENERIC_CACHE: "true"
+          LANCACHE_IP: 192.168.1.10
+        restart: unless-stopped
+    volumes:
+      lancache_data:
+
+- name: Red-DiscordBot
+  description: Extensible self-hosted Discord bot with a modular cog system
+  category: Games
+  image: phasecorex/red-discordbot:latest
+  container_name: red-discordbot
+  website: https://docs.discord.red
+  compose: |
+    services:
+      redbot:
+        image: phasecorex/red-discordbot:latest
+        container_name: red-discordbot
+        environment:
+          TOKEN: replace-with-your-bot-token
+          PREFIX: "!"
+          OWNER_ID: "0"
+          OWNER: "0"
+        volumes:
+          - redbot_data:/data
+        restart: unless-stopped
+    volumes:
+      redbot_data:
+
+- name: Actual Budget
+  description: Privacy-focused envelope budgeting and personal finance app
+  category: Productivity & Documents
+  image: actualbudget/actual-server:latest
+  container_name: actual-budget
+  website: https://actualbudget.org
+  compose: |
+    services:
+      actual-budget:
+        image: actualbudget/actual-server:latest
+        ports:
+          - "5006:5006"
+        volumes:
+          - actual_data:/data
+        restart: unless-stopped
+    volumes:
+      actual_data:
+
+- name: HomeBox
+  description: Home inventory and asset organization system
+  category: Home & IoT
+  image: ghcr.io/sysadminsmedia/homebox:latest
+  container_name: homebox
+  website: https://homebox.software
+  compose: |
+    services:
+      homebox:
+        image: ghcr.io/sysadminsmedia/homebox:latest
+        ports:
+          - "7745:7745"
+        environment:
+          HBOX_OPTIONS_ALLOW_REGISTRATION: "true"
+          HBOX_AUTH_API_KEY_PEPPER: "demo-homebox-pepper-change-me-0123456789abcdef"
+        volumes:
+          - homebox_data:/data
+        restart: unless-stopped
+    volumes:
+      homebox_data:
+
+- name: SFTPGo
+  description: Full-featured SFTP, HTTP/S, FTP/S, and WebDAV file transfer server
+  category: Files & Backup
+  image: drakkan/sftpgo:latest
+  container_name: sftpgo
+  website: https://sftpgo.com
+  compose: |
+    services:
+      sftpgo:
+        image: drakkan/sftpgo:latest
+        ports:
+          - "18250:8080"
+          - "2022:2022"
+        environment:
+          SFTPGO_HTTPD__BINDINGS__0__PORT: 8080
+        volumes:
+          - sftpgo_data:/srv/sftpgo
+          - sftpgo_home:/var/lib/sftpgo
+    volumes:
+      sftpgo_data:
+      sftpgo_home:
+
+- name: Kopia
+  description: Encrypted backup and snapshot server with a web UI
+  category: Files & Backup
+  image: kopia/kopia:latest
+  container_name: kopia
+  website: https://kopia.io
+  compose: |
+    services:
+      kopia:
+        image: kopia/kopia:latest
+        ports:
+          - "51515:51515"
+        command: server start --insecure --address=0.0.0.0:51515 --server-username=admin --server-password=change-me
+        volumes:
+          - kopia_config:/app/config
+          - kopia_cache:/app/cache
+          - kopia_logs:/app/logs
+    volumes:
+      kopia_config:
+      kopia_cache:
+      kopia_logs:
+
+- name: Restic REST Server
+  description: REST API backend for restic backups
+  category: Files & Backup
+  image: restic/rest-server:latest
+  container_name: restic-rest
+  website: https://github.com/restic/rest-server
+  compose: |
+    services:
+      rest-server:
+        image: restic/rest-server:latest
+        ports:
+          - "18251:8000"
+        environment:
+          OPTIONS: --no-auth
+        volumes:
+          - restic_data:/data
+    volumes:
+      restic_data:
+
+- name: Counter-Strike 2
+  description: Dedicated Counter-Strike 2 server with SteamCMD updates and SourceTV support
+  category: Games
+  image: joedwards32/cs2:latest
+  container_name: cs2
+  website: https://developer.valvesoftware.com/wiki/Counter-Strike_2
+  compose: |
+    services:
+      cs2:
+        image: joedwards32/cs2:latest
+        ports:
+          - "27015:27015/tcp"
+          - "27015:27015/udp"
+          - "27020:27020/udp"
+        environment:
+          SRCDS_TOKEN: replace-with-steam-game-server-token
+          CS2_SERVERNAME: WinContainers
+          CS2_PORT: "27015"
+          CS2_RCONPW: change-me
+        volumes:
+          - cs2_data:/home/steam/cs2-dedicated
+        restart: unless-stopped
+    volumes:
+      cs2_data:
+
+- name: 7 Days to Die
+  description: Dedicated 7 Days to Die server with LinuxGSM management and backup support
+  category: Games
+  image: vinanrra/7dtd-server:latest
+  container_name: 7dtd
+  website: https://7daystodie.com
+  compose: |
+    services:
+      game:
+        image: vinanrra/7dtd-server:latest
+        ports:
+          - "26900:26900/tcp"
+          - "26900:26900/udp"
+          - "26901:26901/udp"
+          - "26902:26902/udp"
+          - "26903:26903/udp"
+        environment:
+          START_MODE: "1"
+          VERSION: stable
+          PUID: "1000"
+          PGID: "1000"
+          TimeZone: UTC
+        volumes:
+          - 7dtd_data:/home/sdtdserver/.local/share/7DaysToDie
+        restart: unless-stopped
+        stop_grace_period: 2m
+    volumes:
+      7dtd_data:
+
+- name: Project Zomboid
+  description: Dedicated Project Zomboid server with SteamCMD updates and Workshop mod support
+  category: Games
+  image: zicstardust/project-zomboid-dedicated-server:latest
+  container_name: zomboid
+  website: https://projectzomboid.com
+  compose: |
+    services:
+      zomboid:
+        image: zicstardust/project-zomboid-dedicated-server:latest
+        ports:
+          - "16261:16261/udp"
+          - "16262:16262/udp"
+        environment:
+          SERVER_NAME: WinContainers
+          ADMIN_PASSWORD: change-me
+          MAX_RAM: 4g
+        volumes:
+          - zomboid_data:/data
+        restart: unless-stopped
+    volumes:
+      zomboid_data:
+
+- name: ComfyUI
+  description: Node-based Stable Diffusion and generative image workflow UI
+  category: AI & Automation
+  image: ghcr.io/ai-dock/comfyui:latest-cpu
+  container_name: comfyui
+  website: https://github.com/comfyanonymous/ComfyUI
+  compose: |
+    services:
+      comfyui:
+        image: ghcr.io/ai-dock/comfyui:latest-cpu
+        ports:
+          - "18330:8188"
+        environment:
+          WEB_ENABLE_AUTH: "false"
+          WORKSPACE: /workspace/
+        volumes:
+          - comfyui_data:/workspace
+        restart: unless-stopped
+    volumes:
+      comfyui_data:
+
+- name: faster-whisper
+  description: Local speech-to-text service for Whisper models over the Wyoming protocol
+  category: AI & Automation
+  image: lscr.io/linuxserver/faster-whisper:latest
+  container_name: faster-whisper
+  website: https://github.com/SYSTRAN/faster-whisper
+  compose: |
+    services:
+      faster-whisper:
+        image: lscr.io/linuxserver/faster-whisper:latest
+        ports:
+          - "18331:10300"
+        environment:
+          PUID: "1000"
+          PGID: "1000"
+          TZ: UTC
+          WHISPER_MODEL: base-int8
+          WHISPER_BEAM: "1"
+          WHISPER_LANG: en
+        volumes:
+          - whisper_data:/config
+        restart: unless-stopped
+    volumes:
+      whisper_data:
+
+- name: LiteLLM
+  description: OpenAI-compatible gateway for routing and managing multiple LLM providers
+  category: AI & Automation
+  image: ghcr.io/berriai/litellm:main-latest
+  container_name: litellm
+  website: https://docs.litellm.ai
+  compose: |
+    services:
+      litellm:
+        image: ghcr.io/berriai/litellm:main-latest
+        ports:
+          - "18332:4000"
+        environment:
+          LITELLM_MASTER_KEY: sk-change-me
+        volumes:
+          - litellm_config:/app/config
+        restart: unless-stopped
+    volumes:
+      litellm_config:
+
+- name: Flowise
+  description: Visual low-code builder for LLM agents, chatflows, and assistants
+  category: AI & Automation
+  image: flowiseai/flowise:latest
+  container_name: flowise
+  website: https://flowiseai.com
+  compose: |
+    services:
+      flowise:
+        image: flowiseai/flowise:latest
+        ports:
+          - "18333:3000"
+        environment:
+          DATABASE_TYPE: postgres
+          DATABASE_HOST: flowise-db
+          DATABASE_PORT: "5432"
+          DATABASE_NAME: flowise
+          DATABASE_USER: flowise
+          DATABASE_PASSWORD: change-me
+        volumes:
+          - flowise_data:/home/node
+        depends_on:
+          flowise-db:
+            condition: service_healthy
+        restart: unless-stopped
+      flowise-db:
+        image: postgres:16-alpine
+        environment:
+          POSTGRES_DB: flowise
+          POSTGRES_USER: flowise
+          POSTGRES_PASSWORD: change-me
+        volumes:
+          - flowise_db:/var/lib/postgresql/data
+        healthcheck:
+          test: ["CMD-SHELL", "pg_isready -U flowise -d flowise"]
+          interval: 10s
+          timeout: 5s
+          retries: 10
+        restart: unless-stopped
+    volumes:
+      flowise_data:
+      flowise_db:
+
+- name: "ARK: Survival Evolved"
+  description: Dedicated ARK Survival Evolved server installed and managed with arkmanager
+  category: Games
+  image: hermsi/ark-server:latest
+  container_name: ark
+  website: https://github.com/Hermsi1337/docker-ark-server
+  compose: |
+    services:
+      ark:
+        image: hermsi/ark-server:latest
+        ports:
+          - "7777:7777/udp"
+          - "7778:7778/udp"
+          - "27015:27015/udp"
+        environment:
+          SESSION_NAME: WinContainers
+          SERVER_PASSWORD: change-me
+          ADMIN_PASSWORD: change-me-admin
+          MAX_PLAYERS: "8"
+        volumes:
+          - ark_data:/app
+        restart: unless-stopped
+    volumes:
+      ark_data:
+
+- name: Rust
+  description: Dedicated Rust game server with web RCON and automatic SteamCMD updates
+  category: Games
+  image: didstopia/rust-server:latest
+  container_name: rust
+  website: https://github.com/didstopia/rust-server
+  compose: |
+    services:
+      rust:
+        image: didstopia/rust-server:latest
+        ports:
+          - "28015:28015/udp"
+          - "28016:28016/tcp"
+        environment:
+          RUST_SERVER_NAME: WinContainers
+          RUST_SERVER_SEED: "12345"
+          RUST_RCON_PASSWORD: change-me
+          RUST_SERVER_WORLDSIZE: "3000"
+        volumes:
+          - rust_data:/steamcmd/rust
+        restart: unless-stopped
+    volumes:
+      rust_data:

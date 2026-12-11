@@ -2,8 +2,6 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "WinContainers template metadata",
   "type": "array",
-  "minItems": 98,
-  "maxItems": 98,
   "items": {
     "type": "object",
     "required": ["name", "image", "category", "description", "container_name", "source", "access", "environment", "credentials", "volumes", "setup_notes", "documentation_urls", "verification"],
@@ -14,13 +12,90 @@
       "description": {"type": "string"},
       "container_name": {"type": "string", "minLength": 1},
       "source": {"const": "templates.yaml"},
-      "access": {"type": "object", "required": ["urls", "ports"], "properties": {"urls": {"type": "array", "items": {"type": "string"}}, "ports": {"type": "array"}}},
+      "platform": {"type": "string", "description": "Target platform, e.g. linux/amd64."},
+      "access": {
+        "type": "object",
+        "required": ["urls", "ports"],
+        "properties": {
+          "urls": {"type": "array", "items": {"type": "string"}},
+          "ports": {"type": "array"},
+          "connect": {
+            "type": "array",
+            "description": "Non-HTTP endpoints a client connects to (game servers, databases, ...).",
+            "items": {
+              "type": "object",
+              "required": ["service", "protocol", "host_port", "container_port"],
+              "properties": {
+                "service": {"type": "string"},
+                "protocol": {"type": "string", "enum": ["tcp", "udp"]},
+                "host_port": {"type": "integer"},
+                "container_port": {"type": "integer"},
+                "address_hint": {"type": "string"}
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      },
       "environment": {"type": "array"},
       "credentials": {"type": "array", "items": {"type": "object", "required": ["service", "name", "value", "provenance", "insecure_demo_default"], "properties": {"service": {"type": "string"}, "name": {"type": "string"}, "value": {}, "provenance": {"type": "string", "enum": ["configured", "image_default", "generated", "unknown"]}, "insecure_demo_default": {"type": "boolean"}}, "additionalProperties": false}},
       "volumes": {"type": "array"},
+      "requirements": {
+        "type": "object",
+        "description": "Runtime requirements derived from the Compose record.",
+        "properties": {
+          "eula": {"type": "boolean"},
+          "host_network": {"type": "boolean"},
+          "gpu": {"type": "boolean"},
+          "privileged": {"type": "boolean"},
+          "docker_socket": {"type": "boolean"},
+          "devices": {"type": "array", "items": {"type": "string"}}
+        },
+        "additionalProperties": false
+      },
+      "resources": {
+        "type": "object",
+        "description": "Suggested host resources.",
+        "properties": {
+          "min_ram_mb": {"type": "integer", "minimum": 0},
+          "recommended_ram_mb": {"type": "integer", "minimum": 0},
+          "min_cpu": {"type": "number", "minimum": 0},
+          "disk_gb": {"type": "integer", "minimum": 0}
+        },
+        "additionalProperties": false
+      },
+      "data_paths": {"type": "array", "items": {"type": "string"}, "description": "Container paths holding persistent data that should be backed up."},
+      "deprecated": {"type": "boolean"},
+      "replacement": {"type": "string", "description": "Template name that replaces this one when deprecated."},
       "setup_notes": {"type": "array", "items": {"type": "string"}},
       "documentation_urls": {"type": "array", "items": {"type": "string", "minLength": 1}},
-      "verification": {"type": "object", "required": ["status", "source", "runtime_test"], "properties": {"status": {"type": "string", "enum": ["partially_verified", "verified", "unknown", "not_applicable"]}, "source": {"type": "string"}, "runtime_test": {"type": "string"}}}
+      "verification": {
+        "type": "object",
+        "required": ["status", "source", "runtime_test"],
+        "properties": {
+          "status": {"type": "string", "enum": ["partially_verified", "verified", "unknown", "not_applicable"]},
+          "source": {"type": "string"},
+          "runtime_test": {
+            "oneOf": [
+              {"type": "string"},
+              {
+                "type": "object",
+                "required": ["status"],
+                "properties": {
+                  "status": {"type": "string", "enum": ["passed", "failed", "not_run"]},
+                  "app_version": {"type": "string"},
+                  "windows_build": {"type": "string"},
+                  "docker_version": {"type": "string"},
+                  "tested_at": {"type": "string"},
+                  "evidence_url": {"type": "string"},
+                  "reason": {"type": "string"}
+                },
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      }
     },
     "additionalProperties": false
   }

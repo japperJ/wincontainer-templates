@@ -1,0 +1,81 @@
+name: Template request
+description: Propose a new container template for the WinContainers catalog
+title: "[Template]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for proposing a template. Before submitting, read
+        [CONTRIBUTING.md](https://github.com/japperJ/wincontainer-templates/blob/main/CONTRIBUTING.md)
+        and check [docs/templates.md](https://github.com/japperJ/wincontainer-templates/blob/main/docs/templates.md)
+        for an existing entry.
+
+        Every template must be tested in WinContainers before a pull request can be merged.
+
+  - type: input
+    id: template-name
+    attributes:
+      label: Template name
+      description: The product name as it should appear in the catalog.
+      placeholder: e.g. Immich
+    validations:
+      required: true
+
+  - type: input
+    id: image
+    attributes:
+      label: Image
+      description: Primary container image and tag.
+      placeholder: e.g. ghcr.io/immich-app/immich-server:release
+    validations:
+      required: true
+
+  - type: input
+    id: upstream-docs
+    attributes:
+      label: Upstream documentation URL
+      description: Official docs, Compose example, or project site.
+      placeholder: https://
+    validations:
+      required: true
+
+  - type: textarea
+    id: usefulness
+    attributes:
+      label: Why is this template useful?
+      description: Who uses it, and what does it do that the catalog cannot do today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: closest-existing
+    attributes:
+      label: Closest existing template and why this is not a duplicate
+      description: Name the closest catalog entry (if any) and explain the difference. Same app under another name, same image repository, and same container_name all count as duplicates.
+      placeholder: e.g. Closest is Kavita; this is Komga, which is a different product...
+    validations:
+      required: true
+
+  - type: textarea
+    id: test-plan
+    attributes:
+      label: Test plan in WinContainers
+      description: How will you test it? Include the documented URL/port, first-run setup, restart, and persistence checks.
+      placeholder: |
+        1. Create from catalog in WinContainers
+        2. Start and open http://localhost:PORT
+        3. Complete first-run setup
+        4. Restart and verify data persists
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I read the duplicate policy in CONTRIBUTING.md and believe this is not a duplicate.
+          required: true
+        - label: I will attach WinContainers test evidence (app version, Windows build, Docker/WSL version, screenshots, `docker compose ps`, redacted logs) before requesting review.
+          required: true

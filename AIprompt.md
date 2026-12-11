@@ -109,7 +109,15 @@ type TemplateMetadata = {
       protocol: string;
       url?: string;
     }>;
+    connect: Array<{
+      service: string;
+      protocol: "tcp" | "udp";
+      host_port: number;
+      container_port: number;
+      address_hint?: string;
+    }>;
   };
+  platform?: string;
   environment: Array<{
     service: string;
     name: string;
@@ -128,12 +136,38 @@ type TemplateMetadata = {
     target: string;
     read_only: boolean;
   }>;
+  requirements?: {
+    eula?: boolean;
+    host_network?: boolean;
+    gpu?: boolean;
+    privileged?: boolean;
+    docker_socket?: boolean;
+    devices?: string[];
+  };
+  resources?: {
+    min_ram_mb?: number;
+    recommended_ram_mb?: number;
+    min_cpu?: number;
+    disk_gb?: number;
+  };
+  data_paths?: string[];
+  deprecated?: boolean;
+  replacement?: string;
   setup_notes: string[];
   documentation_urls: string[];
   verification: {
     status: "partially_verified" | "verified" | "unknown" | "not_applicable";
     source: string;
-    runtime_test: string;
+    runtime_test:
+      | string
+      | {
+          status: "passed" | "failed" | "not_run";
+          app_version?: string;
+          windows_build?: string;
+          docker_version?: string;
+          tested_at?: string;
+          evidence_url?: string;
+        };
   };
 };
 ```
