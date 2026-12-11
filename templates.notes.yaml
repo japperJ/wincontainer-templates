@@ -522,5 +522,13 @@
     "Join by IP on TCP 17777 (container port 7777). This template publishes the TCP game port only; open UDP 7777 as well if your network or client requires it.",
     "PASSWORD=change-me is not applied by the current image, so the server starts without a join password. After the first start, set Settings.ServerPassword in /root/.local/share/Terraria/Worlds/config.json and restart, or change it in-game.",
     "The first TShock administrator is created with the one-time code in setup-code.txt (also printed in the logs): join the server and run /setup <code>. The world, config.json, whitelist, and TShock database persist in terraria_data."
+  ],
+  "RomM": [
+    "Open http://localhost:18300. On first start RomM runs a three-step setup wizard: choose the library folder layout, create the first administrator account, then review metadata providers. The first account created is always an admin.",
+    "Place legally obtained ROM files in the romm_library volume under roms/{platform}/{game}, then run Scan library in the UI. This template does not include, download, or endorse any ROMs; users must supply their own.",
+    "DB_USER/DB_PASSWD and both MariaDB passwords are demo values. Change them before exposing the container or reusing the database.",
+    "ROMM_AUTH_SECRET_KEY is not set, so RomM generates a random session secret at each start. Accounts, settings, and the library persist in MariaDB and the named volumes, but you must sign in again after a restart.",
+    "The bundled Redis service handles caching and background jobs; RomM's embedded Valkey stays disabled while REDIS_HOST is set.",
+    "Cover art and fetched resources live under /romm/resources and are not mapped to a named volume by this template, so they may need to be regenerated if the container is recreated."
   ]
 }

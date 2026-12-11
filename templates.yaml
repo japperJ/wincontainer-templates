@@ -2551,3 +2551,56 @@
         restart: unless-stopped
     volumes:
       terraria_data:
+
+- name: RomM
+  description: Self-hosted ROM manager and browser-based retro game player
+  category: Games
+  image: rommapp/romm:latest
+  container_name: romm
+  website: https://romm.app
+  compose: |
+    services:
+      romm:
+        image: rommapp/romm:latest
+        container_name: romm
+        ports:
+          - "18300:8080"
+        environment:
+          DB_HOST: db
+          DB_NAME: romm
+          DB_USER: romm
+          DB_PASSWD: romm
+          REDIS_HOST: redis
+        volumes:
+          - romm_library:/romm/library
+          - romm_assets:/romm/assets
+          - romm_config:/romm/config
+        depends_on:
+          db:
+            condition: service_healthy
+          redis:
+            condition: service_started
+        restart: unless-stopped
+      db:
+        image: mariadb:11
+        environment:
+          MARIADB_ROOT_PASSWORD: romm
+          MARIADB_DATABASE: romm
+          MARIADB_USER: romm
+          MARIADB_PASSWORD: romm
+        volumes:
+          - romm_db:/var/lib/mysql
+        healthcheck:
+          test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+          interval: 10s
+          timeout: 5s
+          retries: 10
+        restart: unless-stopped
+      redis:
+        image: redis:7-alpine
+        restart: unless-stopped
+    volumes:
+      romm_db:
+      romm_library:
+      romm_assets:
+      romm_config:

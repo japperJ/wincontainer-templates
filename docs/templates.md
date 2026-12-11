@@ -2,7 +2,7 @@
 
 Generated from `templates.metadata.yaml` by `tools/validate_templates_metadata.py`.
 
-Catalog entries: **119**
+Catalog entries: **120**
 
 Unknown values are explicit. `partially_verified` means the record was derived from the catalog and checked for structural consistency, but the container was not started in a runtime.
 
@@ -89,6 +89,7 @@ Credentials shown here are local/demo values from the template. Change them befo
 | Palworld | `thijsvanloef/palworld-server-docker:latest` | 8211->8211/udp, 27015->27015/udp | verified |
 | Factorio | `factoriotools/factorio:latest` | 34197->34197/udp, 27016->27015/tcp | verified |
 | Terraria | `ryshe/terraria:latest` | 17777->7777/tcp | verified |
+| RomM | `rommapp/romm:latest` | http://localhost:18300 | verified |
 
 ## Home & IoT
 
@@ -2688,3 +2689,31 @@ Dedicated Terraria game server (TShock) with a generated world
   - PASSWORD=change-me is not applied by the current image, so the server starts without a join password. After the first start, set Settings.ServerPassword in /root/.local/share/Terraria/Worlds/config.json and restart, or change it in-game.
   - The first TShock administrator is created with the one-time code in setup-code.txt (also printed in the logs): join the server and run /setup <code>. The world, config.json, whitelist, and TShock database persist in terraria_data.
   - terraria.PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+
+### RomM
+
+Self-hosted ROM manager and browser-based retro game player
+
+- Image: `rommapp/romm:latest`
+- Platform: `linux/amd64`
+- Container name: `romm`
+- Documentation: https://romm.app
+- Verification: `verified`; runtime test: `passed (app_version=5.5.2, windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/romm.md)`
+- Ports: 18300->8080/tcp
+- Connect: none
+- Requirements: none
+- Environment: `DB_HOST=db` (romm), `DB_NAME=romm` (romm), `DB_USER=romm` (romm), `DB_PASSWD=romm` (romm), `REDIS_HOST=redis` (romm), `MARIADB_ROOT_PASSWORD=romm` (db), `MARIADB_DATABASE=romm` (db), `MARIADB_USER=romm` (db), `MARIADB_PASSWORD=romm` (db)
+- Credentials: `DB_USER=romm` (configured; insecure demo default), `DB_PASSWD=romm` (configured; insecure demo default), `MARIADB_ROOT_PASSWORD=romm` (configured; insecure demo default), `MARIADB_USER=romm` (configured; insecure demo default), `MARIADB_PASSWORD=romm` (configured; insecure demo default)
+- Volumes: `romm_library->/romm/library`, `romm_assets->/romm/assets`, `romm_config->/romm/config`, `romm_db->/var/lib/mysql`
+- Setup notes:
+  - Open http://localhost:18300. On first start RomM runs a three-step setup wizard: choose the library folder layout, create the first administrator account, then review metadata providers. The first account created is always an admin.
+  - Place legally obtained ROM files in the romm_library volume under roms/{platform}/{game}, then run Scan library in the UI. This template does not include, download, or endorse any ROMs; users must supply their own.
+  - DB_USER/DB_PASSWD and both MariaDB passwords are demo values. Change them before exposing the container or reusing the database.
+  - ROMM_AUTH_SECRET_KEY is not set, so RomM generates a random session secret at each start. Accounts, settings, and the library persist in MariaDB and the named volumes, but you must sign in again after a restart.
+  - The bundled Redis service handles caching and background jobs; RomM's embedded Valkey stays disabled while REDIS_HOST is set.
+  - Cover art and fetched resources live under /romm/resources and are not mapped to a named volume by this template, so they may need to be regenerated if the container is recreated.
+  - romm.DB_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - romm.DB_PASSWD is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - db.MARIADB_ROOT_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - db.MARIADB_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - db.MARIADB_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.

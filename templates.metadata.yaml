@@ -10460,5 +10460,174 @@
         "evidence_url": "docs/evidence/terraria.md"
       }
     }
+  },
+  {
+    "name": "RomM",
+    "image": "rommapp/romm:latest",
+    "category": "Games",
+    "description": "Self-hosted ROM manager and browser-based retro game player",
+    "container_name": "romm",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [
+        "http://localhost:18300"
+      ],
+      "ports": [
+        {
+          "service": "romm",
+          "host": 18300,
+          "container": 8080,
+          "protocol": "tcp",
+          "url": "http://localhost:18300"
+        }
+      ],
+      "connect": []
+    },
+    "environment": [
+      {
+        "service": "romm",
+        "name": "DB_HOST",
+        "value": "db"
+      },
+      {
+        "service": "romm",
+        "name": "DB_NAME",
+        "value": "romm"
+      },
+      {
+        "service": "romm",
+        "name": "DB_USER",
+        "value": "romm"
+      },
+      {
+        "service": "romm",
+        "name": "DB_PASSWD",
+        "value": "romm"
+      },
+      {
+        "service": "romm",
+        "name": "REDIS_HOST",
+        "value": "redis"
+      },
+      {
+        "service": "db",
+        "name": "MARIADB_ROOT_PASSWORD",
+        "value": "romm"
+      },
+      {
+        "service": "db",
+        "name": "MARIADB_DATABASE",
+        "value": "romm"
+      },
+      {
+        "service": "db",
+        "name": "MARIADB_USER",
+        "value": "romm"
+      },
+      {
+        "service": "db",
+        "name": "MARIADB_PASSWORD",
+        "value": "romm"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "romm",
+        "name": "DB_USER",
+        "value": "romm",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "romm",
+        "name": "DB_PASSWD",
+        "value": "romm",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "MARIADB_ROOT_PASSWORD",
+        "value": "romm",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "MARIADB_USER",
+        "value": "romm",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "db",
+        "name": "MARIADB_PASSWORD",
+        "value": "romm",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "romm",
+        "source": "romm_library",
+        "target": "/romm/library",
+        "read_only": false
+      },
+      {
+        "service": "romm",
+        "source": "romm_assets",
+        "target": "/romm/assets",
+        "read_only": false
+      },
+      {
+        "service": "romm",
+        "source": "romm_config",
+        "target": "/romm/config",
+        "read_only": false
+      },
+      {
+        "service": "db",
+        "source": "romm_db",
+        "target": "/var/lib/mysql",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/romm/assets",
+      "/romm/config",
+      "/romm/library",
+      "/var/lib/mysql"
+    ],
+    "setup_notes": [
+      "Open http://localhost:18300. On first start RomM runs a three-step setup wizard: choose the library folder layout, create the first administrator account, then review metadata providers. The first account created is always an admin.",
+      "Place legally obtained ROM files in the romm_library volume under roms/{platform}/{game}, then run Scan library in the UI. This template does not include, download, or endorse any ROMs; users must supply their own.",
+      "DB_USER/DB_PASSWD and both MariaDB passwords are demo values. Change them before exposing the container or reusing the database.",
+      "ROMM_AUTH_SECRET_KEY is not set, so RomM generates a random session secret at each start. Accounts, settings, and the library persist in MariaDB and the named volumes, but you must sign in again after a restart.",
+      "The bundled Redis service handles caching and background jobs; RomM's embedded Valkey stays disabled while REDIS_HOST is set.",
+      "Cover art and fetched resources live under /romm/resources and are not mapped to a named volume by this template, so they may need to be regenerated if the container is recreated.",
+      "romm.DB_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "romm.DB_PASSWD is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.MARIADB_ROOT_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.MARIADB_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "db.MARIADB_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://romm.app"
+    ],
+    "verification": {
+      "status": "verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "passed",
+        "app_version": "5.5.2",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/romm.md"
+      }
+    }
   }
 ]
