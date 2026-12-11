@@ -2629,3 +2629,63 @@
         restart: unless-stopped
     volumes:
       sunshine_config:
+
+- name: Lancache
+  description: LAN-party game download cache for Steam, Epic, and other CDN content
+  category: Games
+  image: lancachenet/monolithic:latest
+  container_name: lancache
+  website: https://lancache.net
+  compose: |
+    services:
+      lancache:
+        image: lancachenet/monolithic:latest
+        container_name: lancache
+        ports:
+          - "18190:80/tcp"
+          - "18444:443/tcp"
+        environment:
+          CACHE_DOMAIN: lancache.local
+          CACHE_IP: host.docker.internal
+          CACHE_DISK_SIZE: 1000g
+        volumes:
+          - lancache_data:/data/cache
+        restart: unless-stopped
+      dns:
+        image: lancachenet/lancache-dns:latest
+        container_name: lancache-dns
+        ports:
+          - "15353:53/tcp"
+          - "15353:53/udp"
+        environment:
+          CACHE_DOMAIN: lancache.local
+          CACHE_IP: host.docker.internal
+          DNS_BIND_IP: 0.0.0.0
+          UPSTREAM_DNS: 1.1.1.1
+          USE_GENERIC_CACHE: "true"
+          LANCACHE_IP: 192.168.1.10
+        restart: unless-stopped
+    volumes:
+      lancache_data:
+
+- name: Red-DiscordBot
+  description: Extensible self-hosted Discord bot with a modular cog system
+  category: Games
+  image: phasecorex/red-discordbot:latest
+  container_name: red-discordbot
+  website: https://docs.discord.red
+  compose: |
+    services:
+      redbot:
+        image: phasecorex/red-discordbot:latest
+        container_name: red-discordbot
+        environment:
+          TOKEN: replace-with-your-bot-token
+          PREFIX: "!"
+          OWNER_ID: "0"
+          OWNER: "0"
+        volumes:
+          - redbot_data:/data
+        restart: unless-stopped
+    volumes:
+      redbot_data:

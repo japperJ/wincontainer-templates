@@ -103,7 +103,8 @@ def access_for(services: dict[str, dict]) -> dict:
                 host, container = map(int, pieces)
                 item = {"service": service, "host": host, "container": container, "protocol": protocol}
                 if container in COMMON_WEB_PORTS:
-                    item["url"] = f"http://localhost:{host}"
+                    scheme = "https" if container in {443, 8443} else "http"
+                    item["url"] = f"{scheme}://localhost:{host}"
                     urls.append(item["url"])
                 ports.append(item)
                 if protocol == "udp" or container in GAME_PORTS:

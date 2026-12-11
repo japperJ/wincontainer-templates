@@ -2467,7 +2467,7 @@
     "platform": "linux/amd64",
     "access": {
       "urls": [
-        "http://localhost:8443"
+        "https://localhost:8443"
       ],
       "ports": [
         {
@@ -2475,7 +2475,7 @@
           "host": 8443,
           "container": 8443,
           "protocol": "tcp",
-          "url": "http://localhost:8443"
+          "url": "https://localhost:8443"
         }
       ],
       "connect": []
@@ -3306,9 +3306,9 @@
     "platform": "linux/amd64",
     "access": {
       "urls": [
-        "http://localhost:443",
         "http://localhost:80",
-        "http://localhost:8080"
+        "http://localhost:8080",
+        "https://localhost:443"
       ],
       "ports": [
         {
@@ -3323,7 +3323,7 @@
           "host": 443,
           "container": 443,
           "protocol": "tcp",
-          "url": "http://localhost:443"
+          "url": "https://localhost:443"
         },
         {
           "service": "traefik",
@@ -5581,7 +5581,7 @@
     "access": {
       "urls": [
         "http://localhost:8080",
-        "http://localhost:8443"
+        "https://localhost:8443"
       ],
       "ports": [
         {
@@ -5596,7 +5596,7 @@
           "host": 8443,
           "container": 443,
           "protocol": "tcp",
-          "url": "http://localhost:8443"
+          "url": "https://localhost:8443"
         },
         {
           "service": "gitlab",
@@ -9571,7 +9571,7 @@
     "access": {
       "urls": [
         "http://localhost:18180",
-        "http://localhost:18443"
+        "https://localhost:18443"
       ],
       "ports": [
         {
@@ -9592,7 +9592,7 @@
           "host": 18443,
           "container": 443,
           "protocol": "tcp",
-          "url": "http://localhost:18443"
+          "url": "https://localhost:18443"
         }
       ],
       "connect": []
@@ -10734,6 +10734,231 @@
         "tested_at": "2026-12-11",
         "evidence_url": "docs/evidence/sunshine.md",
         "reason": "Web UI, first-run credential setup, and restart persistence verified. Streaming and Moonlight pairing were not tested: no GPU/display and no Moonlight client are available."
+      }
+    }
+  },
+  {
+    "name": "Lancache",
+    "image": "lancachenet/monolithic:latest",
+    "category": "Games",
+    "description": "LAN-party game download cache for Steam, Epic, and other CDN content",
+    "container_name": "lancache",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [
+        "http://localhost:18190",
+        "https://localhost:18444"
+      ],
+      "ports": [
+        {
+          "service": "lancache",
+          "host": 18190,
+          "container": 80,
+          "protocol": "tcp",
+          "url": "http://localhost:18190"
+        },
+        {
+          "service": "lancache",
+          "host": 18444,
+          "container": 443,
+          "protocol": "tcp",
+          "url": "https://localhost:18444"
+        },
+        {
+          "service": "dns",
+          "host": 15353,
+          "container": 53,
+          "protocol": "tcp"
+        },
+        {
+          "service": "dns",
+          "host": 15353,
+          "container": 53,
+          "protocol": "udp"
+        }
+      ],
+      "connect": [
+        {
+          "service": "dns",
+          "protocol": "udp",
+          "host_port": 15353,
+          "container_port": 53,
+          "address_hint": "localhost:15353"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "lancache",
+        "name": "CACHE_DOMAIN",
+        "value": "lancache.local"
+      },
+      {
+        "service": "lancache",
+        "name": "CACHE_IP",
+        "value": "host.docker.internal"
+      },
+      {
+        "service": "lancache",
+        "name": "CACHE_DISK_SIZE",
+        "value": "1000g"
+      },
+      {
+        "service": "dns",
+        "name": "CACHE_DOMAIN",
+        "value": "lancache.local"
+      },
+      {
+        "service": "dns",
+        "name": "CACHE_IP",
+        "value": "host.docker.internal"
+      },
+      {
+        "service": "dns",
+        "name": "DNS_BIND_IP",
+        "value": "0.0.0.0"
+      },
+      {
+        "service": "dns",
+        "name": "UPSTREAM_DNS",
+        "value": "1.1.1.1"
+      },
+      {
+        "service": "dns",
+        "name": "USE_GENERIC_CACHE",
+        "value": "true"
+      },
+      {
+        "service": "dns",
+        "name": "LANCACHE_IP",
+        "value": "192.168.1.10"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "lancache",
+        "source": "lancache_data",
+        "target": "/data/cache",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/data/cache"
+    ],
+    "setup_notes": [
+      "Lancache has no browser UI or login. The cache service is published on http://localhost:18190 and https://localhost:18444; GET /lancache-heartbeat returns HTTP 204 when the cache is ready. Host port 18443 is reserved for Nginx Proxy Manager. A plain GET / returns HTTP 508 by design, because the cache proxies game-CDN host names and has no default site.",
+      "LANCACHE_IP must be this Windows host's LAN IPv4 address; 192.168.1.10 is a placeholder. The DNS service advertises that address for known game CDNs, so replace it before pointing LAN clients at the cache. A host name such as host.docker.internal is rejected because BIND needs an IP address.",
+      "The cache needs at least 1 TB of free disk. CACHE_DISK_SIZE=1000g caps the cache at 1 TB and the service prunes least-recently-used content; place lancache_data on a dedicated SSD or other large volume, not on the Windows system drive.",
+      "Real clients request game content on HTTP port 80 and HTTPS port 443, but this test-safe template publishes 18190 and 18444. Add a port forward from 80/443 to 18190/18444, or remap the published ports, before using the cache on a LAN. DNS returns only the IP address, not a port.",
+      "Set the router or DHCP server to hand out only this host as the DNS server; if clients keep a second DNS server they can bypass the cache. Run ipconfig /flushdns or reboot the clients after the change.",
+      "CACHE_DOMAIN=lancache.local and CACHE_IP=host.docker.internal are the requested documented settings but are not read by the current images. The DNS service actually needs USE_GENERIC_CACHE=true plus LANCACHE_IP; its internal zone remains cache.lancache.net.",
+      "The issue named ghcr.io/lancachenet/monolithic and ghcr.io/lancachenet/lancache-dns, but those GHCR packages deny anonymous pulls. This template uses the project's official Docker Hub images, lancachenet/monolithic and lancachenet/lancache-dns."
+    ],
+    "documentation_urls": [
+      "https://lancache.net"
+    ],
+    "verification": {
+      "status": "verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "passed",
+        "app_version": "WinContainers in-app session (Wincontainer MCP)",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/lancache.md"
+      }
+    }
+  },
+  {
+    "name": "Red-DiscordBot",
+    "image": "phasecorex/red-discordbot:latest",
+    "category": "Games",
+    "description": "Extensible self-hosted Discord bot with a modular cog system",
+    "container_name": "red-discordbot",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [],
+      "ports": [],
+      "connect": []
+    },
+    "environment": [
+      {
+        "service": "redbot",
+        "name": "TOKEN",
+        "value": "replace-with-your-bot-token"
+      },
+      {
+        "service": "redbot",
+        "name": "PREFIX",
+        "value": "!"
+      },
+      {
+        "service": "redbot",
+        "name": "OWNER_ID",
+        "value": "0"
+      },
+      {
+        "service": "redbot",
+        "name": "OWNER",
+        "value": "0"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "redbot",
+        "name": "TOKEN",
+        "value": "replace-with-your-bot-token",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "redbot",
+        "source": "redbot_data",
+        "target": "/data",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/data"
+    ],
+    "setup_notes": [
+      "Replace TOKEN with a real bot token from the Discord Developer Portal before starting; replace-with-your-bot-token is invalid and the container exits with code 1. The log says: The provided token doesn't look a valid Discord bot token.",
+      "The PhasecoreX image reads OWNER, not OWNER_ID, for owner access. This template carries both as placeholder 0; set OWNER to your numeric Discord user ID and change PREFIX if you do not want the ! prefix.",
+      "The first start creates a Python virtual environment in redbot_data and installs the latest Red-DiscordBot from PyPI, so it needs internet access and can take several minutes.",
+      "Open the invite URL printed in the container logs to add the bot to a Discord server. Accounts, cogs, and configuration persist in redbot_data mounted at /data.",
+      "The image checks PyPI and updates Red-DiscordBot on every restart; set REDBOT_VERSION to pin a release. No host port is published and there is no web UI.",
+      "redbot.TOKEN is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://docs.discord.red"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "failed",
+        "app_version": "Red-DiscordBot 3.5.25 (phasecorex/red-discordbot:latest)",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/red-discordbot.md",
+        "reason": "The placeholder token is rejected with 'The provided token doesn't look a valid Discord bot token' and the container exits 1; it requires a real Discord bot token."
       }
     }
   }

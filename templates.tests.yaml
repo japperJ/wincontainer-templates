@@ -226,5 +226,22 @@
     "tested_at": "2026-12-11",
     "evidence_url": "docs/evidence/sunshine.md",
     "reason": "Web UI, first-run credential setup, and restart persistence verified. Streaming and Moonlight pairing were not tested: no GPU/display and no Moonlight client are available."
+  },
+  "Lancache": {
+    "status": "passed",
+    "app_version": "WinContainers in-app session (Wincontainer MCP)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/lancache.md"
+  },
+  "Red-DiscordBot": {
+    "status": "failed",
+    "app_version": "Red-DiscordBot 3.5.25 (phasecorex/red-discordbot:latest)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/red-discordbot.md",
+    "reason": "The placeholder token is rejected with 'The provided token doesn't look a valid Discord bot token' and the container exits 1; it requires a real Discord bot token."
   }
 }

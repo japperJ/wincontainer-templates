@@ -538,5 +538,21 @@
     "For production, run Sunshine with host networking and give the container access to the host GPU and display (for example --device /dev/dri plus a graphical session on Linux). The Moonlight client must be able to reach the host over the LAN or a VPN. WSLC/Windows GPU and display passthrough is not guaranteed, so the web UI can work while streaming remains unavailable.",
     "Moonlight pairing: add the Sunshine host in Moonlight, enter the PIN shown by Moonlight on the Sunshine web UI PIN page, and approve the pairing. Pairing, game launch, and video streaming were not tested here because no GPU/display or Moonlight client was available.",
     "Upstream retired the bare lizardbyte/sunshine:latest tag in v0.18.0; tags combine version and OS, so this template uses latest-ubuntu-24.04. Pin a release tag if you need reproducible builds."
+  ],
+  "Lancache": [
+    "Lancache has no browser UI or login. The cache service is published on http://localhost:18190 and https://localhost:18444; GET /lancache-heartbeat returns HTTP 204 when the cache is ready. Host port 18443 is reserved for Nginx Proxy Manager. A plain GET / returns HTTP 508 by design, because the cache proxies game-CDN host names and has no default site.",
+    "LANCACHE_IP must be this Windows host's LAN IPv4 address; 192.168.1.10 is a placeholder. The DNS service advertises that address for known game CDNs, so replace it before pointing LAN clients at the cache. A host name such as host.docker.internal is rejected because BIND needs an IP address.",
+    "The cache needs at least 1 TB of free disk. CACHE_DISK_SIZE=1000g caps the cache at 1 TB and the service prunes least-recently-used content; place lancache_data on a dedicated SSD or other large volume, not on the Windows system drive.",
+    "Real clients request game content on HTTP port 80 and HTTPS port 443, but this test-safe template publishes 18190 and 18444. Add a port forward from 80/443 to 18190/18444, or remap the published ports, before using the cache on a LAN. DNS returns only the IP address, not a port.",
+    "Set the router or DHCP server to hand out only this host as the DNS server; if clients keep a second DNS server they can bypass the cache. Run ipconfig /flushdns or reboot the clients after the change.",
+    "CACHE_DOMAIN=lancache.local and CACHE_IP=host.docker.internal are the requested documented settings but are not read by the current images. The DNS service actually needs USE_GENERIC_CACHE=true plus LANCACHE_IP; its internal zone remains cache.lancache.net.",
+    "The issue named ghcr.io/lancachenet/monolithic and ghcr.io/lancachenet/lancache-dns, but those GHCR packages deny anonymous pulls. This template uses the project's official Docker Hub images, lancachenet/monolithic and lancachenet/lancache-dns."
+  ],
+  "Red-DiscordBot": [
+    "Replace TOKEN with a real bot token from the Discord Developer Portal before starting; replace-with-your-bot-token is invalid and the container exits with code 1. The log says: The provided token doesn't look a valid Discord bot token.",
+    "The PhasecoreX image reads OWNER, not OWNER_ID, for owner access. This template carries both as placeholder 0; set OWNER to your numeric Discord user ID and change PREFIX if you do not want the ! prefix.",
+    "The first start creates a Python virtual environment in redbot_data and installs the latest Red-DiscordBot from PyPI, so it needs internet access and can take several minutes.",
+    "Open the invite URL printed in the container logs to add the bot to a Discord server. Accounts, cogs, and configuration persist in redbot_data mounted at /data.",
+    "The image checks PyPI and updates Red-DiscordBot on every restart; set REDBOT_VERSION to pin a release. No host port is published and there is no web UI."
   ]
 }

@@ -2,7 +2,7 @@
 
 Generated from `templates.metadata.yaml` by `tools/validate_templates_metadata.py`.
 
-Catalog entries: **121**
+Catalog entries: **123**
 
 Unknown values are explicit. `partially_verified` means the record was derived from the catalog and checked for structural consistency, but the container was not started in a runtime.
 
@@ -61,9 +61,9 @@ Credentials shown here are local/demo values from the template. Change them befo
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
 | Gitea | `gitea/gitea:latest` | http://localhost:3000 | partially_verified |
-| Code-Server | `lscr.io/linuxserver/code-server:latest` | http://localhost:8443 | partially_verified |
+| Code-Server | `lscr.io/linuxserver/code-server:latest` | https://localhost:8443 | partially_verified |
 | Forgejo | `codeberg.org/forgejo/forgejo:latest` | http://localhost:3000 | partially_verified |
-| GitLab CE | `gitlab/gitlab-ce:latest` | http://localhost:8080, http://localhost:8443 | partially_verified |
+| GitLab CE | `gitlab/gitlab-ce:latest` | http://localhost:8080, https://localhost:8443 | partially_verified |
 | Node.js App | `node:latest` | http://localhost:8080 | partially_verified |
 | FastAPI | `tiangolo/uvicorn-gunicorn-fastapi:latest` | http://localhost:8000 | partially_verified |
 | ASP.NET | `mcr.microsoft.com/dotnet/aspnet:latest` | 5000->5000/tcp | partially_verified |
@@ -91,6 +91,8 @@ Credentials shown here are local/demo values from the template. Change them befo
 | Terraria | `ryshe/terraria:latest` | 17777->7777/tcp | verified |
 | RomM | `rommapp/romm:latest` | http://localhost:18300 | verified |
 | Sunshine | `lizardbyte/sunshine:latest-ubuntu-24.04` | 14790->47990/tcp, 47984-47989:47984-47989->?/tcp, 48010->48010/tcp, 47998-48000:47998-48000->?/udp | verified |
+| Lancache | `lancachenet/monolithic:latest` | http://localhost:18190, https://localhost:18444 | verified |
+| Red-DiscordBot | `phasecorex/red-discordbot:latest` | unknown | partially_verified |
 
 ## Home & IoT
 
@@ -154,11 +156,11 @@ Credentials shown here are local/demo values from the template. Change them befo
 | --- | --- | --- | --- |
 | Pi-hole | `pihole/pihole:latest` | http://localhost:8085 | partially_verified |
 | AdGuard Home | `adguard/adguardhome:latest` | http://localhost:8086 | partially_verified |
-| Traefik | `traefik:latest` | http://localhost:443, http://localhost:80, http://localhost:8080 | partially_verified |
+| Traefik | `traefik:latest` | http://localhost:80, http://localhost:8080, https://localhost:443 | partially_verified |
 | Vault | `vault:latest` | http://localhost:8200 | partially_verified |
 | Keycloak | `quay.io/keycloak/keycloak:latest` | http://localhost:8083 | partially_verified |
 | Authentik | `ghcr.io/goauthentik/server:2026.11.0` | http://localhost:19000 | verified |
-| Nginx Proxy Manager | `jc21/nginx-proxy-manager:latest` | http://localhost:18180, http://localhost:18443 | verified |
+| Nginx Proxy Manager | `jc21/nginx-proxy-manager:latest` | http://localhost:18180, https://localhost:18443 | verified |
 
 ## Notes & Knowledge
 
@@ -2741,3 +2743,50 @@ Moonlight-compatible game streaming host with a web UI for pairing and configura
   - For production, run Sunshine with host networking and give the container access to the host GPU and display (for example --device /dev/dri plus a graphical session on Linux). The Moonlight client must be able to reach the host over the LAN or a VPN. WSLC/Windows GPU and display passthrough is not guaranteed, so the web UI can work while streaming remains unavailable.
   - Moonlight pairing: add the Sunshine host in Moonlight, enter the PIN shown by Moonlight on the Sunshine web UI PIN page, and approve the pairing. Pairing, game launch, and video streaming were not tested here because no GPU/display or Moonlight client was available.
   - Upstream retired the bare lizardbyte/sunshine:latest tag in v0.18.0; tags combine version and OS, so this template uses latest-ubuntu-24.04. Pin a release tag if you need reproducible builds.
+
+### Lancache
+
+LAN-party game download cache for Steam, Epic, and other CDN content
+
+- Image: `lancachenet/monolithic:latest`
+- Platform: `linux/amd64`
+- Container name: `lancache`
+- Documentation: https://lancache.net
+- Verification: `verified`; runtime test: `passed (app_version=WinContainers in-app session (Wincontainer MCP), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/lancache.md)`
+- Ports: 18190->80/tcp, 18444->443/tcp, 15353->53/tcp, 15353->53/udp
+- Connect: localhost:15353 (udp, 53)
+- Requirements: none
+- Environment: `CACHE_DOMAIN=lancache.local` (lancache), `CACHE_IP=host.docker.internal` (lancache), `CACHE_DISK_SIZE=1000g` (lancache), `CACHE_DOMAIN=lancache.local` (dns), `CACHE_IP=host.docker.internal` (dns), `DNS_BIND_IP=0.0.0.0` (dns), `UPSTREAM_DNS=1.1.1.1` (dns), `USE_GENERIC_CACHE=true` (dns), `LANCACHE_IP=192.168.1.10` (dns)
+- Credentials: unknown
+- Volumes: `lancache_data->/data/cache`
+- Setup notes:
+  - Lancache has no browser UI or login. The cache service is published on http://localhost:18190 and https://localhost:18444; GET /lancache-heartbeat returns HTTP 204 when the cache is ready. Host port 18443 is reserved for Nginx Proxy Manager. A plain GET / returns HTTP 508 by design, because the cache proxies game-CDN host names and has no default site.
+  - LANCACHE_IP must be this Windows host's LAN IPv4 address; 192.168.1.10 is a placeholder. The DNS service advertises that address for known game CDNs, so replace it before pointing LAN clients at the cache. A host name such as host.docker.internal is rejected because BIND needs an IP address.
+  - The cache needs at least 1 TB of free disk. CACHE_DISK_SIZE=1000g caps the cache at 1 TB and the service prunes least-recently-used content; place lancache_data on a dedicated SSD or other large volume, not on the Windows system drive.
+  - Real clients request game content on HTTP port 80 and HTTPS port 443, but this test-safe template publishes 18190 and 18444. Add a port forward from 80/443 to 18190/18444, or remap the published ports, before using the cache on a LAN. DNS returns only the IP address, not a port.
+  - Set the router or DHCP server to hand out only this host as the DNS server; if clients keep a second DNS server they can bypass the cache. Run ipconfig /flushdns or reboot the clients after the change.
+  - CACHE_DOMAIN=lancache.local and CACHE_IP=host.docker.internal are the requested documented settings but are not read by the current images. The DNS service actually needs USE_GENERIC_CACHE=true plus LANCACHE_IP; its internal zone remains cache.lancache.net.
+  - The issue named ghcr.io/lancachenet/monolithic and ghcr.io/lancachenet/lancache-dns, but those GHCR packages deny anonymous pulls. This template uses the project's official Docker Hub images, lancachenet/monolithic and lancachenet/lancache-dns.
+
+### Red-DiscordBot
+
+Extensible self-hosted Discord bot with a modular cog system
+
+- Image: `phasecorex/red-discordbot:latest`
+- Platform: `linux/amd64`
+- Container name: `red-discordbot`
+- Documentation: https://docs.discord.red
+- Verification: `partially_verified`; runtime test: `failed (app_version=Red-DiscordBot 3.5.25 (phasecorex/red-discordbot:latest), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/red-discordbot.md, reason=The placeholder token is rejected with 'The provided token doesn't look a valid Discord bot token' and the container exits 1; it requires a real Discord bot token.)`
+- Ports: unknown
+- Connect: none
+- Requirements: none
+- Environment: `TOKEN=replace-with-your-bot-token` (redbot), `PREFIX=!` (redbot), `OWNER_ID=0` (redbot), `OWNER=0` (redbot)
+- Credentials: `TOKEN=replace-with-your-bot-token` (configured; insecure demo default)
+- Volumes: `redbot_data->/data`
+- Setup notes:
+  - Replace TOKEN with a real bot token from the Discord Developer Portal before starting; replace-with-your-bot-token is invalid and the container exits with code 1. The log says: The provided token doesn't look a valid Discord bot token.
+  - The PhasecoreX image reads OWNER, not OWNER_ID, for owner access. This template carries both as placeholder 0; set OWNER to your numeric Discord user ID and change PREFIX if you do not want the ! prefix.
+  - The first start creates a Python virtual environment in redbot_data and installs the latest Red-DiscordBot from PyPI, so it needs internet access and can take several minutes.
+  - Open the invite URL printed in the container logs to add the bot to a Discord server. Accounts, cogs, and configuration persist in redbot_data mounted at /data.
+  - The image checks PyPI and updates Red-DiscordBot on every restart; set REDBOT_VERSION to pin a release. No host port is published and there is no web UI.
+  - redbot.TOKEN is a literal demo credential from templates.yaml; replace it before non-demo use.
