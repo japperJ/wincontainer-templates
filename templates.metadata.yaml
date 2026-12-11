@@ -2,22 +2,22 @@
   {
     "name": "Nginx",
     "image": "nginx:latest",
-    "category": "Web",
+    "category": "Web & CMS",
     "description": "High-performance static web server and reverse proxy",
     "container_name": "nginx-web",
     "source": "templates.yaml",
     "platform": "linux/amd64",
     "access": {
       "urls": [
-        "http://localhost:8080"
+        "http://localhost:18080"
       ],
       "ports": [
         {
           "service": "web",
-          "host": 8080,
+          "host": 18080,
           "container": 80,
           "protocol": "tcp",
-          "url": "http://localhost:8080"
+          "url": "http://localhost:18080"
         }
       ],
       "connect": []
@@ -49,39 +49,45 @@
     "requirements": {},
     "data_paths": [],
     "setup_notes": [
-      "First run serves the image default site at http://localhost:8080; no host content is mounted.",
-      "No login or credential is configured; application-specific access control is unknown."
+      "First run serves the image default site at http://localhost:18080; no host content is mounted.",
+      "No login or credential is configured; application-specific access control is unknown.",
+      "Breaking change: host port 8080 moved to 18080 so Nginx no longer collides with the other web-server templates; update bookmarks and reverse-proxy targets."
     ],
     "documentation_urls": [
       "https://nginx.org"
     ],
     "verification": {
-      "status": "partially_verified",
+      "status": "verified",
       "source": "templates.yaml and repository research table",
       "runtime_test": {
-        "status": "not_run"
+        "status": "passed",
+        "app_version": "WinContainers in-app session (Wincontainer MCP)",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/nginx-port-remap.md"
       }
     }
   },
   {
     "name": "Apache HTTP Server",
     "image": "httpd:latest",
-    "category": "Web",
+    "category": "Web & CMS",
     "description": "Popular open-source web server",
     "container_name": "apache-web",
     "source": "templates.yaml",
     "platform": "linux/amd64",
     "access": {
       "urls": [
-        "http://localhost:8080"
+        "http://localhost:18081"
       ],
       "ports": [
         {
           "service": "web",
-          "host": 8080,
+          "host": 18081,
           "container": 80,
           "protocol": "tcp",
-          "url": "http://localhost:8080"
+          "url": "http://localhost:18081"
         }
       ],
       "connect": []
@@ -113,8 +119,9 @@
     "requirements": {},
     "data_paths": [],
     "setup_notes": [
-      "First run serves the image default site at http://localhost:8080; no host content is mounted.",
-      "No login or credential is configured; application-specific access control is unknown."
+      "First run serves the image default site at http://localhost:18081; no host content is mounted.",
+      "No login or credential is configured; application-specific access control is unknown.",
+      "Breaking change: host port 8080 moved to 18081 so Apache no longer collides with the other web-server templates; update bookmarks and reverse-proxy targets."
     ],
     "documentation_urls": [
       "https://httpd.apache.org"
@@ -130,22 +137,22 @@
   {
     "name": "Caddy",
     "image": "caddy:latest",
-    "category": "Web",
+    "category": "Web & CMS",
     "description": "Automatic HTTPS web server",
     "container_name": "caddy-web",
     "source": "templates.yaml",
     "platform": "linux/amd64",
     "access": {
       "urls": [
-        "http://localhost:8080"
+        "http://localhost:18082"
       ],
       "ports": [
         {
           "service": "web",
-          "host": 8080,
+          "host": 18082,
           "container": 80,
           "protocol": "tcp",
-          "url": "http://localhost:8080"
+          "url": "http://localhost:18082"
         }
       ],
       "connect": []
@@ -178,7 +185,8 @@
     "data_paths": [],
     "setup_notes": [
       "Create ./Caddyfile before starting; the host file is mounted at /etc/caddy/Caddyfile.",
-      "Host port 8080 is shared by several templates; change the mapping if it is occupied. HTTPS and certificates are unknown until the Caddyfile is supplied."
+      "Host port 18082 is reserved for Caddy; change the mapping if it is occupied. HTTPS and certificates are unknown until the Caddyfile is supplied.",
+      "Breaking change: host port 8080 moved to 18082 so Caddy no longer collides with the other web-server templates; update bookmarks and reverse-proxy targets."
     ],
     "documentation_urls": [
       "https://caddyserver.com"
@@ -194,7 +202,7 @@
   {
     "name": "PostgreSQL",
     "image": "postgres:16",
-    "category": "Databases",
+    "category": "Databases & Messaging",
     "description": "Advanced open-source relational database",
     "container_name": "postgres",
     "source": "templates.yaml",
@@ -258,7 +266,7 @@
   {
     "name": "MySQL",
     "image": "mysql:8",
-    "category": "Databases",
+    "category": "Databases & Messaging",
     "description": "Popular open-source relational database",
     "container_name": "mysql",
     "source": "templates.yaml",
@@ -327,7 +335,7 @@
   {
     "name": "MariaDB",
     "image": "mariadb:lts",
-    "category": "Databases",
+    "category": "Databases & Messaging",
     "description": "Community-developed MySQL-compatible database",
     "container_name": "mariadb",
     "source": "templates.yaml",
@@ -396,7 +404,7 @@
   {
     "name": "Redis",
     "image": "redis:latest",
-    "category": "Databases",
+    "category": "Databases & Messaging",
     "description": "In-memory data structure store, cache, and message broker",
     "container_name": "redis",
     "source": "templates.yaml",
@@ -457,7 +465,7 @@
   {
     "name": "MongoDB",
     "image": "mongo:7",
-    "category": "Databases",
+    "category": "Databases & Messaging",
     "description": "Document-oriented NoSQL database",
     "container_name": "mongo",
     "source": "templates.yaml",
@@ -534,7 +542,7 @@
   {
     "name": "Portainer",
     "image": "portainer/portainer-ce:latest",
-    "category": "Management",
+    "category": "Monitoring & Management",
     "description": "Lightweight container management UI",
     "container_name": "portainer",
     "source": "templates.yaml",
@@ -601,7 +609,7 @@
   {
     "name": "Watchtower",
     "image": "containrrr/watchtower:latest",
-    "category": "Management",
+    "category": "Monitoring & Management",
     "description": "Automatically update running containers",
     "container_name": "watchtower",
     "source": "templates.yaml",
@@ -658,7 +666,7 @@
   {
     "name": "Dozzle",
     "image": "amir20/dozzle:latest",
-    "category": "Management",
+    "category": "Monitoring & Management",
     "description": "Realtime log viewer for containers",
     "container_name": "dozzle",
     "source": "templates.yaml",
@@ -725,7 +733,7 @@
   {
     "name": "Home Assistant",
     "image": "ghcr.io/home-assistant/home-assistant:stable",
-    "category": "Home",
+    "category": "Home & IoT",
     "description": "Open-source home automation platform",
     "container_name": "homeassistant",
     "source": "templates.yaml",
@@ -789,7 +797,7 @@
   {
     "name": "n8n",
     "image": "n8nio/n8n:latest",
-    "category": "Automation",
+    "category": "AI & Automation",
     "description": "Workflow automation with visual editor",
     "container_name": "n8n",
     "source": "templates.yaml",
@@ -860,7 +868,7 @@
   {
     "name": "Node-RED",
     "image": "nodered/node-red:latest",
-    "category": "Automation",
+    "category": "AI & Automation",
     "description": "Low-code programming for event-driven applications",
     "container_name": "nodered",
     "source": "templates.yaml",
@@ -926,7 +934,7 @@
   {
     "name": "Homer",
     "image": "b4bz/homer:latest",
-    "category": "Dashboard",
+    "category": "Monitoring & Management",
     "description": "Simple static homepage for your server",
     "container_name": "homer",
     "source": "templates.yaml",
@@ -990,7 +998,7 @@
   {
     "name": "Heimdall",
     "image": "linuxserver/heimdall:latest",
-    "category": "Dashboard",
+    "category": "Monitoring & Management",
     "description": "Application dashboard for your homelab",
     "container_name": "heimdall",
     "source": "templates.yaml",
@@ -1056,7 +1064,7 @@
   {
     "name": "Jellyfin",
     "image": "jellyfin/jellyfin:latest",
-    "category": "Media",
+    "category": "Media & Photos",
     "description": "Free media server for streaming",
     "container_name": "jellyfin",
     "source": "templates.yaml",
@@ -1129,7 +1137,7 @@
   {
     "name": "Plex",
     "image": "plexinc/pms-docker:latest",
-    "category": "Media",
+    "category": "Media & Photos",
     "description": "Stream your media collection anywhere",
     "container_name": "plex",
     "source": "templates.yaml",
@@ -1202,7 +1210,7 @@
   {
     "name": "Grafana",
     "image": "grafana/grafana:latest",
-    "category": "Monitoring",
+    "category": "Monitoring & Management",
     "description": "Analytics and monitoring dashboards",
     "container_name": "grafana",
     "source": "templates.yaml",
@@ -1268,7 +1276,7 @@
   {
     "name": "Prometheus",
     "image": "prom/prometheus:latest",
-    "category": "Monitoring",
+    "category": "Monitoring & Management",
     "description": "Metrics collection and alerting toolkit",
     "container_name": "prometheus",
     "source": "templates.yaml",
@@ -1332,7 +1340,7 @@
   {
     "name": "Uptime Kuma",
     "image": "louislam/uptime-kuma:latest",
-    "category": "Monitoring",
+    "category": "Monitoring & Management",
     "description": "Self-hosted uptime monitoring",
     "container_name": "uptime-kuma",
     "source": "templates.yaml",
@@ -1398,7 +1406,7 @@
   {
     "name": "Nextcloud",
     "image": "nextcloud:latest",
-    "category": "Productivity",
+    "category": "Productivity & Documents",
     "description": "Self-hosted file sync and share platform",
     "container_name": "nextcloud",
     "source": "templates.yaml",
@@ -1544,7 +1552,7 @@
   {
     "name": "Vaultwarden",
     "image": "vaultwarden/server:latest",
-    "category": "Productivity",
+    "category": "Productivity & Documents",
     "description": "Lightweight Bitwarden-compatible password manager",
     "container_name": "vaultwarden",
     "source": "templates.yaml",
@@ -1610,7 +1618,7 @@
   {
     "name": "Pi-hole",
     "image": "pihole/pihole:latest",
-    "category": "Networking",
+    "category": "Networking & Security",
     "description": "Network-wide ad blocking and DNS sinkhole",
     "container_name": "pihole",
     "source": "templates.yaml",
@@ -1702,7 +1710,7 @@
   {
     "name": "AdGuard Home",
     "image": "adguard/adguardhome:latest",
-    "category": "Networking",
+    "category": "Networking & Security",
     "description": "Network-wide ad and tracker blocking DNS server",
     "container_name": "adguard",
     "source": "templates.yaml",
@@ -1788,7 +1796,7 @@
   {
     "name": "Gitea",
     "image": "gitea/gitea:latest",
-    "category": "Git",
+    "category": "Developer Tools",
     "description": "Lightweight self-hosted Git service",
     "container_name": "gitea",
     "source": "templates.yaml",
@@ -1874,7 +1882,7 @@
   {
     "name": "WordPress",
     "image": "wordpress:latest",
-    "category": "CMS",
+    "category": "Web & CMS",
     "description": "Open-source CMS and blogging platform",
     "container_name": "wordpress",
     "source": "templates.yaml",
@@ -2015,7 +2023,7 @@
   {
     "name": "Ghost",
     "image": "ghost:5-alpine",
-    "category": "CMS",
+    "category": "Web & CMS",
     "description": "Modern publishing platform for newsletters and content",
     "container_name": "ghost",
     "source": "templates.yaml",
@@ -2135,7 +2143,7 @@
   {
     "name": "Matomo",
     "image": "matomo:latest",
-    "category": "Analytics",
+    "category": "Analytics & Downloads",
     "description": "Privacy-friendly web analytics platform",
     "container_name": "matomo",
     "source": "templates.yaml",
@@ -2286,7 +2294,7 @@
   {
     "name": "Firefly III",
     "image": "fireflyiii/core:latest",
-    "category": "Finance",
+    "category": "Productivity & Documents",
     "description": "Self-hosted personal finance manager",
     "container_name": "firefly",
     "source": "templates.yaml",
@@ -2452,7 +2460,7 @@
   {
     "name": "Code-Server",
     "image": "lscr.io/linuxserver/code-server:latest",
-    "category": "Development",
+    "category": "Developer Tools",
     "description": "VS Code in the browser",
     "container_name": "code-server",
     "source": "templates.yaml",
@@ -2791,7 +2799,7 @@
   {
     "name": "Navidrome",
     "image": "deluan/navidrome:latest",
-    "category": "Music",
+    "category": "Media & Photos",
     "description": "Open-source music server and streamer",
     "container_name": "navidrome",
     "source": "templates.yaml",
@@ -2869,7 +2877,7 @@
   {
     "name": "PhotoPrism",
     "image": "photoprism/photoprism:latest",
-    "category": "Photo Management",
+    "category": "Media & Photos",
     "description": "AI-powered photo management application",
     "container_name": "photoprism",
     "source": "templates.yaml",
@@ -3040,7 +3048,7 @@
   {
     "name": "BookStack",
     "image": "lscr.io/linuxserver/bookstack:latest",
-    "category": "Wiki",
+    "category": "Notes & Knowledge",
     "description": "Self-hosted wiki and documentation platform",
     "container_name": "bookstack",
     "source": "templates.yaml",
@@ -3289,7 +3297,7 @@
   {
     "name": "Traefik",
     "image": "traefik:latest",
-    "category": "Networking",
+    "category": "Networking & Security",
     "description": "Cloud-native reverse proxy and load balancer",
     "container_name": "traefik",
     "source": "templates.yaml",
@@ -3380,7 +3388,7 @@
   {
     "name": "Netdata",
     "image": "netdata/netdata:latest",
-    "category": "Monitoring",
+    "category": "Monitoring & Management",
     "description": "Real-time server monitoring and dashboards",
     "container_name": "netdata",
     "source": "templates.yaml",
@@ -3466,7 +3474,7 @@
   {
     "name": "Forgejo",
     "image": "codeberg.org/forgejo/forgejo:latest",
-    "category": "Git",
+    "category": "Developer Tools",
     "description": "Lightweight self-hosted Git service",
     "container_name": "forgejo",
     "source": "templates.yaml",
@@ -3538,7 +3546,7 @@
   {
     "name": "Syncthing",
     "image": "syncthing/syncthing:latest",
-    "category": "File Sync",
+    "category": "Files & Backup",
     "description": "Continuous peer-to-peer file synchronization",
     "container_name": "syncthing",
     "source": "templates.yaml",
@@ -3607,7 +3615,7 @@
   {
     "name": "File Browser",
     "image": "filebrowser/filebrowser:latest",
-    "category": "File Management",
+    "category": "Files & Backup",
     "description": "Web-based file management interface",
     "container_name": "filebrowser",
     "source": "templates.yaml",
@@ -3680,7 +3688,7 @@
   {
     "name": "Paperless-ngx",
     "image": "ghcr.io/paperless-ngx/paperless-ngx:latest",
-    "category": "Documents",
+    "category": "Productivity & Documents",
     "description": "Document management with OCR and full-text search",
     "container_name": "paperless",
     "source": "templates.yaml",
@@ -3794,7 +3802,7 @@
   {
     "name": "Stirling-PDF",
     "image": "stirlingtools/stirling-pdf:latest",
-    "category": "Documents",
+    "category": "Productivity & Documents",
     "description": "Self-hosted PDF editing and conversion toolkit",
     "container_name": "stirling-pdf",
     "source": "templates.yaml",
@@ -3860,7 +3868,7 @@
   {
     "name": "Mealie",
     "image": "ghcr.io/mealie-recipes/mealie:latest",
-    "category": "Recipes",
+    "category": "Productivity & Documents",
     "description": "Self-hosted recipe manager and meal planner",
     "container_name": "mealie",
     "source": "templates.yaml",
@@ -3931,7 +3939,7 @@
   {
     "name": "Vikunja",
     "image": "vikunja/vikunja:latest",
-    "category": "Tasks",
+    "category": "Productivity & Documents",
     "description": "Open-source task and project management platform",
     "container_name": "vikunja",
     "source": "templates.yaml",
@@ -3997,7 +4005,7 @@
   {
     "name": "Memos",
     "image": "ghcr.io/usememos/memos:stable",
-    "category": "Notes",
+    "category": "Notes & Knowledge",
     "description": "Fast self-hosted note-taking and knowledge capture",
     "container_name": "memos",
     "source": "templates.yaml",
@@ -4063,7 +4071,7 @@
   {
     "name": "SearXNG",
     "image": "searxng/searxng:latest",
-    "category": "Search",
+    "category": "Productivity & Documents",
     "description": "Privacy-respecting metasearch engine",
     "container_name": "searxng",
     "source": "templates.yaml",
@@ -4129,7 +4137,7 @@
   {
     "name": "ntfy",
     "image": "binwiederhier/ntfy:latest",
-    "category": "Notifications",
+    "category": "Communication & Notifications",
     "description": "Simple self-hosted push notification service",
     "container_name": "ntfy",
     "source": "templates.yaml",
@@ -4195,7 +4203,7 @@
   {
     "name": "Gotify",
     "image": "gotify/server:latest",
-    "category": "Notifications",
+    "category": "Communication & Notifications",
     "description": "Self-hosted real-time push notification server",
     "container_name": "gotify",
     "source": "templates.yaml",
@@ -4261,7 +4269,7 @@
   {
     "name": "Audiobookshelf",
     "image": "ghcr.io/advplyr/audiobookshelf:latest",
-    "category": "Audio Media",
+    "category": "Media & Photos",
     "description": "Self-hosted audiobook and podcast server",
     "container_name": "audiobookshelf",
     "source": "templates.yaml",
@@ -4348,7 +4356,7 @@
   {
     "name": "Calibre-Web",
     "image": "lscr.io/linuxserver/calibre-web:latest",
-    "category": "E-books",
+    "category": "Notes & Knowledge",
     "description": "Web-based e-book library manager and reader",
     "container_name": "calibre-web",
     "source": "templates.yaml",
@@ -4431,7 +4439,7 @@
   {
     "name": "Jellyseerr",
     "image": "fallenbagel/jellyseerr:latest",
-    "category": "Media Discovery",
+    "category": "Media Automation",
     "description": "Media request and discovery tool for Jellyfin and Plex",
     "container_name": "jellyseerr",
     "source": "templates.yaml",
@@ -4502,7 +4510,7 @@
   {
     "name": "qBittorrent",
     "image": "lscr.io/linuxserver/qbittorrent:latest",
-    "category": "Downloads",
+    "category": "Analytics & Downloads",
     "description": "Open-source BitTorrent client with web interface",
     "container_name": "qbittorrent",
     "source": "templates.yaml",
@@ -4596,7 +4604,7 @@
   {
     "name": "SABnzbd",
     "image": "lscr.io/linuxserver/sabnzbd:latest",
-    "category": "Downloads",
+    "category": "Analytics & Downloads",
     "description": "Usenet download client with web interface",
     "container_name": "sabnzbd",
     "source": "templates.yaml",
@@ -4679,7 +4687,7 @@
   {
     "name": "Homebridge",
     "image": "homebridge/homebridge:latest",
-    "category": "Home Automation",
+    "category": "Home & IoT",
     "description": "HomeKit bridge for smart home devices",
     "container_name": "homebridge",
     "source": "templates.yaml",
@@ -4745,7 +4753,7 @@
   {
     "name": "Eclipse Mosquitto",
     "image": "eclipse-mosquitto:2",
-    "category": "IoT Messaging",
+    "category": "Databases & Messaging",
     "description": "Lightweight MQTT message broker",
     "container_name": "mosquitto",
     "source": "templates.yaml",
@@ -4815,7 +4823,7 @@
   {
     "name": "Zigbee2MQTT",
     "image": "koenkk/zigbee2mqtt:latest",
-    "category": "IoT",
+    "category": "Home & IoT",
     "description": "Zigbee to MQTT bridge for smart home devices",
     "container_name": "zigbee2mqtt",
     "source": "templates.yaml",
@@ -4902,7 +4910,7 @@
   {
     "name": "MinIO",
     "image": "quay.io/minio/minio:latest",
-    "category": "Object Storage",
+    "category": "Files & Backup",
     "description": "S3-compatible object storage server",
     "container_name": "minio",
     "source": "templates.yaml",
@@ -4988,7 +4996,7 @@
   {
     "name": "RabbitMQ",
     "image": "rabbitmq:4-management",
-    "category": "Message Broker",
+    "category": "Databases & Messaging",
     "description": "Reliable open-source message broker with management UI",
     "container_name": "rabbitmq",
     "source": "templates.yaml",
@@ -5071,7 +5079,7 @@
   {
     "name": "Open WebUI",
     "image": "ghcr.io/open-webui/open-webui:main",
-    "category": "AI Interface",
+    "category": "AI & Automation",
     "description": "Self-hosted web interface for local and remote AI models",
     "container_name": "open-webui",
     "source": "templates.yaml",
@@ -5137,7 +5145,7 @@
   {
     "name": "Ollama",
     "image": "ollama/ollama:latest",
-    "category": "Local AI",
+    "category": "AI & Automation",
     "description": "Local large language model runtime",
     "container_name": "ollama",
     "source": "templates.yaml",
@@ -5200,7 +5208,7 @@
   {
     "name": "Headscale",
     "image": "headscale/headscale:latest",
-    "category": "VPN Control Plane",
+    "category": "Remote Access",
     "description": "Open-source self-hosted control server for Tailscale clients",
     "container_name": "headscale",
     "source": "templates.yaml",
@@ -5278,7 +5286,7 @@
   {
     "name": "Duplicati",
     "image": "lscr.io/linuxserver/duplicati:latest",
-    "category": "Backup",
+    "category": "Files & Backup",
     "description": "Encrypted, incremental backup client with web interface",
     "container_name": "duplicati",
     "source": "templates.yaml",
@@ -5368,7 +5376,7 @@
   {
     "name": "Immich",
     "image": "ghcr.io/immich-app/immich-server:release",
-    "category": "Photo Management",
+    "category": "Media & Photos",
     "description": "Self-hosted photo and video backup solution",
     "container_name": "immich",
     "source": "templates.yaml",
@@ -5485,7 +5493,7 @@
   {
     "name": "FreshRSS",
     "image": "freshrss/freshrss:latest",
-    "category": "Feed Reader",
+    "category": "Notes & Knowledge",
     "description": "Self-hosted RSS feed aggregator and reader",
     "container_name": "freshrss",
     "source": "templates.yaml",
@@ -5563,7 +5571,7 @@
   {
     "name": "GitLab CE",
     "image": "gitlab/gitlab-ce:latest",
-    "category": "Development",
+    "category": "Developer Tools",
     "description": "Complete DevOps platform with Git, CI/CD, and registry",
     "container_name": "gitlab",
     "source": "templates.yaml",
@@ -5764,7 +5772,7 @@
   {
     "name": "Shlink",
     "image": "shlinkio/shlink:latest",
-    "category": "URL Shorteners",
+    "category": "Web & CMS",
     "description": "Self-hosted URL shortener with REST API",
     "container_name": "shlink",
     "source": "templates.yaml",
@@ -5907,7 +5915,7 @@
   {
     "name": "Grocy",
     "image": "ghcr.io/grocy/grocy:latest",
-    "category": "Home",
+    "category": "Home & IoT",
     "description": "Household management and grocery tracking",
     "container_name": "grocy",
     "source": "templates.yaml",
@@ -5980,7 +5988,7 @@
   {
     "name": "Umami",
     "image": "ghcr.io/umami-software/umami:latest",
-    "category": "Analytics",
+    "category": "Analytics & Downloads",
     "description": "Simple, fast, privacy-focused web analytics",
     "container_name": "umami",
     "source": "templates.yaml",
@@ -6088,7 +6096,7 @@
   {
     "name": "Joplin Server",
     "image": "joplin/server:latest",
-    "category": "Notes",
+    "category": "Notes & Knowledge",
     "description": "Note-taking and to-do app with synchronization",
     "container_name": "joplin",
     "source": "templates.yaml",
@@ -6228,7 +6236,7 @@
   {
     "name": "Outline",
     "image": "outlinewiki/outline:latest",
-    "category": "Wiki",
+    "category": "Notes & Knowledge",
     "description": "Modern knowledge base and wiki for teams",
     "container_name": "outline",
     "source": "templates.yaml",
@@ -6366,7 +6374,7 @@
   {
     "name": "Lidarr",
     "image": "lscr.io/linuxserver/lidarr:latest",
-    "category": "Music",
+    "category": "Media & Photos",
     "description": "Music collection manager and download automator",
     "container_name": "lidarr",
     "source": "templates.yaml",
@@ -6453,7 +6461,7 @@
   {
     "name": "Bazarr",
     "image": "lscr.io/linuxserver/bazarr:latest",
-    "category": "Media",
+    "category": "Media & Photos",
     "description": "Subtitle management and download tool for Sonarr and Radarr",
     "container_name": "bazarr",
     "source": "templates.yaml",
@@ -6540,7 +6548,7 @@
   {
     "name": "Jackett",
     "image": "lscr.io/linuxserver/jackett:latest",
-    "category": "Downloads",
+    "category": "Analytics & Downloads",
     "description": "Torrent indexer proxy and search aggregator",
     "container_name": "jackett",
     "source": "templates.yaml",
@@ -6620,7 +6628,7 @@
   {
     "name": "NocoDB",
     "image": "nocodb/nocodb:latest",
-    "category": "Databases",
+    "category": "Databases & Messaging",
     "description": "Open-source Airtable alternative for building databases",
     "container_name": "nocodb",
     "source": "templates.yaml",
@@ -6686,7 +6694,7 @@
   {
     "name": "InfluxDB",
     "image": "influxdb:latest",
-    "category": "Databases",
+    "category": "Databases & Messaging",
     "description": "Time-series database for metrics and events",
     "container_name": "influxdb",
     "source": "templates.yaml",
@@ -6771,7 +6779,7 @@
   {
     "name": "Frigate",
     "image": "ghcr.io/blakeblackshear/frigate:stable",
-    "category": "Video Surveillance",
+    "category": "Home & IoT",
     "description": "AI-powered NVR for IP cameras with object detection",
     "container_name": "frigate",
     "source": "templates.yaml",
@@ -6861,7 +6869,7 @@
   {
     "name": "Activepieces",
     "image": "activepieces/activepieces:latest",
-    "category": "Automation",
+    "category": "AI & Automation",
     "description": "No-code workflow automation platform",
     "container_name": "activepieces",
     "source": "templates.yaml",
@@ -7020,7 +7028,7 @@
   {
     "name": "Changedetection.io",
     "image": "ghcr.io/dgtlmoon/changedetection.io:latest",
-    "category": "Monitoring",
+    "category": "Monitoring & Management",
     "description": "Monitor websites for changes and get notifications",
     "container_name": "changedetection",
     "source": "templates.yaml",
@@ -7088,7 +7096,7 @@
   {
     "name": "PostHog",
     "image": "posthog/posthog:latest",
-    "category": "Analytics",
+    "category": "Analytics & Downloads",
     "description": "Product analytics, feature flags, and session recording",
     "container_name": "posthog",
     "source": "templates.yaml",
@@ -7221,7 +7229,7 @@
   {
     "name": "Wallabag",
     "image": "wallabag/wallabag:latest",
-    "category": "Documents",
+    "category": "Productivity & Documents",
     "description": "Self-hosted read-it-later and article saving service",
     "container_name": "wallabag",
     "source": "templates.yaml",
@@ -7395,7 +7403,7 @@
   {
     "name": "Mattermost",
     "image": "mattermost/mattermost-team-edition:latest",
-    "category": "Communication",
+    "category": "Communication & Notifications",
     "description": "Self-hosted team collaboration and messaging platform",
     "container_name": "mattermost",
     "source": "templates.yaml",
@@ -7541,7 +7549,7 @@
   {
     "name": "NATS",
     "image": "nats:latest",
-    "category": "Message Broker",
+    "category": "Databases & Messaging",
     "description": "Lightweight high-performance publish/subscribe message broker",
     "container_name": "nats",
     "source": "templates.yaml",
@@ -7602,7 +7610,7 @@
   {
     "name": "Kafka",
     "image": "bitnami/kafka:latest",
-    "category": "Message Broker",
+    "category": "Databases & Messaging",
     "description": "Distributed event streaming platform for high-throughput pipelines",
     "container_name": "kafka",
     "source": "templates.yaml",
@@ -7698,7 +7706,7 @@
   {
     "name": "LM Studio",
     "image": "lmstudio/server:latest",
-    "category": "Local AI",
+    "category": "AI & Automation",
     "description": "Local AI model server exposing an OpenAI-compatible API",
     "container_name": "lm-studio",
     "source": "templates.yaml",
@@ -7759,7 +7767,7 @@
   {
     "name": "vLLM",
     "image": "vllm/vllm-openai:latest",
-    "category": "Local AI",
+    "category": "AI & Automation",
     "description": "High-throughput LLM inference server with OpenAI-compatible API",
     "container_name": "vllm",
     "source": "templates.yaml",
@@ -7823,7 +7831,7 @@
   {
     "name": "Text Generation WebUI",
     "image": "oobabooga/text-generation-webui:latest",
-    "category": "Local AI",
+    "category": "AI & Automation",
     "description": "Web interface for running local large language models (oobabooga)",
     "container_name": "tgwui",
     "source": "templates.yaml",
@@ -7884,7 +7892,7 @@
   {
     "name": "Node.js App",
     "image": "node:latest",
-    "category": "Development",
+    "category": "Developer Tools",
     "description": "Node.js application runtime starter template",
     "container_name": "nodeapp",
     "source": "templates.yaml",
@@ -7948,7 +7956,7 @@
   {
     "name": "FastAPI",
     "image": "tiangolo/uvicorn-gunicorn-fastapi:latest",
-    "category": "Development",
+    "category": "Developer Tools",
     "description": "Python FastAPI application server starter template",
     "container_name": "fastapi",
     "source": "templates.yaml",
@@ -8012,7 +8020,7 @@
   {
     "name": "ASP.NET",
     "image": "mcr.microsoft.com/dotnet/aspnet:latest",
-    "category": "Development",
+    "category": "Developer Tools",
     "description": "ASP.NET Core application runtime starter template",
     "container_name": "aspnet",
     "source": "templates.yaml",
@@ -8073,7 +8081,7 @@
   {
     "name": "Strapi",
     "image": "strapi/strapi:latest",
-    "category": "CMS",
+    "category": "Web & CMS",
     "description": "Headless CMS built on Node.js",
     "container_name": "strapi",
     "source": "templates.yaml",
@@ -8134,7 +8142,7 @@
   {
     "name": "Jenkins",
     "image": "jenkins/jenkins:lts",
-    "category": "CI/CD",
+    "category": "Developer Tools",
     "description": "Automation server for building and deploying CI/CD pipelines",
     "container_name": "jenkins",
     "source": "templates.yaml",
@@ -8198,7 +8206,7 @@
   {
     "name": "Gitea Actions Runner",
     "image": "gitea/act_runner:latest",
-    "category": "CI/CD",
+    "category": "Developer Tools",
     "description": "Self-hosted CI runner for an existing Gitea instance",
     "container_name": "gitea-runner",
     "source": "templates.yaml",
@@ -8266,7 +8274,7 @@
   {
     "name": "Vault",
     "image": "vault:latest",
-    "category": "Security",
+    "category": "Networking & Security",
     "description": "Secrets management and encryption as a service",
     "container_name": "vault",
     "source": "templates.yaml",
@@ -8330,7 +8338,7 @@
   {
     "name": "Keycloak",
     "image": "quay.io/keycloak/keycloak:latest",
-    "category": "Security",
+    "category": "Networking & Security",
     "description": "Identity and access management provider for modern applications",
     "container_name": "keycloak",
     "source": "templates.yaml",

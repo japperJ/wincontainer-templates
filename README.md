@@ -2,7 +2,7 @@
 
 This repository is the public template catalog for WinContainers, a Windows app that runs Linux containers through WSLC/WSL on Windows 10 and 11.
 
-The catalog currently contains **98 templates** across 48 categories, from simple web servers and databases to media, automation, home, and game-server stacks. Many templates expose a web UI on host port 8080, so check the documented access URL and port mappings before starting more than one at a time.
+The catalog currently contains **98 templates** across 16 categories, from simple web servers and databases to media, automation, home, and game-server stacks. Many templates expose a web UI on host port 8080, so check the documented access URL and port mappings before starting more than one at a time.
 
 ## How WinContainers consumes the catalog
 
@@ -43,6 +43,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the full rules and [docs/testing.md](
 - [CONTRIBUTING.md](CONTRIBUTING.md) — duplicate policy, acceptance gate, port policy, security and review rules.
 - [docs/testing.md](docs/testing.md) — step-by-step WinContainers smoke test.
 - [docs/templates.md](docs/templates.md) — generated catalog documentation.
+- [docs/category-mapping.md](docs/category-mapping.md) — 48-to-16 category consolidation table.
 - [Roadmap (issue #29)](https://github.com/japperJ/wincontainer-templates/issues/29)
 
 ## Security note

@@ -1,6 +1,6 @@
 - name: Nginx
   description: High-performance static web server and reverse proxy
-  category: Web
+  category: Web & CMS
   image: nginx:latest
   container_name: nginx-web
   website: https://nginx.org
@@ -9,11 +9,11 @@
       web:
         image: nginx:latest
         ports:
-          - "8080:80"
+          - "18080:80"
 
 - name: Apache HTTP Server
   description: Popular open-source web server
-  category: Web
+  category: Web & CMS
   image: httpd:latest
   container_name: apache-web
   website: https://httpd.apache.org
@@ -22,11 +22,11 @@
       web:
         image: httpd:latest
         ports:
-          - "8080:80"
+          - "18081:80"
 
 - name: Caddy
   description: Automatic HTTPS web server
-  category: Web
+  category: Web & CMS
   image: caddy:latest
   container_name: caddy-web
   website: https://caddyserver.com
@@ -35,13 +35,13 @@
       web:
         image: caddy:latest
         ports:
-          - "8080:80"
+          - "18082:80"
         volumes:
           - ./Caddyfile:/etc/caddy/Caddyfile
 
 - name: PostgreSQL
   description: Advanced open-source relational database
-  category: Databases
+  category: Databases & Messaging
   image: postgres:16
   container_name: postgres
   website: https://postgresql.org
@@ -59,7 +59,7 @@
       pg_data:
 - name: MySQL
   description: Popular open-source relational database
-  category: Databases
+  category: Databases & Messaging
   image: mysql:8
   container_name: mysql
   website: https://mysql.com
@@ -78,7 +78,7 @@
       mysql_data:
 - name: MariaDB
   description: Community-developed MySQL-compatible database
-  category: Databases
+  category: Databases & Messaging
   image: mariadb:lts
   container_name: mariadb
   website: https://mariadb.org
@@ -97,7 +97,7 @@
       mariadb_data:
 - name: Redis
   description: In-memory data structure store, cache, and message broker
-  category: Databases
+  category: Databases & Messaging
   image: redis:latest
   container_name: redis
   website: https://redis.io
@@ -110,7 +110,7 @@
 
 - name: MongoDB
   description: Document-oriented NoSQL database
-  category: Databases
+  category: Databases & Messaging
   image: mongo:7
   container_name: mongo
   website: https://mongodb.com
@@ -129,7 +129,7 @@
       mongo_data:
 - name: Portainer
   description: Lightweight container management UI
-  category: Management
+  category: Monitoring & Management
   image: portainer/portainer-ce:latest
   container_name: portainer
   website: https://portainer.io
@@ -144,7 +144,7 @@
 
 - name: Watchtower
   description: Automatically update running containers
-  category: Management
+  category: Monitoring & Management
   image: containrrr/watchtower:latest
   container_name: watchtower
   website: https://containrrr.dev/watchtower
@@ -157,7 +157,7 @@
 
 - name: Dozzle
   description: Realtime log viewer for containers
-  category: Management
+  category: Monitoring & Management
   image: amir20/dozzle:latest
   container_name: dozzle
   website: https://dozzle.dev
@@ -172,7 +172,7 @@
 
 - name: Home Assistant
   description: Open-source home automation platform
-  category: Home
+  category: Home & IoT
   image: ghcr.io/home-assistant/home-assistant:stable
   container_name: homeassistant
   website: https://home-assistant.io
@@ -187,7 +187,7 @@
 
 - name: n8n
   description: Workflow automation with visual editor
-  category: Automation
+  category: AI & Automation
   image: n8nio/n8n:latest
   container_name: n8n
   website: https://n8n.io
@@ -206,7 +206,7 @@
       n8n_data:
 - name: Node-RED
   description: Low-code programming for event-driven applications
-  category: Automation
+  category: AI & Automation
   image: nodered/node-red:latest
   container_name: nodered
   website: https://nodered.org
@@ -222,7 +222,7 @@
       nodered_data:
 - name: Homer
   description: Simple static homepage for your server
-  category: Dashboard
+  category: Monitoring & Management
   image: b4bz/homer:latest
   container_name: homer
   website: https://github.com/bastienwirtz/homer
@@ -237,7 +237,7 @@
 
 - name: Heimdall
   description: Application dashboard for your homelab
-  category: Dashboard
+  category: Monitoring & Management
   image: linuxserver/heimdall:latest
   container_name: heimdall
   website: https://heimdall.site
@@ -253,7 +253,7 @@
       heimdall_config:
 - name: Jellyfin
   description: Free media server for streaming
-  category: Media
+  category: Media & Photos
   image: jellyfin/jellyfin:latest
   container_name: jellyfin
   website: https://jellyfin.org
@@ -270,7 +270,7 @@
       jellyfin_config:
 - name: Plex
   description: Stream your media collection anywhere
-  category: Media
+  category: Media & Photos
   image: plexinc/pms-docker:latest
   container_name: plex
   website: https://plex.tv
@@ -289,7 +289,7 @@
       plex_config:
 - name: Grafana
   description: Analytics and monitoring dashboards
-  category: Monitoring
+  category: Monitoring & Management
   image: grafana/grafana:latest
   container_name: grafana
   website: https://grafana.com
@@ -305,7 +305,7 @@
       grafana_data:
 - name: Prometheus
   description: Metrics collection and alerting toolkit
-  category: Monitoring
+  category: Monitoring & Management
   image: prom/prometheus:latest
   container_name: prometheus
   website: https://prometheus.io
@@ -320,7 +320,7 @@
 
 - name: Uptime Kuma
   description: Self-hosted uptime monitoring
-  category: Monitoring
+  category: Monitoring & Management
   image: louislam/uptime-kuma:latest
   container_name: uptime-kuma
   website: https://github.com/louislam/uptime-kuma
@@ -336,7 +336,7 @@
       uptime_kuma_data:
 - name: Nextcloud
   description: Self-hosted file sync and share platform
-  category: Productivity
+  category: Productivity & Documents
   image: nextcloud:latest
   container_name: nextcloud
   website: https://nextcloud.com
@@ -375,7 +375,7 @@
       nextcloud_db:
 - name: Vaultwarden
   description: Lightweight Bitwarden-compatible password manager
-  category: Productivity
+  category: Productivity & Documents
   image: vaultwarden/server:latest
   container_name: vaultwarden
   website: https://github.com/dani-garcia/vaultwarden
@@ -393,7 +393,7 @@
       vaultwarden_data:
 - name: Pi-hole
   description: Network-wide ad blocking and DNS sinkhole
-  category: Networking
+  category: Networking & Security
   image: pihole/pihole:latest
   container_name: pihole
   website: https://pi-hole.net
@@ -414,7 +414,7 @@
       pihole_config:
 - name: AdGuard Home
   description: Network-wide ad and tracker blocking DNS server
-  category: Networking
+  category: Networking & Security
   image: adguard/adguardhome:latest
   container_name: adguard
   website: https://adguard.com/adguard-home
@@ -432,7 +432,7 @@
       adguard_data:
 - name: Gitea
   description: Lightweight self-hosted Git service
-  category: Git
+  category: Developer Tools
   image: gitea/gitea:latest
   container_name: gitea
   website: https://about.gitea.com
@@ -451,7 +451,7 @@
       gitea_data:
 - name: WordPress
   description: Open-source CMS and blogging platform
-  category: CMS
+  category: Web & CMS
   image: wordpress:latest
   container_name: wordpress
   website: https://wordpress.org
@@ -482,7 +482,7 @@
       wp_db:
 - name: Ghost
   description: Modern publishing platform for newsletters and content
-  category: CMS
+  category: Web & CMS
   image: ghost:5-alpine
   container_name: ghost
   website: https://ghost.org
@@ -512,7 +512,7 @@
       ghost_db:
 - name: Matomo
   description: Privacy-friendly web analytics platform
-  category: Analytics
+  category: Analytics & Downloads
   image: matomo:latest
   container_name: matomo
   website: https://matomo.org
@@ -545,7 +545,7 @@
       matomo_db:
 - name: Firefly III
   description: Self-hosted personal finance manager
-  category: Finance
+  category: Productivity & Documents
   image: fireflyiii/core:latest
   container_name: firefly
   website: https://firefly-iii.org
@@ -581,7 +581,7 @@
       firefly_upload:
 - name: Code-Server
   description: VS Code in the browser
-  category: Development
+  category: Developer Tools
   image: lscr.io/linuxserver/code-server:latest
   container_name: code-server
   website: https://coder.com
@@ -666,7 +666,7 @@
       prowlarr_config:
 - name: Navidrome
   description: Open-source music server and streamer
-  category: Music
+  category: Media & Photos
   image: deluan/navidrome:latest
   container_name: navidrome
   website: https://navidrome.org
@@ -686,7 +686,7 @@
       navidrome_data:
 - name: PhotoPrism
   description: AI-powered photo management application
-  category: Photo Management
+  category: Media & Photos
   image: photoprism/photoprism:latest
   container_name: photoprism
   website: https://photoprism.app
@@ -720,7 +720,7 @@
       photoprism_db:
 - name: BookStack
   description: Self-hosted wiki and documentation platform
-  category: Wiki
+  category: Notes & Knowledge
   image: lscr.io/linuxserver/bookstack:latest
   container_name: bookstack
   website: https://bookstackapp.com
@@ -776,7 +776,7 @@
       minecraft_data:
 - name: Traefik
   description: Cloud-native reverse proxy and load balancer
-  category: Networking
+  category: Networking & Security
   image: traefik:latest
   container_name: traefik
   website: https://traefik.io
@@ -795,7 +795,7 @@
       traefik_config:
 - name: Netdata
   description: Real-time server monitoring and dashboards
-  category: Monitoring
+  category: Monitoring & Management
   image: netdata/netdata:latest
   container_name: netdata
   website: https://netdata.cloud
@@ -817,7 +817,7 @@
 
 - name: Forgejo
   description: Lightweight self-hosted Git service
-  category: Git
+  category: Developer Tools
   image: codeberg.org/forgejo/forgejo:latest
   container_name: forgejo
   website: https://forgejo.org
@@ -834,7 +834,7 @@
       forgejo_data:
 - name: Syncthing
   description: Continuous peer-to-peer file synchronization
-  category: File Sync
+  category: Files & Backup
   image: syncthing/syncthing:latest
   container_name: syncthing
   website: https://syncthing.net
@@ -851,7 +851,7 @@
       syncthing_data:
 - name: File Browser
   description: Web-based file management interface
-  category: File Management
+  category: Files & Backup
   image: filebrowser/filebrowser:latest
   container_name: filebrowser
   website: https://filebrowser.org
@@ -869,7 +869,7 @@
       filebrowser_database:
 - name: Paperless-ngx
   description: Document management with OCR and full-text search
-  category: Documents
+  category: Productivity & Documents
   image: ghcr.io/paperless-ngx/paperless-ngx:latest
   container_name: paperless
   website: https://docs.paperless-ngx.com
@@ -902,7 +902,7 @@
       paperless_media:
 - name: Stirling-PDF
   description: Self-hosted PDF editing and conversion toolkit
-  category: Documents
+  category: Productivity & Documents
   image: stirlingtools/stirling-pdf:latest
   container_name: stirling-pdf
   website: https://stirlingpdf.com
@@ -918,7 +918,7 @@
       stirling_data:
 - name: Mealie
   description: Self-hosted recipe manager and meal planner
-  category: Recipes
+  category: Productivity & Documents
   image: ghcr.io/mealie-recipes/mealie:latest
   container_name: mealie
   website: https://mealie.io
@@ -937,7 +937,7 @@
       mealie_data:
 - name: Vikunja
   description: Open-source task and project management platform
-  category: Tasks
+  category: Productivity & Documents
   image: vikunja/vikunja:latest
   container_name: vikunja
   website: https://vikunja.io
@@ -955,7 +955,7 @@
       vikunja_data:
 - name: Memos
   description: Fast self-hosted note-taking and knowledge capture
-  category: Notes
+  category: Notes & Knowledge
   image: ghcr.io/usememos/memos:stable
   container_name: memos
   website: https://www.usememos.com
@@ -971,7 +971,7 @@
       memos_data:
 - name: SearXNG
   description: Privacy-respecting metasearch engine
-  category: Search
+  category: Productivity & Documents
   image: searxng/searxng:latest
   container_name: searxng
   website: https://searxng.org
@@ -987,7 +987,7 @@
       searxng_config:
 - name: ntfy
   description: Simple self-hosted push notification service
-  category: Notifications
+  category: Communication & Notifications
   image: binwiederhier/ntfy:latest
   container_name: ntfy
   website: https://ntfy.sh
@@ -1004,7 +1004,7 @@
       ntfy_cache:
 - name: Gotify
   description: Self-hosted real-time push notification server
-  category: Notifications
+  category: Communication & Notifications
   image: gotify/server:latest
   container_name: gotify
   website: https://gotify.net
@@ -1020,7 +1020,7 @@
       gotify_data:
 - name: Audiobookshelf
   description: Self-hosted audiobook and podcast server
-  category: Audio Media
+  category: Media & Photos
   image: ghcr.io/advplyr/audiobookshelf:latest
   container_name: audiobookshelf
   website: https://www.audiobookshelf.org
@@ -1040,7 +1040,7 @@
       audiobookshelf_metadata:
 - name: Calibre-Web
   description: Web-based e-book library manager and reader
-  category: E-books
+  category: Notes & Knowledge
   image: lscr.io/linuxserver/calibre-web:latest
   container_name: calibre-web
   website: https://github.com/janeczsupreme/calibre-web
@@ -1061,7 +1061,7 @@
       calibre_config:
 - name: Jellyseerr
   description: Media request and discovery tool for Jellyfin and Plex
-  category: Media Discovery
+  category: Media Automation
   image: fallenbagel/jellyseerr:latest
   container_name: jellyseerr
   website: https://github.com/Fallenbagel/jellyseerr
@@ -1080,7 +1080,7 @@
       jellyseerr_config:
 - name: qBittorrent
   description: Open-source BitTorrent client with web interface
-  category: Downloads
+  category: Analytics & Downloads
   image: lscr.io/linuxserver/qbittorrent:latest
   container_name: qbittorrent
   website: https://www.qbittorrent.org
@@ -1103,7 +1103,7 @@
       qbittorrent_config:
 - name: SABnzbd
   description: Usenet download client with web interface
-  category: Downloads
+  category: Analytics & Downloads
   image: lscr.io/linuxserver/sabnzbd:latest
   container_name: sabnzbd
   website: https://sabnzbd.org
@@ -1124,7 +1124,7 @@
       sabnzbd_config:
 - name: Homebridge
   description: HomeKit bridge for smart home devices
-  category: Home Automation
+  category: Home & IoT
   image: homebridge/homebridge:latest
   container_name: homebridge
   website: https://homebridge.io
@@ -1140,7 +1140,7 @@
       homebridge_data:
 - name: Eclipse Mosquitto
   description: Lightweight MQTT message broker
-  category: IoT Messaging
+  category: Databases & Messaging
   image: eclipse-mosquitto:2
   container_name: mosquitto
   website: https://mosquitto.org
@@ -1158,7 +1158,7 @@
       mosquitto_data:
 - name: Zigbee2MQTT
   description: Zigbee to MQTT bridge for smart home devices
-  category: IoT
+  category: Home & IoT
   image: koenkk/zigbee2mqtt:latest
   container_name: zigbee2mqtt
   website: https://www.zigbee2mqtt.io
@@ -1185,7 +1185,7 @@
       mosquitto_config:
 - name: MinIO
   description: S3-compatible object storage server
-  category: Object Storage
+  category: Files & Backup
   image: quay.io/minio/minio:latest
   container_name: minio
   website: https://min.io
@@ -1206,7 +1206,7 @@
       minio_data:
 - name: RabbitMQ
   description: Reliable open-source message broker with management UI
-  category: Message Broker
+  category: Databases & Messaging
   image: rabbitmq:4-management
   container_name: rabbitmq
   website: https://www.rabbitmq.com
@@ -1226,7 +1226,7 @@
       rabbitmq_data:
 - name: Open WebUI
   description: Self-hosted web interface for local and remote AI models
-  category: AI Interface
+  category: AI & Automation
   image: ghcr.io/open-webui/open-webui:main
   container_name: open-webui
   website: https://openwebui.com
@@ -1242,7 +1242,7 @@
       open_webui_data:
 - name: Ollama
   description: Local large language model runtime
-  category: Local AI
+  category: AI & Automation
   image: ollama/ollama:latest
   container_name: ollama
   website: https://ollama.com
@@ -1258,7 +1258,7 @@
       ollama_data:
 - name: Headscale
   description: Open-source self-hosted control server for Tailscale clients
-  category: VPN Control Plane
+  category: Remote Access
   image: headscale/headscale:latest
   container_name: headscale
   website: https://headscale.net
@@ -1276,7 +1276,7 @@
       headscale_data:
 - name: Duplicati
   description: Encrypted, incremental backup client with web interface
-  category: Backup
+  category: Files & Backup
   image: lscr.io/linuxserver/duplicati:latest
   container_name: duplicati
   website: https://www.duplicati.com
@@ -1298,7 +1298,7 @@
       duplicati_config:
 - name: Immich
   description: Self-hosted photo and video backup solution
-  category: Photo Management
+  category: Media & Photos
   image: ghcr.io/immich-app/immich-server:release
   container_name: immich
   website: https://immich.app
@@ -1330,7 +1330,7 @@
       immich_photos:
 - name: FreshRSS
   description: Self-hosted RSS feed aggregator and reader
-  category: Feed Reader
+  category: Notes & Knowledge
   image: freshrss/freshrss:latest
   container_name: freshrss
   website: https://freshrss.org
@@ -1351,7 +1351,7 @@
       freshrss_extensions:
 - name: GitLab CE
   description: Complete DevOps platform with Git, CI/CD, and registry
-  category: Development
+  category: Developer Tools
   image: gitlab/gitlab-ce:latest
   container_name: gitlab
   website: https://about.gitlab.com
@@ -1404,7 +1404,7 @@
       rustdesk_data:
 - name: Shlink
   description: Self-hosted URL shortener with REST API
-  category: URL Shorteners
+  category: Web & CMS
   image: shlinkio/shlink:latest
   container_name: shlink
   website: https://shlink.io
@@ -1437,7 +1437,7 @@
       shlink_db:
 - name: Grocy
   description: Household management and grocery tracking
-  category: Home
+  category: Home & IoT
   image: ghcr.io/grocy/grocy:latest
   container_name: grocy
   website: https://grocy.info
@@ -1457,7 +1457,7 @@
       grocy_plugins:
 - name: Umami
   description: Simple, fast, privacy-focused web analytics
-  category: Analytics
+  category: Analytics & Downloads
   image: ghcr.io/umami-software/umami:latest
   container_name: umami
   website: https://umami.is
@@ -1483,7 +1483,7 @@
       umami_db:
 - name: Joplin Server
   description: Note-taking and to-do app with synchronization
-  category: Notes
+  category: Notes & Knowledge
   image: joplin/server:latest
   container_name: joplin
   website: https://joplinapp.org
@@ -1516,7 +1516,7 @@
       joplin_db:
 - name: Outline
   description: Modern knowledge base and wiki for teams
-  category: Wiki
+  category: Notes & Knowledge
   image: outlinewiki/outline:latest
   container_name: outline
   website: https://getoutline.com
@@ -1550,7 +1550,7 @@
       outline_db:
 - name: Lidarr
   description: Music collection manager and download automator
-  category: Music
+  category: Media & Photos
   image: lscr.io/linuxserver/lidarr:latest
   container_name: lidarr
   website: https://lidarr.audio
@@ -1572,7 +1572,7 @@
       lidarr_config:
 - name: Bazarr
   description: Subtitle management and download tool for Sonarr and Radarr
-  category: Media
+  category: Media & Photos
   image: lscr.io/linuxserver/bazarr:latest
   container_name: bazarr
   website: https://bazarr.media
@@ -1594,7 +1594,7 @@
       bazarr_config:
 - name: Jackett
   description: Torrent indexer proxy and search aggregator
-  category: Downloads
+  category: Analytics & Downloads
   image: lscr.io/linuxserver/jackett:latest
   container_name: jackett
   website: https://github.com/Jackett/Jackett
@@ -1615,7 +1615,7 @@
       jackett_config:
 - name: NocoDB
   description: Open-source Airtable alternative for building databases
-  category: Databases
+  category: Databases & Messaging
   image: nocodb/nocodb:latest
   container_name: nocodb
   website: https://nocodb.com
@@ -1631,7 +1631,7 @@
       nocodb_data:
 - name: InfluxDB
   description: Time-series database for metrics and events
-  category: Databases
+  category: Databases & Messaging
   image: influxdb:latest
   container_name: influxdb
   website: https://influxdata.com
@@ -1651,7 +1651,7 @@
       influxdb_data:
 - name: Frigate
   description: AI-powered NVR for IP cameras with object detection
-  category: Video Surveillance
+  category: Home & IoT
   image: ghcr.io/blakeblackshear/frigate:stable
   container_name: frigate
   website: https://frigate.video
@@ -1675,7 +1675,7 @@
       frigate_media:
 - name: Activepieces
   description: No-code workflow automation platform
-  category: Automation
+  category: AI & Automation
   image: activepieces/activepieces:latest
   container_name: activepieces
   website: https://activepieces.com
@@ -1708,7 +1708,7 @@
       activepieces_db:
 - name: Changedetection.io
   description: Monitor websites for changes and get notifications
-  category: Monitoring
+  category: Monitoring & Management
   image: ghcr.io/dgtlmoon/changedetection.io:latest
   container_name: changedetection
   website: https://changedetection.io
@@ -1727,7 +1727,7 @@
       changedetection_data:
 - name: PostHog
   description: Product analytics, feature flags, and session recording
-  category: Analytics
+  category: Analytics & Downloads
   image: posthog/posthog:latest
   container_name: posthog
   website: https://posthog.com
@@ -1760,7 +1760,7 @@
       posthog_db:
 - name: Wallabag
   description: Self-hosted read-it-later and article saving service
-  category: Documents
+  category: Productivity & Documents
   image: wallabag/wallabag:latest
   container_name: wallabag
   website: https://wallabag.org
@@ -1796,7 +1796,7 @@
       wallabag_db:
 - name: Mattermost
   description: Self-hosted team collaboration and messaging platform
-  category: Communication
+  category: Communication & Notifications
   image: mattermost/mattermost-team-edition:latest
   container_name: mattermost
   website: https://mattermost.com
@@ -1832,7 +1832,7 @@
       mattermost_plugins:
 - name: NATS
   description: Lightweight high-performance publish/subscribe message broker
-  category: Message Broker
+  category: Databases & Messaging
   image: nats:latest
   container_name: nats
   website: https://nats.io
@@ -1845,7 +1845,7 @@
 
 - name: Kafka
   description: Distributed event streaming platform for high-throughput pipelines
-  category: Message Broker
+  category: Databases & Messaging
   image: bitnami/kafka:latest
   container_name: kafka
   website: https://kafka.apache.org
@@ -1867,7 +1867,7 @@
 
 - name: LM Studio
   description: Local AI model server exposing an OpenAI-compatible API
-  category: Local AI
+  category: AI & Automation
   image: lmstudio/server:latest
   container_name: lm-studio
   website: https://lmstudio.ai
@@ -1880,7 +1880,7 @@
 
 - name: vLLM
   description: High-throughput LLM inference server with OpenAI-compatible API
-  category: Local AI
+  category: AI & Automation
   image: vllm/vllm-openai:latest
   container_name: vllm
   website: https://docs.vllm.ai
@@ -1893,7 +1893,7 @@
 
 - name: Text Generation WebUI
   description: Web interface for running local large language models (oobabooga)
-  category: Local AI
+  category: AI & Automation
   image: oobabooga/text-generation-webui:latest
   container_name: tgwui
   website: https://github.com/oobabooga/text-generation-webui
@@ -1906,7 +1906,7 @@
 
 - name: Node.js App
   description: Node.js application runtime starter template
-  category: Development
+  category: Developer Tools
   image: node:latest
   container_name: nodeapp
   website: https://nodejs.org
@@ -1919,7 +1919,7 @@
 
 - name: FastAPI
   description: Python FastAPI application server starter template
-  category: Development
+  category: Developer Tools
   image: tiangolo/uvicorn-gunicorn-fastapi:latest
   container_name: fastapi
   website: https://fastapi.tiangolo.com
@@ -1932,7 +1932,7 @@
 
 - name: ASP.NET
   description: ASP.NET Core application runtime starter template
-  category: Development
+  category: Developer Tools
   image: mcr.microsoft.com/dotnet/aspnet:latest
   container_name: aspnet
   website: https://dotnet.microsoft.com/apps/aspnet
@@ -1945,7 +1945,7 @@
 
 - name: Strapi
   description: Headless CMS built on Node.js
-  category: CMS
+  category: Web & CMS
   image: strapi/strapi:latest
   container_name: strapi
   website: https://strapi.io
@@ -1958,7 +1958,7 @@
 
 - name: Jenkins
   description: Automation server for building and deploying CI/CD pipelines
-  category: CI/CD
+  category: Developer Tools
   image: jenkins/jenkins:lts
   container_name: jenkins
   website: https://www.jenkins.io
@@ -1971,7 +1971,7 @@
 
 - name: Gitea Actions Runner
   description: Self-hosted CI runner for an existing Gitea instance
-  category: CI/CD
+  category: Developer Tools
   image: gitea/act_runner:latest
   container_name: gitea-runner
   website: https://about.gitea.com
@@ -1990,7 +1990,7 @@
 
 - name: Vault
   description: Secrets management and encryption as a service
-  category: Security
+  category: Networking & Security
   image: vault:latest
   container_name: vault
   website: https://www.vaultproject.io
@@ -2003,7 +2003,7 @@
 
 - name: Keycloak
   description: Identity and access management provider for modern applications
-  category: Security
+  category: Networking & Security
   image: quay.io/keycloak/keycloak:latest
   container_name: keycloak
   website: https://www.keycloak.org

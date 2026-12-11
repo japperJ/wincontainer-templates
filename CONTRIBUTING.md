@@ -56,11 +56,12 @@ Required checklist:
 
 See [docs/testing.md](docs/testing.md) for the full procedure. Reviewers **must request changes** when evidence is missing or does not cover the documented access.
 
-## Port policy
+## Host-port policy
 
-- **Game servers keep the upstream default ports** (for example 25565 for Minecraft Java, 19132/udp for Bedrock) so clients can join without extra configuration.
-- **Web UIs should avoid new collisions.** Host port 8080 is already shared by many templates; prefer an unused host port when the app allows it.
+- **Game servers keep the upstream-native default ports** (for example 25565 for Minecraft Java, 19132/udp for Bedrock) so clients can join without extra configuration.
+- **New web UIs must avoid new collisions.** Assign an unused host port in the **18xxx block** (for example `18080:80`) unless upstream requires a fixed port, and explain the exception in the PR.
 - **Document every mapping** (host port, container port, protocol) in the metadata `access.ports` and `access.urls` fields. If a port is not HTTP, say so.
+- **Existing templates are remapped only in approved batches.** A batch updates the Compose mapping, `templates.notes.yaml`, generated metadata/docs, the port baseline, and runtime evidence together; do not change a host port ad hoc.
 
 ## Metadata and docs
 
@@ -90,7 +91,7 @@ Commit the regenerated `templates.metadata.yaml` and `docs/templates.md` in the 
 
 ## Entry style
 
-- Prefer an existing `category`; category changes are tracked in issue #10.
+- Use one of the 16 catalog categories; see [docs/category-mapping.md](docs/category-mapping.md) for the consolidation rationale.
 - `container_name` must be unique, lowercase, and descriptive.
 - Use **named volumes** for persistent data.
 - `restart: unless-stopped` is recommended when the app is expected to keep running.

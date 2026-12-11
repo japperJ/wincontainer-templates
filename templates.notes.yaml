@@ -1,15 +1,18 @@
 {
   "Nginx": [
-    "First run serves the image default site at http://localhost:8080; no host content is mounted.",
-    "No login or credential is configured; application-specific access control is unknown."
+    "First run serves the image default site at http://localhost:18080; no host content is mounted.",
+    "No login or credential is configured; application-specific access control is unknown.",
+    "Breaking change: host port 8080 moved to 18080 so Nginx no longer collides with the other web-server templates; update bookmarks and reverse-proxy targets."
   ],
   "Apache HTTP Server": [
-    "First run serves the image default site at http://localhost:8080; no host content is mounted.",
-    "No login or credential is configured; application-specific access control is unknown."
+    "First run serves the image default site at http://localhost:18081; no host content is mounted.",
+    "No login or credential is configured; application-specific access control is unknown.",
+    "Breaking change: host port 8080 moved to 18081 so Apache no longer collides with the other web-server templates; update bookmarks and reverse-proxy targets."
   ],
   "Caddy": [
     "Create ./Caddyfile before starting; the host file is mounted at /etc/caddy/Caddyfile.",
-    "Host port 8080 is shared by several templates; change the mapping if it is occupied. HTTPS and certificates are unknown until the Caddyfile is supplied."
+    "Host port 18082 is reserved for Caddy; change the mapping if it is occupied. HTTPS and certificates are unknown until the Caddyfile is supplied.",
+    "Breaking change: host port 8080 moved to 18082 so Caddy no longer collides with the other web-server templates; update bookmarks and reverse-proxy targets."
   ],
   "PostgreSQL": [
     "The container initializes a PostgreSQL cluster in the pg_data volume on first run.",

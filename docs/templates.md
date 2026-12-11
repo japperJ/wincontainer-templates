@@ -8,69 +8,39 @@ Unknown values are explicit. `partially_verified` means the record was derived f
 
 Credentials shown here are local/demo values from the template. Change them before exposing a container beyond a trusted development machine.
 
-## AI Interface
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
-| Open WebUI | `ghcr.io/open-webui/open-webui:main` | http://localhost:3000 | partially_verified |
-
-## Analytics
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
-| Matomo | `matomo:latest` | http://localhost:8080 | partially_verified |
-| Umami | `ghcr.io/umami-software/umami:latest` | http://localhost:3000 | partially_verified |
-| PostHog | `posthog/posthog:latest` | http://localhost:8000 | partially_verified |
-
-## Audio Media
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
-| Audiobookshelf | `ghcr.io/advplyr/audiobookshelf:latest` | http://localhost:8080 | partially_verified |
-
-## Automation
+## AI & Automation
 
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
 | n8n | `n8nio/n8n:latest` | http://localhost:5678 | partially_verified |
 | Node-RED | `nodered/node-red:latest` | http://localhost:1880 | partially_verified |
+| Open WebUI | `ghcr.io/open-webui/open-webui:main` | http://localhost:3000 | partially_verified |
+| Ollama | `ollama/ollama:latest` | 11434->11434/tcp | partially_verified |
 | Activepieces | `activepieces/activepieces:latest` | http://localhost:8080 | partially_verified |
+| LM Studio | `lmstudio/server:latest` | 1234->1234/tcp | partially_verified |
+| vLLM | `vllm/vllm-openai:latest` | http://localhost:8000 | partially_verified |
+| Text Generation WebUI | `oobabooga/text-generation-webui:latest` | 7860->7860/tcp | partially_verified |
 
-## Backup
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
-| Duplicati | `lscr.io/linuxserver/duplicati:latest` | http://localhost:8200 | partially_verified |
-
-## CI/CD
+## Analytics & Downloads
 
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
-| Jenkins | `jenkins/jenkins:lts` | http://localhost:8082 | partially_verified |
-| Gitea Actions Runner | `gitea/act_runner:latest` | unknown | partially_verified |
+| Matomo | `matomo:latest` | http://localhost:8080 | partially_verified |
+| qBittorrent | `lscr.io/linuxserver/qbittorrent:latest` | http://localhost:8080 | partially_verified |
+| SABnzbd | `lscr.io/linuxserver/sabnzbd:latest` | http://localhost:8080 | partially_verified |
+| Umami | `ghcr.io/umami-software/umami:latest` | http://localhost:3000 | partially_verified |
+| Jackett | `lscr.io/linuxserver/jackett:latest` | 9117->9117/tcp | partially_verified |
+| PostHog | `posthog/posthog:latest` | http://localhost:8000 | partially_verified |
 
-## CMS
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
-| WordPress | `wordpress:latest` | http://localhost:8080 | partially_verified |
-| Ghost | `ghost:5-alpine` | http://localhost:2368 | partially_verified |
-| Strapi | `strapi/strapi:latest` | 1337->1337/tcp | partially_verified |
-
-## Communication
+## Communication & Notifications
 
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
+| ntfy | `binwiederhier/ntfy:latest` | http://localhost:8080 | partially_verified |
+| Gotify | `gotify/server:latest` | http://localhost:8080 | partially_verified |
 | Mattermost | `mattermost/mattermost-team-edition:latest` | 8065->8065/tcp | partially_verified |
 
-## Dashboard
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
-| Homer | `b4bz/homer:latest` | http://localhost:8082 | partially_verified |
-| Heimdall | `linuxserver/heimdall:latest` | http://localhost:8083 | partially_verified |
-
-## Databases
+## Databases & Messaging
 
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
@@ -79,64 +49,35 @@ Credentials shown here are local/demo values from the template. Change them befo
 | MariaDB | `mariadb:lts` | 3307->3306/tcp | partially_verified |
 | Redis | `redis:latest` | 6379->6379/tcp | partially_verified |
 | MongoDB | `mongo:7` | 27017->27017/tcp | partially_verified |
+| Eclipse Mosquitto | `eclipse-mosquitto:2` | 1883->1883/tcp | partially_verified |
+| RabbitMQ | `rabbitmq:4-management` | 5672->5672/tcp, 15672->15672/tcp | partially_verified |
 | NocoDB | `nocodb/nocodb:latest` | http://localhost:8080 | partially_verified |
 | InfluxDB | `influxdb:latest` | http://localhost:8086 | partially_verified |
+| NATS | `nats:latest` | 4222->4222/tcp | partially_verified |
+| Kafka | `bitnami/kafka:latest` | 9092->9092/tcp | partially_verified |
 
-## Development
+## Developer Tools
 
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
+| Gitea | `gitea/gitea:latest` | http://localhost:3000 | partially_verified |
 | Code-Server | `lscr.io/linuxserver/code-server:latest` | http://localhost:8443 | partially_verified |
+| Forgejo | `codeberg.org/forgejo/forgejo:latest` | http://localhost:3000 | partially_verified |
 | GitLab CE | `gitlab/gitlab-ce:latest` | http://localhost:8080, http://localhost:8443 | partially_verified |
 | Node.js App | `node:latest` | http://localhost:8080 | partially_verified |
 | FastAPI | `tiangolo/uvicorn-gunicorn-fastapi:latest` | http://localhost:8000 | partially_verified |
 | ASP.NET | `mcr.microsoft.com/dotnet/aspnet:latest` | 5000->5000/tcp | partially_verified |
+| Jenkins | `jenkins/jenkins:lts` | http://localhost:8082 | partially_verified |
+| Gitea Actions Runner | `gitea/act_runner:latest` | unknown | partially_verified |
 
-## Documents
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
-| Paperless-ngx | `ghcr.io/paperless-ngx/paperless-ngx:latest` | http://localhost:8000 | partially_verified |
-| Stirling-PDF | `stirlingtools/stirling-pdf:latest` | http://localhost:8080 | partially_verified |
-| Wallabag | `wallabag/wallabag:latest` | http://localhost:8080 | partially_verified |
-
-## Downloads
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
-| qBittorrent | `lscr.io/linuxserver/qbittorrent:latest` | http://localhost:8080 | partially_verified |
-| SABnzbd | `lscr.io/linuxserver/sabnzbd:latest` | http://localhost:8080 | partially_verified |
-| Jackett | `lscr.io/linuxserver/jackett:latest` | 9117->9117/tcp | partially_verified |
-
-## E-books
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
-| Calibre-Web | `lscr.io/linuxserver/calibre-web:latest` | http://localhost:8083 | partially_verified |
-
-## Feed Reader
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
-| FreshRSS | `freshrss/freshrss:latest` | http://localhost:8080 | partially_verified |
-
-## File Management
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
-| File Browser | `filebrowser/filebrowser:latest` | http://localhost:8080 | partially_verified |
-
-## File Sync
+## Files & Backup
 
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
 | Syncthing | `syncthing/syncthing:latest` | 8384->8384/tcp, 22000->22000/tcp | partially_verified |
-
-## Finance
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
-| Firefly III | `fireflyiii/core:latest` | http://localhost:8080 | partially_verified |
+| File Browser | `filebrowser/filebrowser:latest` | http://localhost:8080 | partially_verified |
+| MinIO | `quay.io/minio/minio:latest` | http://localhost:9000 | partially_verified |
+| Duplicati | `lscr.io/linuxserver/duplicati:latest` | http://localhost:8200 | partially_verified |
 
 ## Games
 
@@ -144,61 +85,27 @@ Credentials shown here are local/demo values from the template. Change them befo
 | --- | --- | --- | --- |
 | Minecraft Server | `itzg/minecraft-server:latest` | 25565->25565/tcp | partially_verified |
 
-## Git
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
-| Gitea | `gitea/gitea:latest` | http://localhost:3000 | partially_verified |
-| Forgejo | `codeberg.org/forgejo/forgejo:latest` | http://localhost:3000 | partially_verified |
-
-## Home
+## Home & IoT
 
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
 | Home Assistant | `ghcr.io/home-assistant/home-assistant:stable` | http://localhost:8123 | partially_verified |
-| Grocy | `ghcr.io/grocy/grocy:latest` | http://localhost:9283 | partially_verified |
-
-## Home Automation
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
 | Homebridge | `homebridge/homebridge:latest` | http://localhost:8581 | partially_verified |
-
-## IoT
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
 | Zigbee2MQTT | `koenkk/zigbee2mqtt:latest` | http://localhost:8080 | unknown |
+| Grocy | `ghcr.io/grocy/grocy:latest` | http://localhost:9283 | partially_verified |
+| Frigate | `ghcr.io/blakeblackshear/frigate:stable` | 5000->5000/tcp, 1935->1935/tcp | partially_verified |
 
-## IoT Messaging
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
-| Eclipse Mosquitto | `eclipse-mosquitto:2` | 1883->1883/tcp | partially_verified |
-
-## Local AI
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
-| Ollama | `ollama/ollama:latest` | 11434->11434/tcp | partially_verified |
-| LM Studio | `lmstudio/server:latest` | 1234->1234/tcp | partially_verified |
-| vLLM | `vllm/vllm-openai:latest` | http://localhost:8000 | partially_verified |
-| Text Generation WebUI | `oobabooga/text-generation-webui:latest` | 7860->7860/tcp | partially_verified |
-
-## Management
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
-| Portainer | `portainer/portainer-ce:latest` | http://localhost:9000 | partially_verified |
-| Watchtower | `containrrr/watchtower:latest` | unknown | partially_verified |
-| Dozzle | `amir20/dozzle:latest` | http://localhost:8081 | partially_verified |
-
-## Media
+## Media & Photos
 
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
 | Jellyfin | `jellyfin/jellyfin:latest` | http://localhost:8096 | partially_verified |
 | Plex | `plexinc/pms-docker:latest` | http://localhost:32400 | partially_verified |
+| Navidrome | `deluan/navidrome:latest` | http://localhost:4533 | partially_verified |
+| PhotoPrism | `photoprism/photoprism:latest` | http://localhost:2342 | verified |
+| Audiobookshelf | `ghcr.io/advplyr/audiobookshelf:latest` | http://localhost:8080 | partially_verified |
+| Immich | `ghcr.io/immich-app/immich-server:release` | 2283->2283/tcp | partially_verified |
+| Lidarr | `lscr.io/linuxserver/lidarr:latest` | 8686->8686/tcp | partially_verified |
 | Bazarr | `lscr.io/linuxserver/bazarr:latest` | 6767->6767/tcp | partially_verified |
 
 ## Media Automation
@@ -208,143 +115,76 @@ Credentials shown here are local/demo values from the template. Change them befo
 | Sonarr | `lscr.io/linuxserver/sonarr:latest` | http://localhost:8989 | partially_verified |
 | Radarr | `lscr.io/linuxserver/radarr:latest` | 7878->7878/tcp | partially_verified |
 | Prowlarr | `lscr.io/linuxserver/prowlarr:latest` | http://localhost:9696 | partially_verified |
-
-## Media Discovery
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
 | Jellyseerr | `fallenbagel/jellyseerr:latest` | http://localhost:5055 | partially_verified |
 
-## Message Broker
+## Monitoring & Management
 
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
-| RabbitMQ | `rabbitmq:4-management` | 5672->5672/tcp, 15672->15672/tcp | partially_verified |
-| NATS | `nats:latest` | 4222->4222/tcp | partially_verified |
-| Kafka | `bitnami/kafka:latest` | 9092->9092/tcp | partially_verified |
-
-## Monitoring
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
+| Portainer | `portainer/portainer-ce:latest` | http://localhost:9000 | partially_verified |
+| Watchtower | `containrrr/watchtower:latest` | unknown | partially_verified |
+| Dozzle | `amir20/dozzle:latest` | http://localhost:8081 | partially_verified |
+| Homer | `b4bz/homer:latest` | http://localhost:8082 | partially_verified |
+| Heimdall | `linuxserver/heimdall:latest` | http://localhost:8083 | partially_verified |
 | Grafana | `grafana/grafana:latest` | http://localhost:3000 | partially_verified |
 | Prometheus | `prom/prometheus:latest` | http://localhost:9090 | partially_verified |
 | Uptime Kuma | `louislam/uptime-kuma:latest` | http://localhost:3001 | partially_verified |
 | Netdata | `netdata/netdata:latest` | http://localhost:19999 | partially_verified |
 | Changedetection.io | `ghcr.io/dgtlmoon/changedetection.io:latest` | 5000->5000/tcp | partially_verified |
 
-## Music
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
-| Navidrome | `deluan/navidrome:latest` | http://localhost:4533 | partially_verified |
-| Lidarr | `lscr.io/linuxserver/lidarr:latest` | 8686->8686/tcp | partially_verified |
-
-## Networking
+## Networking & Security
 
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
 | Pi-hole | `pihole/pihole:latest` | http://localhost:8085 | partially_verified |
 | AdGuard Home | `adguard/adguardhome:latest` | http://localhost:8086 | partially_verified |
 | Traefik | `traefik:latest` | http://localhost:443, http://localhost:80, http://localhost:8080 | partially_verified |
+| Vault | `vault:latest` | http://localhost:8200 | partially_verified |
+| Keycloak | `quay.io/keycloak/keycloak:latest` | http://localhost:8083 | partially_verified |
 
-## Notes
+## Notes & Knowledge
 
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
+| BookStack | `lscr.io/linuxserver/bookstack:latest` | http://localhost:6875 | partially_verified |
 | Memos | `ghcr.io/usememos/memos:stable` | http://localhost:5230 | partially_verified |
+| Calibre-Web | `lscr.io/linuxserver/calibre-web:latest` | http://localhost:8083 | partially_verified |
+| FreshRSS | `freshrss/freshrss:latest` | http://localhost:8080 | partially_verified |
 | Joplin Server | `joplin/server:latest` | 22300->22300/tcp | partially_verified |
+| Outline | `outlinewiki/outline:latest` | http://localhost:3000 | partially_verified |
 
-## Notifications
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
-| ntfy | `binwiederhier/ntfy:latest` | http://localhost:8080 | partially_verified |
-| Gotify | `gotify/server:latest` | http://localhost:8080 | partially_verified |
-
-## Object Storage
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
-| MinIO | `quay.io/minio/minio:latest` | http://localhost:9000 | partially_verified |
-
-## Photo Management
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
-| PhotoPrism | `photoprism/photoprism:latest` | http://localhost:2342 | verified |
-| Immich | `ghcr.io/immich-app/immich-server:release` | 2283->2283/tcp | partially_verified |
-
-## Productivity
+## Productivity & Documents
 
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
 | Nextcloud | `nextcloud:latest` | http://localhost:8080 | verified |
 | Vaultwarden | `vaultwarden/server:latest` | http://localhost:8084 | partially_verified |
-
-## Recipes
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
+| Firefly III | `fireflyiii/core:latest` | http://localhost:8080 | partially_verified |
+| Paperless-ngx | `ghcr.io/paperless-ngx/paperless-ngx:latest` | http://localhost:8000 | partially_verified |
+| Stirling-PDF | `stirlingtools/stirling-pdf:latest` | http://localhost:8080 | partially_verified |
 | Mealie | `ghcr.io/mealie-recipes/mealie:latest` | http://localhost:9000 | partially_verified |
+| Vikunja | `vikunja/vikunja:latest` | http://localhost:3456 | partially_verified |
+| SearXNG | `searxng/searxng:latest` | http://localhost:8080 | partially_verified |
+| Wallabag | `wallabag/wallabag:latest` | http://localhost:8080 | partially_verified |
 
 ## Remote Access
 
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
+| Headscale | `headscale/headscale:latest` | http://localhost:8080 | verified |
 | RustDesk Server | `rustdesk/rustdesk-server:latest` | 21115->21115/tcp, 21116->21116/tcp, 21116->21116/udp, 21118->21118/tcp, 21117->21117/tcp, 21119->21119/tcp | partially_verified |
 
-## Search
+## Web & CMS
 
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
-| SearXNG | `searxng/searxng:latest` | http://localhost:8080 | partially_verified |
-
-## Security
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
-| Vault | `vault:latest` | http://localhost:8200 | partially_verified |
-| Keycloak | `quay.io/keycloak/keycloak:latest` | http://localhost:8083 | partially_verified |
-
-## Tasks
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
-| Vikunja | `vikunja/vikunja:latest` | http://localhost:3456 | partially_verified |
-
-## URL Shorteners
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
+| Nginx | `nginx:latest` | http://localhost:18080 | verified |
+| Apache HTTP Server | `httpd:latest` | http://localhost:18081 | partially_verified |
+| Caddy | `caddy:latest` | http://localhost:18082 | partially_verified |
+| WordPress | `wordpress:latest` | http://localhost:8080 | partially_verified |
+| Ghost | `ghost:5-alpine` | http://localhost:2368 | partially_verified |
 | Shlink | `shlinkio/shlink:latest` | http://localhost:8080 | partially_verified |
-
-## VPN Control Plane
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
-| Headscale | `headscale/headscale:latest` | http://localhost:8080 | verified |
-
-## Video Surveillance
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
-| Frigate | `ghcr.io/blakeblackshear/frigate:stable` | 5000->5000/tcp, 1935->1935/tcp | partially_verified |
-
-## Web
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
-| Nginx | `nginx:latest` | http://localhost:8080 | partially_verified |
-| Apache HTTP Server | `httpd:latest` | http://localhost:8080 | partially_verified |
-| Caddy | `caddy:latest` | http://localhost:8080 | partially_verified |
-
-## Wiki
-
-| Template | Image | Access | Verification |
-| --- | --- | --- | --- |
-| BookStack | `lscr.io/linuxserver/bookstack:latest` | http://localhost:6875 | partially_verified |
-| Outline | `outlinewiki/outline:latest` | http://localhost:3000 | partially_verified |
+| Strapi | `strapi/strapi:latest` | 1337->1337/tcp | partially_verified |
 
 ## Per-template notes
 
@@ -358,16 +198,17 @@ High-performance static web server and reverse proxy
 - Platform: `linux/amd64`
 - Container name: `nginx-web`
 - Documentation: https://nginx.org
-- Verification: `partially_verified`; runtime test: `not_run`
-- Ports: 8080->80/tcp
+- Verification: `verified`; runtime test: `passed (app_version=WinContainers in-app session (Wincontainer MCP), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/nginx-port-remap.md)`
+- Ports: 18080->80/tcp
 - Connect: none
 - Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: unknown
 - Setup notes:
-  - First run serves the image default site at http://localhost:8080; no host content is mounted.
+  - First run serves the image default site at http://localhost:18080; no host content is mounted.
   - No login or credential is configured; application-specific access control is unknown.
+  - Breaking change: host port 8080 moved to 18080 so Nginx no longer collides with the other web-server templates; update bookmarks and reverse-proxy targets.
 
 ### Apache HTTP Server
 
@@ -378,15 +219,16 @@ Popular open-source web server
 - Container name: `apache-web`
 - Documentation: https://httpd.apache.org
 - Verification: `partially_verified`; runtime test: `not_run`
-- Ports: 8080->80/tcp
+- Ports: 18081->80/tcp
 - Connect: none
 - Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: unknown
 - Setup notes:
-  - First run serves the image default site at http://localhost:8080; no host content is mounted.
+  - First run serves the image default site at http://localhost:18081; no host content is mounted.
   - No login or credential is configured; application-specific access control is unknown.
+  - Breaking change: host port 8080 moved to 18081 so Apache no longer collides with the other web-server templates; update bookmarks and reverse-proxy targets.
 
 ### Caddy
 
@@ -397,7 +239,7 @@ Automatic HTTPS web server
 - Container name: `caddy-web`
 - Documentation: https://caddyserver.com
 - Verification: `partially_verified`; runtime test: `not_run`
-- Ports: 8080->80/tcp
+- Ports: 18082->80/tcp
 - Connect: none
 - Requirements: none
 - Environment: unknown
@@ -405,7 +247,8 @@ Automatic HTTPS web server
 - Volumes: `./Caddyfile->/etc/caddy/Caddyfile`
 - Setup notes:
   - Create ./Caddyfile before starting; the host file is mounted at /etc/caddy/Caddyfile.
-  - Host port 8080 is shared by several templates; change the mapping if it is occupied. HTTPS and certificates are unknown until the Caddyfile is supplied.
+  - Host port 18082 is reserved for Caddy; change the mapping if it is occupied. HTTPS and certificates are unknown until the Caddyfile is supplied.
+  - Breaking change: host port 8080 moved to 18082 so Caddy no longer collides with the other web-server templates; update bookmarks and reverse-proxy targets.
 
 ### PostgreSQL
 

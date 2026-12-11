@@ -29,9 +29,7 @@
   ],
   "8080": [
     "Activepieces",
-    "Apache HTTP Server",
     "Audiobookshelf",
-    "Caddy",
     "File Browser",
     "Firefly III",
     "FreshRSS",
@@ -40,7 +38,6 @@
     "Headscale",
     "Matomo",
     "Nextcloud",
-    "Nginx",
     "NocoDB",
     "Node.js App",
     "SABnzbd",
