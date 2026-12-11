@@ -47,7 +47,7 @@ def parse_templates(text: str) -> list[dict]:
     records = []
     for block in re.split(r"(?m)^- name: ", text)[1:]:
         lines = block.splitlines()
-        name = lines[0].strip()
+        name = scalar(lines[0].strip())
         record = {"name": name}
         compose_at = next(i for i, line in enumerate(lines) if line == "  compose: |")
         for line in lines[:compose_at]:

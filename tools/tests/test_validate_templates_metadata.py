@@ -116,6 +116,22 @@ class ValidateTests(unittest.TestCase):
         entry = validator.metadata_for(template("Alpha"), notes)
         self.assertEqual(entry["setup_notes"][0], "a note")
 
+    def test_quoted_template_name_is_unquoted(self):
+        text = (
+            '- name: "ARK: Survival Evolved"\n'
+            "  description: Dedicated ARK server\n"
+            "  category: Games\n"
+            "  image: hermsi/ark-server:latest\n"
+            "  container_name: ark\n"
+            "  website: https://example.com\n"
+            "  compose: |\n"
+            "    services:\n"
+            "      ark:\n"
+            "        image: hermsi/ark-server:latest\n"
+        )
+        parsed = validator.parse_templates(text)
+        self.assertEqual(parsed[0]["name"], "ARK: Survival Evolved")
+
     def test_schema_count_pin_mismatch_is_reported(self):
         pinned = json.loads(json.dumps(SCHEMA))
         pinned["minItems"] = 1

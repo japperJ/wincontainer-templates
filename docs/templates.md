@@ -2,7 +2,7 @@
 
 Generated from `templates.metadata.yaml` by `tools/validate_templates_metadata.py`.
 
-Catalog entries: **135**
+Catalog entries: **137**
 
 Unknown values are explicit. `partially_verified` means the record was derived from the catalog and checked for structural consistency, but the container was not started in a runtime.
 
@@ -103,6 +103,8 @@ Credentials shown here are local/demo values from the template. Change them befo
 | Counter-Strike 2 | `joedwards32/cs2:latest` | 27015->27015/tcp, 27015->27015/udp, 27020->27020/udp | partially_verified |
 | 7 Days to Die | `vinanrra/7dtd-server:latest` | 26900->26900/tcp, 26900->26900/udp, 26901->26901/udp, 26902->26902/udp, 26903->26903/udp | verified |
 | Project Zomboid | `zicstardust/project-zomboid-dedicated-server:latest` | 16261->16261/udp, 16262->16262/udp | verified |
+| ARK: Survival Evolved | `hermsi/ark-server:latest` | 7777->7777/udp, 7778->7778/udp, 27015->27015/udp | verified |
+| Rust | `didstopia/rust-server:latest` | 28015->28015/udp, 28016->28016/tcp | verified |
 
 ## Home & IoT
 
@@ -3070,3 +3072,54 @@ Visual low-code builder for LLM agents, chatflows, and assistants
   - flowise.DATABASE_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
   - flowise-db.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
   - flowise-db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+
+### ARK: Survival Evolved
+
+Dedicated ARK Survival Evolved server installed and managed with arkmanager
+
+- Image: `hermsi/ark-server:latest`
+- Platform: `linux/amd64`
+- Container name: `ark`
+- Documentation: https://github.com/Hermsi1337/docker-ark-server
+- Verification: `verified`; runtime test: `passed (app_version=ARK: Survival Evolved v361.7 (Steam build 21241282), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/ark.md)`
+- Ports: 7777->7777/udp, 7778->7778/udp, 27015->27015/udp
+- Connect: localhost:7777 (udp, 7777), localhost:7778 (udp, 7778), localhost:27015 (udp, 27015)
+- Requirements: none
+- Environment: `SESSION_NAME=WinContainers` (ark), `SERVER_PASSWORD=change-me` (ark), `ADMIN_PASSWORD=change-me-admin` (ark), `MAX_PLAYERS=8` (ark)
+- Credentials: `SERVER_PASSWORD=change-me` (configured; insecure demo default), `ADMIN_PASSWORD=change-me-admin` (configured; insecure demo default)
+- Volumes: `ark_data->/app`
+- Setup notes:
+  - ARK: Survival Evolved needs 15-20 GB of free RAM and 50 GB or more of free disk. The first start downloads the complete dedicated server (about 23 GB in the catalog test) through SteamCMD and took about 21 minutes to reach an online world; allow 10-30+ minutes. Check `arkmanager status @main` for `Server online: Yes` before joining.
+  - This image runs ARK: Survival Evolved (ASE) only. ARK: Survival Ascended (ASA) uses different server software and is not supported by hermsi/ark-server.
+  - Join on UDP 7777. UDP 7778 is the raw socket port (game port + 1) and UDP 27015 is the Steam server-list query port. RCON 27020/tcp exists in the image but is not published by this template.
+  - SERVER_PASSWORD=change-me and ADMIN_PASSWORD=change-me-admin are insecure demo values; change both before exposing the server. MAX_PLAYERS is set to 8.
+  - Use the named volume ark_data mounted at /app rather than a Windows bind mount: upstream warns that a SteamCMD install on a Windows-managed filesystem is extremely slow or can hang.
+  - Server files, saves, arkmanager configuration, and the Game.ini/GameUserSettings.ini symlinks persist in ark_data.
+  - UDP 27015 is also used by the CS2 and Palworld templates. Do not run ARK together with either of them on the default mappings.
+  - If the host has less free RAM than the documented minimum, stop other containers first; otherwise the Linux OOM killer can terminate the server during installation or world load.
+  - ark.SERVER_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - ark.ADMIN_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+
+### Rust
+
+Dedicated Rust game server with web RCON and automatic SteamCMD updates
+
+- Image: `didstopia/rust-server:latest`
+- Platform: `linux/amd64`
+- Container name: `rust`
+- Documentation: https://github.com/didstopia/rust-server
+- Verification: `verified`; runtime test: `passed (app_version=Rust release#131693-fea648 (App 258550), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/rust.md)`
+- Ports: 28015->28015/udp, 28016->28016/tcp
+- Connect: localhost:28015 (udp, 28015), localhost:28016 (tcp, 28016)
+- Requirements: none
+- Environment: `RUST_SERVER_NAME=WinContainers` (rust), `RUST_SERVER_SEED=12345` (rust), `RUST_RCON_PASSWORD=change-me` (rust), `RUST_SERVER_WORLDSIZE=3000` (rust)
+- Credentials: `RUST_RCON_PASSWORD=change-me` (configured; insecure demo default)
+- Volumes: `rust_data->/steamcmd/rust`
+- Setup notes:
+  - Rust needs 8-16 GB of RAM and roughly 15 GB or more of free disk for the server install, map saves, logs, and update staging. The first start downloads the dedicated server through SteamCMD and generates the 3000-size map; it can take 10+ minutes and longer on a slow disk or network.
+  - Join on UDP 28015. TCP 28016 is the web RCON interface; RUST_RCON_PASSWORD=change-me is an insecure demo default, so change it before exposing the port.
+  - RUST_SERVER_SEED=12345 and RUST_SERVER_WORLDSIZE=3000 define the procedural map. An existing save keeps its original map; change the seed only for a new save.
+  - Server binaries, saves, and logs persist in rust_data mounted at /steamcmd/rust. Back up the volume for a full restore.
+  - The image checks SteamCMD for updates on every start (RUST_START_MODE=0). Set RUST_START_MODE=2 to skip the update check after the first install.
+  - The container runs as a non-root user and writes to the named volume; do not point the volume at a read-only or permission-restricted host path.
+  - rust.RUST_RCON_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.

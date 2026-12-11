@@ -634,5 +634,23 @@
     "DATABASE_PASSWORD and POSTGRES_PASSWORD are demo values; change both together. The database stores flows, credentials, and accounts.",
     "Flowise displays a sunset notice in the UI; the project is winding down. No LLM provider credentials are configured, so flows that call a model need credentials added in the UI.",
     "Keep both flowise_data and flowise_db for a full restore."
+  ],
+  "ARK: Survival Evolved": [
+    "ARK: Survival Evolved needs 15-20 GB of free RAM and 50 GB or more of free disk. The first start downloads the complete dedicated server (about 23 GB in the catalog test) through SteamCMD and took about 21 minutes to reach an online world; allow 10-30+ minutes. Check `arkmanager status @main` for `Server online: Yes` before joining.",
+    "This image runs ARK: Survival Evolved (ASE) only. ARK: Survival Ascended (ASA) uses different server software and is not supported by hermsi/ark-server.",
+    "Join on UDP 7777. UDP 7778 is the raw socket port (game port + 1) and UDP 27015 is the Steam server-list query port. RCON 27020/tcp exists in the image but is not published by this template.",
+    "SERVER_PASSWORD=change-me and ADMIN_PASSWORD=change-me-admin are insecure demo values; change both before exposing the server. MAX_PLAYERS is set to 8.",
+    "Use the named volume ark_data mounted at /app rather than a Windows bind mount: upstream warns that a SteamCMD install on a Windows-managed filesystem is extremely slow or can hang.",
+    "Server files, saves, arkmanager configuration, and the Game.ini/GameUserSettings.ini symlinks persist in ark_data.",
+    "UDP 27015 is also used by the CS2 and Palworld templates. Do not run ARK together with either of them on the default mappings.",
+    "If the host has less free RAM than the documented minimum, stop other containers first; otherwise the Linux OOM killer can terminate the server during installation or world load."
+  ],
+  "Rust": [
+    "Rust needs 8-16 GB of RAM and roughly 15 GB or more of free disk for the server install, map saves, logs, and update staging. The first start downloads the dedicated server through SteamCMD and generates the 3000-size map; it can take 10+ minutes and longer on a slow disk or network.",
+    "Join on UDP 28015. TCP 28016 is the web RCON interface; RUST_RCON_PASSWORD=change-me is an insecure demo default, so change it before exposing the port.",
+    "RUST_SERVER_SEED=12345 and RUST_SERVER_WORLDSIZE=3000 define the procedural map. An existing save keeps its original map; change the seed only for a new save.",
+    "Server binaries, saves, and logs persist in rust_data mounted at /steamcmd/rust. Back up the volume for a full restore.",
+    "The image checks SteamCMD for updates on every start (RUST_START_MODE=0). Set RUST_START_MODE=2 to skip the update check after the first install.",
+    "The container runs as a non-root user and writes to the named volume; do not point the volume at a read-only or permission-restricted host path."
   ]
 }

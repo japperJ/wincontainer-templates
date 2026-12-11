@@ -3059,3 +3059,52 @@
     volumes:
       flowise_data:
       flowise_db:
+
+- name: "ARK: Survival Evolved"
+  description: Dedicated ARK Survival Evolved server installed and managed with arkmanager
+  category: Games
+  image: hermsi/ark-server:latest
+  container_name: ark
+  website: https://github.com/Hermsi1337/docker-ark-server
+  compose: |
+    services:
+      ark:
+        image: hermsi/ark-server:latest
+        ports:
+          - "7777:7777/udp"
+          - "7778:7778/udp"
+          - "27015:27015/udp"
+        environment:
+          SESSION_NAME: WinContainers
+          SERVER_PASSWORD: change-me
+          ADMIN_PASSWORD: change-me-admin
+          MAX_PLAYERS: "8"
+        volumes:
+          - ark_data:/app
+        restart: unless-stopped
+    volumes:
+      ark_data:
+
+- name: Rust
+  description: Dedicated Rust game server with web RCON and automatic SteamCMD updates
+  category: Games
+  image: didstopia/rust-server:latest
+  container_name: rust
+  website: https://github.com/didstopia/rust-server
+  compose: |
+    services:
+      rust:
+        image: didstopia/rust-server:latest
+        ports:
+          - "28015:28015/udp"
+          - "28016:28016/tcp"
+        environment:
+          RUST_SERVER_NAME: WinContainers
+          RUST_SERVER_SEED: "12345"
+          RUST_RCON_PASSWORD: change-me
+          RUST_SERVER_WORLDSIZE: "3000"
+        volumes:
+          - rust_data:/steamcmd/rust
+        restart: unless-stopped
+    volumes:
+      rust_data:

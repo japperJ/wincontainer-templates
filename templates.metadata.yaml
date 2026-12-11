@@ -12133,5 +12133,246 @@
         "evidence_url": "docs/evidence/flowise.md"
       }
     }
+  },
+  {
+    "name": "ARK: Survival Evolved",
+    "image": "hermsi/ark-server:latest",
+    "category": "Games",
+    "description": "Dedicated ARK Survival Evolved server installed and managed with arkmanager",
+    "container_name": "ark",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "ark",
+          "host": 7777,
+          "container": 7777,
+          "protocol": "udp"
+        },
+        {
+          "service": "ark",
+          "host": 7778,
+          "container": 7778,
+          "protocol": "udp"
+        },
+        {
+          "service": "ark",
+          "host": 27015,
+          "container": 27015,
+          "protocol": "udp"
+        }
+      ],
+      "connect": [
+        {
+          "service": "ark",
+          "protocol": "udp",
+          "host_port": 7777,
+          "container_port": 7777,
+          "address_hint": "localhost:7777"
+        },
+        {
+          "service": "ark",
+          "protocol": "udp",
+          "host_port": 7778,
+          "container_port": 7778,
+          "address_hint": "localhost:7778"
+        },
+        {
+          "service": "ark",
+          "protocol": "udp",
+          "host_port": 27015,
+          "container_port": 27015,
+          "address_hint": "localhost:27015"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "ark",
+        "name": "SESSION_NAME",
+        "value": "WinContainers"
+      },
+      {
+        "service": "ark",
+        "name": "SERVER_PASSWORD",
+        "value": "change-me"
+      },
+      {
+        "service": "ark",
+        "name": "ADMIN_PASSWORD",
+        "value": "change-me-admin"
+      },
+      {
+        "service": "ark",
+        "name": "MAX_PLAYERS",
+        "value": "8"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "ark",
+        "name": "SERVER_PASSWORD",
+        "value": "change-me",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "ark",
+        "name": "ADMIN_PASSWORD",
+        "value": "change-me-admin",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "ark",
+        "source": "ark_data",
+        "target": "/app",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/app"
+    ],
+    "setup_notes": [
+      "ARK: Survival Evolved needs 15-20 GB of free RAM and 50 GB or more of free disk. The first start downloads the complete dedicated server (about 23 GB in the catalog test) through SteamCMD and took about 21 minutes to reach an online world; allow 10-30+ minutes. Check `arkmanager status @main` for `Server online: Yes` before joining.",
+      "This image runs ARK: Survival Evolved (ASE) only. ARK: Survival Ascended (ASA) uses different server software and is not supported by hermsi/ark-server.",
+      "Join on UDP 7777. UDP 7778 is the raw socket port (game port + 1) and UDP 27015 is the Steam server-list query port. RCON 27020/tcp exists in the image but is not published by this template.",
+      "SERVER_PASSWORD=change-me and ADMIN_PASSWORD=change-me-admin are insecure demo values; change both before exposing the server. MAX_PLAYERS is set to 8.",
+      "Use the named volume ark_data mounted at /app rather than a Windows bind mount: upstream warns that a SteamCMD install on a Windows-managed filesystem is extremely slow or can hang.",
+      "Server files, saves, arkmanager configuration, and the Game.ini/GameUserSettings.ini symlinks persist in ark_data.",
+      "UDP 27015 is also used by the CS2 and Palworld templates. Do not run ARK together with either of them on the default mappings.",
+      "If the host has less free RAM than the documented minimum, stop other containers first; otherwise the Linux OOM killer can terminate the server during installation or world load.",
+      "ark.SERVER_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "ark.ADMIN_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://github.com/Hermsi1337/docker-ark-server"
+    ],
+    "verification": {
+      "status": "verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "passed",
+        "app_version": "ARK: Survival Evolved v361.7 (Steam build 21241282)",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/ark.md"
+      }
+    }
+  },
+  {
+    "name": "Rust",
+    "image": "didstopia/rust-server:latest",
+    "category": "Games",
+    "description": "Dedicated Rust game server with web RCON and automatic SteamCMD updates",
+    "container_name": "rust",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "rust",
+          "host": 28015,
+          "container": 28015,
+          "protocol": "udp"
+        },
+        {
+          "service": "rust",
+          "host": 28016,
+          "container": 28016,
+          "protocol": "tcp"
+        }
+      ],
+      "connect": [
+        {
+          "service": "rust",
+          "protocol": "udp",
+          "host_port": 28015,
+          "container_port": 28015,
+          "address_hint": "localhost:28015"
+        },
+        {
+          "service": "rust",
+          "protocol": "tcp",
+          "host_port": 28016,
+          "container_port": 28016,
+          "address_hint": "localhost:28016"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "rust",
+        "name": "RUST_SERVER_NAME",
+        "value": "WinContainers"
+      },
+      {
+        "service": "rust",
+        "name": "RUST_SERVER_SEED",
+        "value": "12345"
+      },
+      {
+        "service": "rust",
+        "name": "RUST_RCON_PASSWORD",
+        "value": "change-me"
+      },
+      {
+        "service": "rust",
+        "name": "RUST_SERVER_WORLDSIZE",
+        "value": "3000"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "rust",
+        "name": "RUST_RCON_PASSWORD",
+        "value": "change-me",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "rust",
+        "source": "rust_data",
+        "target": "/steamcmd/rust",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/steamcmd/rust"
+    ],
+    "setup_notes": [
+      "Rust needs 8-16 GB of RAM and roughly 15 GB or more of free disk for the server install, map saves, logs, and update staging. The first start downloads the dedicated server through SteamCMD and generates the 3000-size map; it can take 10+ minutes and longer on a slow disk or network.",
+      "Join on UDP 28015. TCP 28016 is the web RCON interface; RUST_RCON_PASSWORD=change-me is an insecure demo default, so change it before exposing the port.",
+      "RUST_SERVER_SEED=12345 and RUST_SERVER_WORLDSIZE=3000 define the procedural map. An existing save keeps its original map; change the seed only for a new save.",
+      "Server binaries, saves, and logs persist in rust_data mounted at /steamcmd/rust. Back up the volume for a full restore.",
+      "The image checks SteamCMD for updates on every start (RUST_START_MODE=0). Set RUST_START_MODE=2 to skip the update check after the first install.",
+      "The container runs as a non-root user and writes to the named volume; do not point the volume at a read-only or permission-restricted host path.",
+      "rust.RUST_RCON_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://github.com/didstopia/rust-server"
+    ],
+    "verification": {
+      "status": "verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "passed",
+        "app_version": "Rust release#131693-fea648 (App 258550)",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/rust.md"
+      }
+    }
   }
 ]
