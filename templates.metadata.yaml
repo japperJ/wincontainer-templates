@@ -10961,5 +10961,157 @@
         "reason": "The placeholder token is rejected with 'The provided token doesn't look a valid Discord bot token' and the container exits 1; it requires a real Discord bot token."
       }
     }
+  },
+  {
+    "name": "Actual Budget",
+    "image": "actualbudget/actual-server:latest",
+    "category": "Productivity & Documents",
+    "description": "Privacy-focused envelope budgeting and personal finance app",
+    "container_name": "actual-budget",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [
+        "http://localhost:5006"
+      ],
+      "ports": [
+        {
+          "service": "actual-budget",
+          "host": 5006,
+          "container": 5006,
+          "protocol": "tcp",
+          "url": "http://localhost:5006"
+        }
+      ],
+      "connect": []
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "actual-budget",
+        "source": "actual_data",
+        "target": "/data",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/data"
+    ],
+    "setup_notes": [
+      "On first visit, open http://localhost:5006 and set the server password on the bootstrap screen. There is no default password; set it before exposing the port.",
+      "After signing in, create or import a budget. Budgets are stored in actual_data (server-files and user-files under /data); back up the volume.",
+      "The server password and sessions live in account.sqlite under server-files; deleting the volume loses access and budget data."
+    ],
+    "documentation_urls": [
+      "https://actualbudget.org"
+    ],
+    "verification": {
+      "status": "verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "passed",
+        "app_version": "WinContainers in-app session (Wincontainer MCP); Actual Server v26.12.0",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/actual-budget.md"
+      }
+    }
+  },
+  {
+    "name": "HomeBox",
+    "image": "ghcr.io/sysadminsmedia/homebox:latest",
+    "category": "Home & IoT",
+    "description": "Home inventory and asset organization system",
+    "container_name": "homebox",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [
+        "http://localhost:7745"
+      ],
+      "ports": [
+        {
+          "service": "homebox",
+          "host": 7745,
+          "container": 7745,
+          "protocol": "tcp",
+          "url": "http://localhost:7745"
+        }
+      ],
+      "connect": []
+    },
+    "environment": [
+      {
+        "service": "homebox",
+        "name": "HBOX_OPTIONS_ALLOW_REGISTRATION",
+        "value": "true"
+      },
+      {
+        "service": "homebox",
+        "name": "HBOX_AUTH_API_KEY_PEPPER",
+        "value": "demo-homebox-pepper-change-me-0123456789abcdef"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "homebox",
+        "name": "HBOX_AUTH_API_KEY_PEPPER",
+        "value": "demo-homebox-pepper-change-me-0123456789abcdef",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "homebox",
+        "source": "homebox_data",
+        "target": "/data",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/data"
+    ],
+    "setup_notes": [
+      "Open http://localhost:7745 and click Register to create the first account. Registration is enabled by HBOX_OPTIONS_ALLOW_REGISTRATION; disable it after registering.",
+      "HBOX_AUTH_API_KEY_PEPPER is a literal demo value required by HomeBox 0.26 and later. Replace it with a random 32+ character secret before real use; changing it invalidates issued API keys.",
+      "Inventory data, photos, and attachments are stored in homebox_data under /data.",
+      "HomeBox 0.27.1 logs a non-fatal 'Failed to set theme' console error on a fresh browser profile; the login and registration pages still render.",
+      "homebox.HBOX_AUTH_API_KEY_PEPPER is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://homebox.software"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "failed",
+        "app_version": "WinContainers in-app session (Wincontainer MCP); HomeBox v0.27.1",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/homebox.md",
+        "reason": "Login and registration pages rendered, but account creation, login, and restart persistence were not verified before the test environment restarted. The image also exits at startup unless the mandatory HBOX_AUTH_API_KEY_PEPPER is set."
+      }
+    }
   }
 ]

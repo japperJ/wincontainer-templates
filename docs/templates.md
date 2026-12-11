@@ -2,7 +2,7 @@
 
 Generated from `templates.metadata.yaml` by `tools/validate_templates_metadata.py`.
 
-Catalog entries: **123**
+Catalog entries: **125**
 
 Unknown values are explicit. `partially_verified` means the record was derived from the catalog and checked for structural consistency, but the container was not started in a runtime.
 
@@ -103,6 +103,7 @@ Credentials shown here are local/demo values from the template. Change them befo
 | Zigbee2MQTT | `koenkk/zigbee2mqtt:latest` | http://localhost:8080 | unknown |
 | Grocy | `ghcr.io/grocy/grocy:latest` | http://localhost:9283 | partially_verified |
 | Frigate | `ghcr.io/blakeblackshear/frigate:stable` | 5000->5000/tcp, 1935->1935/tcp | partially_verified |
+| HomeBox | `ghcr.io/sysadminsmedia/homebox:latest` | http://localhost:7745 | partially_verified |
 
 ## Media & Photos
 
@@ -190,6 +191,7 @@ Credentials shown here are local/demo values from the template. Change them befo
 | Wallabag | `wallabag/wallabag:latest` | http://localhost:8080 | partially_verified |
 | Excalidraw | `excalidraw/excalidraw:latest` | http://localhost:18270 | verified |
 | Grist | `gristlabs/grist:latest` | http://localhost:18271 | verified |
+| Actual Budget | `actualbudget/actual-server:latest` | http://localhost:5006 | verified |
 
 ## Remote Access
 
@@ -2790,3 +2792,45 @@ Extensible self-hosted Discord bot with a modular cog system
   - Open the invite URL printed in the container logs to add the bot to a Discord server. Accounts, cogs, and configuration persist in redbot_data mounted at /data.
   - The image checks PyPI and updates Red-DiscordBot on every restart; set REDBOT_VERSION to pin a release. No host port is published and there is no web UI.
   - redbot.TOKEN is a literal demo credential from templates.yaml; replace it before non-demo use.
+
+### Actual Budget
+
+Privacy-focused envelope budgeting and personal finance app
+
+- Image: `actualbudget/actual-server:latest`
+- Platform: `linux/amd64`
+- Container name: `actual-budget`
+- Documentation: https://actualbudget.org
+- Verification: `verified`; runtime test: `passed (app_version=WinContainers in-app session (Wincontainer MCP); Actual Server v26.12.0, windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/actual-budget.md)`
+- Ports: 5006->5006/tcp
+- Connect: none
+- Requirements: none
+- Environment: unknown
+- Credentials: unknown
+- Volumes: `actual_data->/data`
+- Setup notes:
+  - On first visit, open http://localhost:5006 and set the server password on the bootstrap screen. There is no default password; set it before exposing the port.
+  - After signing in, create or import a budget. Budgets are stored in actual_data (server-files and user-files under /data); back up the volume.
+  - The server password and sessions live in account.sqlite under server-files; deleting the volume loses access and budget data.
+
+### HomeBox
+
+Home inventory and asset organization system
+
+- Image: `ghcr.io/sysadminsmedia/homebox:latest`
+- Platform: `linux/amd64`
+- Container name: `homebox`
+- Documentation: https://homebox.software
+- Verification: `partially_verified`; runtime test: `failed (app_version=WinContainers in-app session (Wincontainer MCP); HomeBox v0.27.1, windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/homebox.md, reason=Login and registration pages rendered, but account creation, login, and restart persistence were not verified before the test environment restarted. The image also exits at startup unless the mandatory HBOX_AUTH_API_KEY_PEPPER is set.)`
+- Ports: 7745->7745/tcp
+- Connect: none
+- Requirements: none
+- Environment: `HBOX_OPTIONS_ALLOW_REGISTRATION=true` (homebox), `HBOX_AUTH_API_KEY_PEPPER=demo-homebox-pepper-change-me-0123456789abcdef` (homebox)
+- Credentials: `HBOX_AUTH_API_KEY_PEPPER=demo-homebox-pepper-change-me-0123456789abcdef` (configured; insecure demo default)
+- Volumes: `homebox_data->/data`
+- Setup notes:
+  - Open http://localhost:7745 and click Register to create the first account. Registration is enabled by HBOX_OPTIONS_ALLOW_REGISTRATION; disable it after registering.
+  - HBOX_AUTH_API_KEY_PEPPER is a literal demo value required by HomeBox 0.26 and later. Replace it with a random 32+ character secret before real use; changing it invalidates issued API keys.
+  - Inventory data, photos, and attachments are stored in homebox_data under /data.
+  - HomeBox 0.27.1 logs a non-fatal 'Failed to set theme' console error on a fresh browser profile; the login and registration pages still render.
+  - homebox.HBOX_AUTH_API_KEY_PEPPER is a literal demo credential from templates.yaml; replace it before non-demo use.

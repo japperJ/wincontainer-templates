@@ -2689,3 +2689,41 @@
         restart: unless-stopped
     volumes:
       redbot_data:
+- name: Actual Budget
+  description: Privacy-focused envelope budgeting and personal finance app
+  category: Productivity & Documents
+  image: actualbudget/actual-server:latest
+  container_name: actual-budget
+  website: https://actualbudget.org
+  compose: |
+    services:
+      actual-budget:
+        image: actualbudget/actual-server:latest
+        ports:
+          - "5006:5006"
+        volumes:
+          - actual_data:/data
+        restart: unless-stopped
+    volumes:
+      actual_data:
+
+- name: HomeBox
+  description: Home inventory and asset organization system
+  category: Home & IoT
+  image: ghcr.io/sysadminsmedia/homebox:latest
+  container_name: homebox
+  website: https://homebox.software
+  compose: |
+    services:
+      homebox:
+        image: ghcr.io/sysadminsmedia/homebox:latest
+        ports:
+          - "7745:7745"
+        environment:
+          HBOX_OPTIONS_ALLOW_REGISTRATION: "true"
+          HBOX_AUTH_API_KEY_PEPPER: "demo-homebox-pepper-change-me-0123456789abcdef"
+        volumes:
+          - homebox_data:/data
+        restart: unless-stopped
+    volumes:
+      homebox_data:

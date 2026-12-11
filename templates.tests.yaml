@@ -243,5 +243,22 @@
     "tested_at": "2026-12-11",
     "evidence_url": "docs/evidence/red-discordbot.md",
     "reason": "The placeholder token is rejected with 'The provided token doesn't look a valid Discord bot token' and the container exits 1; it requires a real Discord bot token."
+  },
+  "Actual Budget": {
+    "status": "passed",
+    "app_version": "WinContainers in-app session (Wincontainer MCP); Actual Server v26.12.0",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/actual-budget.md"
+  },
+  "HomeBox": {
+    "status": "failed",
+    "app_version": "WinContainers in-app session (Wincontainer MCP); HomeBox v0.27.1",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/homebox.md",
+    "reason": "Login and registration pages rendered, but account creation, login, and restart persistence were not verified before the test environment restarted. The image also exits at startup unless the mandatory HBOX_AUTH_API_KEY_PEPPER is set."
   }
 }

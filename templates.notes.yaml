@@ -554,5 +554,16 @@
     "The first start creates a Python virtual environment in redbot_data and installs the latest Red-DiscordBot from PyPI, so it needs internet access and can take several minutes.",
     "Open the invite URL printed in the container logs to add the bot to a Discord server. Accounts, cogs, and configuration persist in redbot_data mounted at /data.",
     "The image checks PyPI and updates Red-DiscordBot on every restart; set REDBOT_VERSION to pin a release. No host port is published and there is no web UI."
+  ],
+  "Actual Budget": [
+    "On first visit, open http://localhost:5006 and set the server password on the bootstrap screen. There is no default password; set it before exposing the port.",
+    "After signing in, create or import a budget. Budgets are stored in actual_data (server-files and user-files under /data); back up the volume.",
+    "The server password and sessions live in account.sqlite under server-files; deleting the volume loses access and budget data."
+  ],
+  "HomeBox": [
+    "Open http://localhost:7745 and click Register to create the first account. Registration is enabled by HBOX_OPTIONS_ALLOW_REGISTRATION; disable it after registering.",
+    "HBOX_AUTH_API_KEY_PEPPER is a literal demo value required by HomeBox 0.26 and later. Replace it with a random 32+ character secret before real use; changing it invalidates issued API keys.",
+    "Inventory data, photos, and attachments are stored in homebox_data under /data.",
+    "HomeBox 0.27.1 logs a non-fatal 'Failed to set theme' console error on a fresh browser profile; the login and registration pages still render."
   ]
 }
