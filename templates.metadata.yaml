@@ -11733,5 +11733,405 @@
         "evidence_url": "docs/evidence/project-zomboid.md"
       }
     }
+  },
+  {
+    "name": "ComfyUI",
+    "image": "ghcr.io/ai-dock/comfyui:latest-cpu",
+    "category": "AI & Automation",
+    "description": "Node-based Stable Diffusion and generative image workflow UI",
+    "container_name": "comfyui",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [
+        "http://localhost:18330"
+      ],
+      "ports": [
+        {
+          "service": "comfyui",
+          "host": 18330,
+          "container": 8188,
+          "protocol": "tcp",
+          "url": "http://localhost:18330"
+        }
+      ],
+      "connect": []
+    },
+    "environment": [
+      {
+        "service": "comfyui",
+        "name": "WEB_ENABLE_AUTH",
+        "value": "false"
+      },
+      {
+        "service": "comfyui",
+        "name": "WORKSPACE",
+        "value": "/workspace/"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "comfyui",
+        "source": "comfyui_data",
+        "target": "/workspace",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/workspace"
+    ],
+    "setup_notes": [
+      "Open http://localhost:18330 for the ComfyUI canvas. The template uses the CPU image (ghcr.io/ai-dock/comfyui:latest-cpu); the default :latest tag is CUDA-only and exits without an NVIDIA driver.",
+      "WEB_ENABLE_AUTH is disabled because the ai-dock login portal is served on port 1111, which is not published. The port binds to localhost only; do not expose it to a network without an authenticated reverse proxy.",
+      "WORKSPACE=/workspace/ is required. Without it the image keeps ComfyUI in the container layer, so models and workflows are lost when the container is recreated. After the first start /opt/ComfyUI is symlinked to /workspace/ComfyUI.",
+      "No models are bundled. Download checkpoints into /workspace/ComfyUI/models/checkpoints (SD 1.5 is roughly 2-7 GB, SDXL roughly 6.5 GB, FLUX roughly 12-24 GB) with ComfyUI-Manager or a downloader. The template does not download any model.",
+      "CPU generation works but is slow, often minutes per image. For NVIDIA acceleration switch the image to ghcr.io/ai-dock/comfyui:latest and expose the GPU/runtime as documented by ai-dock; AMD users can try latest-rocm.",
+      "On first load the browser may log 404s for /api/userdata/workflows/.index.json until the first workflow is saved; the UI still loads normally."
+    ],
+    "documentation_urls": [
+      "https://github.com/comfyanonymous/ComfyUI"
+    ],
+    "verification": {
+      "status": "verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "passed",
+        "app_version": "ComfyUI frontend 1.2.47 / backend v0.2.2 (revision 2652)",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/comfyui.md"
+      }
+    }
+  },
+  {
+    "name": "faster-whisper",
+    "image": "lscr.io/linuxserver/faster-whisper:latest",
+    "category": "AI & Automation",
+    "description": "Local speech-to-text service for Whisper models over the Wyoming protocol",
+    "container_name": "faster-whisper",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "faster-whisper",
+          "host": 18331,
+          "container": 10300,
+          "protocol": "tcp"
+        }
+      ],
+      "connect": []
+    },
+    "environment": [
+      {
+        "service": "faster-whisper",
+        "name": "PUID",
+        "value": "1000"
+      },
+      {
+        "service": "faster-whisper",
+        "name": "PGID",
+        "value": "1000"
+      },
+      {
+        "service": "faster-whisper",
+        "name": "TZ",
+        "value": "UTC"
+      },
+      {
+        "service": "faster-whisper",
+        "name": "WHISPER_MODEL",
+        "value": "base-int8"
+      },
+      {
+        "service": "faster-whisper",
+        "name": "WHISPER_BEAM",
+        "value": "1"
+      },
+      {
+        "service": "faster-whisper",
+        "name": "WHISPER_LANG",
+        "value": "en"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "faster-whisper",
+        "source": "whisper_data",
+        "target": "/config",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/config"
+    ],
+    "setup_notes": [
+      "Port 10300 is the Wyoming protocol, not HTTP; http://localhost:18331 will not serve a web page. Add it as a Wyoming integration in Home Assistant at this host and port, or use a Wyoming client.",
+      "WHISPER_MODEL=base-int8 downloads about 80 MB on first start and stores it in whisper_data. Change it to another faster-whisper model if needed; startup waits for the download before announcing the model.",
+      "The image runs CPU inference by default. For NVIDIA acceleration use the :gpu tag and the NVIDIA container runtime; this template does not request GPU access.",
+      "There is no authentication on the Wyoming port; keep it on a trusted local network.",
+      "The LinuxServer image is a Wyoming faster-whisper server, not an HTTP transcription webservice. It does not expose a browser UI.",
+      "Transcription was not exercised in the catalog test because no audio sample was submitted; the service was verified by its Wyoming describe response for model base-int8."
+    ],
+    "documentation_urls": [
+      "https://github.com/SYSTRAN/faster-whisper"
+    ],
+    "verification": {
+      "status": "verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "passed",
+        "app_version": "LinuxServer v3.12.0-ls23 / wyoming-faster-whisper 1.12.0 (faster-whisper 1.2.1)",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/faster-whisper.md"
+      }
+    }
+  },
+  {
+    "name": "LiteLLM",
+    "image": "ghcr.io/berriai/litellm:main-latest",
+    "category": "AI & Automation",
+    "description": "OpenAI-compatible gateway for routing and managing multiple LLM providers",
+    "container_name": "litellm",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [
+        "http://localhost:18332"
+      ],
+      "ports": [
+        {
+          "service": "litellm",
+          "host": 18332,
+          "container": 4000,
+          "protocol": "tcp",
+          "url": "http://localhost:18332"
+        }
+      ],
+      "connect": []
+    },
+    "environment": [
+      {
+        "service": "litellm",
+        "name": "LITELLM_MASTER_KEY",
+        "value": "sk-change-me"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "litellm",
+        "name": "LITELLM_MASTER_KEY",
+        "value": "sk-change-me",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "litellm",
+        "source": "litellm_config",
+        "target": "/app/config",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/app/config"
+    ],
+    "setup_notes": [
+      "Open http://localhost:18332/ for the built-in API reference. /health/liveliness returns 200; /v1/models returns an empty list until a model is configured.",
+      "LITELLM_MASTER_KEY=sk-change-me is a demo key. Replace it before use; clients send it as Authorization: Bearer <key>.",
+      "No provider keys or models are configured. Add a config file at /app/config/config.yaml and add the command [\"--config\", \"/app/config/config.yaml\"], or set provider keys and configure models. Provider keys such as OPENAI_API_KEY are required.",
+      "Without a database the Admin UI at /ui/ cannot log in and /health can return 500 because no model health checks are configured; the OpenAI-compatible proxy and /v1/models still work. Add DATABASE_URL and a Postgres service to use the UI.",
+      "The image runs as UID 65532. Mount a read-only config file into /app/config rather than expecting the container to write there.",
+      "No real model proxying was tested; the test only confirmed the gateway process and its HTTP endpoints.",
+      "litellm.LITELLM_MASTER_KEY is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://docs.litellm.ai"
+    ],
+    "verification": {
+      "status": "verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "passed",
+        "app_version": "v1.115.0-dev.1 (main-latest)",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/litellm.md"
+      }
+    }
+  },
+  {
+    "name": "Flowise",
+    "image": "flowiseai/flowise:latest",
+    "category": "AI & Automation",
+    "description": "Visual low-code builder for LLM agents, chatflows, and assistants",
+    "container_name": "flowise",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [
+        "http://localhost:18333"
+      ],
+      "ports": [
+        {
+          "service": "flowise",
+          "host": 18333,
+          "container": 3000,
+          "protocol": "tcp",
+          "url": "http://localhost:18333"
+        }
+      ],
+      "connect": []
+    },
+    "environment": [
+      {
+        "service": "flowise",
+        "name": "DATABASE_TYPE",
+        "value": "postgres"
+      },
+      {
+        "service": "flowise",
+        "name": "DATABASE_HOST",
+        "value": "flowise-db"
+      },
+      {
+        "service": "flowise",
+        "name": "DATABASE_PORT",
+        "value": "5432"
+      },
+      {
+        "service": "flowise",
+        "name": "DATABASE_NAME",
+        "value": "flowise"
+      },
+      {
+        "service": "flowise",
+        "name": "DATABASE_USER",
+        "value": "flowise"
+      },
+      {
+        "service": "flowise",
+        "name": "DATABASE_PASSWORD",
+        "value": "change-me"
+      },
+      {
+        "service": "flowise-db",
+        "name": "POSTGRES_DB",
+        "value": "flowise"
+      },
+      {
+        "service": "flowise-db",
+        "name": "POSTGRES_USER",
+        "value": "flowise"
+      },
+      {
+        "service": "flowise-db",
+        "name": "POSTGRES_PASSWORD",
+        "value": "change-me"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "flowise",
+        "name": "DATABASE_USER",
+        "value": "flowise",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "flowise",
+        "name": "DATABASE_PASSWORD",
+        "value": "change-me",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "flowise-db",
+        "name": "POSTGRES_USER",
+        "value": "flowise",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "flowise-db",
+        "name": "POSTGRES_PASSWORD",
+        "value": "change-me",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "flowise",
+        "source": "flowise_data",
+        "target": "/home/node",
+        "read_only": false
+      },
+      {
+        "service": "flowise-db",
+        "source": "flowise_db",
+        "target": "/var/lib/postgresql/data",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/home/node",
+      "/var/lib/postgresql/data"
+    ],
+    "setup_notes": [
+      "Open http://localhost:18333 and create the first administrator account on the setup screen. Flowise 3.x ignores the legacy FLOWISE_USERNAME and FLOWISE_PASSWORD variables, so this template does not set them.",
+      "The stack bundles PostgreSQL because the latest Flowise image crashes at startup with SQLite (TypeError: this.db.exec is not a function). Do not remove flowise-db or the DATABASE_* variables.",
+      "The web container runs as the node user (UID 1000). The named volume is mounted at /home/node, not /root/.flowise, because /home/node/.flowise is not pre-created in the image and a fresh named volume at that path would be root-owned. Flowise data lives in /home/node/.flowise.",
+      "DATABASE_PASSWORD and POSTGRES_PASSWORD are demo values; change both together. The database stores flows, credentials, and accounts.",
+      "Flowise displays a sunset notice in the UI; the project is winding down. No LLM provider credentials are configured, so flows that call a model need credentials added in the UI.",
+      "Keep both flowise_data and flowise_db for a full restore.",
+      "flowise.DATABASE_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "flowise.DATABASE_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "flowise-db.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "flowise-db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://flowiseai.com"
+    ],
+    "verification": {
+      "status": "verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "passed",
+        "app_version": "3.1.2",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/flowise.md"
+      }
+    }
   }
 ]

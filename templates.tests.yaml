@@ -312,5 +312,37 @@
     "docker_version": "wslc 3.0.5.0",
     "tested_at": "2026-12-11",
     "evidence_url": "docs/evidence/project-zomboid.md"
+  },
+  "ComfyUI": {
+    "status": "passed",
+    "app_version": "ComfyUI frontend 1.2.47 / backend v0.2.2 (revision 2652)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/comfyui.md"
+  },
+  "faster-whisper": {
+    "status": "passed",
+    "app_version": "LinuxServer v3.12.0-ls23 / wyoming-faster-whisper 1.12.0 (faster-whisper 1.2.1)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/faster-whisper.md"
+  },
+  "LiteLLM": {
+    "status": "passed",
+    "app_version": "v1.115.0-dev.1 (main-latest)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/litellm.md"
+  },
+  "Flowise": {
+    "status": "passed",
+    "app_version": "3.1.2",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/flowise.md"
   }
 }

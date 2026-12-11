@@ -2,7 +2,7 @@
 
 Generated from `templates.metadata.yaml` by `tools/validate_templates_metadata.py`.
 
-Catalog entries: **131**
+Catalog entries: **135**
 
 Unknown values are explicit. `partially_verified` means the record was derived from the catalog and checked for structural consistency, but the container was not started in a runtime.
 
@@ -20,6 +20,10 @@ Credentials shown here are local/demo values from the template. Change them befo
 | LM Studio | `lmstudio/server:latest` | 1234->1234/tcp | partially_verified |
 | vLLM | `vllm/vllm-openai:latest` | http://localhost:8000 | partially_verified |
 | Text Generation WebUI | `oobabooga/text-generation-webui:latest` | 7860->7860/tcp | partially_verified |
+| ComfyUI | `ghcr.io/ai-dock/comfyui:latest-cpu` | http://localhost:18330 | verified |
+| faster-whisper | `lscr.io/linuxserver/faster-whisper:latest` | 18331->10300/tcp | verified |
+| LiteLLM | `ghcr.io/berriai/litellm:main-latest` | http://localhost:18332 | verified |
+| Flowise | `flowiseai/flowise:latest` | http://localhost:18333 | verified |
 
 ## Analytics & Downloads
 
@@ -2969,3 +2973,100 @@ Dedicated Project Zomboid server with SteamCMD updates and Workshop mod support
   - SERVER_NAME names the save and configuration file (WinContainers.ini). Change ADMIN_PASSWORD before use; saves and configuration persist in zomboid_data mounted at /data.
   - This template uses the maintained zicstardust image because renegademaster/zomboid-dedicated-server has not been updated since 2024.
   - zomboid.ADMIN_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+
+### ComfyUI
+
+Node-based Stable Diffusion and generative image workflow UI
+
+- Image: `ghcr.io/ai-dock/comfyui:latest-cpu`
+- Platform: `linux/amd64`
+- Container name: `comfyui`
+- Documentation: https://github.com/comfyanonymous/ComfyUI
+- Verification: `verified`; runtime test: `passed (app_version=ComfyUI frontend 1.2.47 / backend v0.2.2 (revision 2652), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/comfyui.md)`
+- Ports: 18330->8188/tcp
+- Connect: none
+- Requirements: none
+- Environment: `WEB_ENABLE_AUTH=false` (comfyui), `WORKSPACE=/workspace/` (comfyui)
+- Credentials: unknown
+- Volumes: `comfyui_data->/workspace`
+- Setup notes:
+  - Open http://localhost:18330 for the ComfyUI canvas. The template uses the CPU image (ghcr.io/ai-dock/comfyui:latest-cpu); the default :latest tag is CUDA-only and exits without an NVIDIA driver.
+  - WEB_ENABLE_AUTH is disabled because the ai-dock login portal is served on port 1111, which is not published. The port binds to localhost only; do not expose it to a network without an authenticated reverse proxy.
+  - WORKSPACE=/workspace/ is required. Without it the image keeps ComfyUI in the container layer, so models and workflows are lost when the container is recreated. After the first start /opt/ComfyUI is symlinked to /workspace/ComfyUI.
+  - No models are bundled. Download checkpoints into /workspace/ComfyUI/models/checkpoints (SD 1.5 is roughly 2-7 GB, SDXL roughly 6.5 GB, FLUX roughly 12-24 GB) with ComfyUI-Manager or a downloader. The template does not download any model.
+  - CPU generation works but is slow, often minutes per image. For NVIDIA acceleration switch the image to ghcr.io/ai-dock/comfyui:latest and expose the GPU/runtime as documented by ai-dock; AMD users can try latest-rocm.
+  - On first load the browser may log 404s for /api/userdata/workflows/.index.json until the first workflow is saved; the UI still loads normally.
+
+### faster-whisper
+
+Local speech-to-text service for Whisper models over the Wyoming protocol
+
+- Image: `lscr.io/linuxserver/faster-whisper:latest`
+- Platform: `linux/amd64`
+- Container name: `faster-whisper`
+- Documentation: https://github.com/SYSTRAN/faster-whisper
+- Verification: `verified`; runtime test: `passed (app_version=LinuxServer v3.12.0-ls23 / wyoming-faster-whisper 1.12.0 (faster-whisper 1.2.1), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/faster-whisper.md)`
+- Ports: 18331->10300/tcp
+- Connect: none
+- Requirements: none
+- Environment: `PUID=1000` (faster-whisper), `PGID=1000` (faster-whisper), `TZ=UTC` (faster-whisper), `WHISPER_MODEL=base-int8` (faster-whisper), `WHISPER_BEAM=1` (faster-whisper), `WHISPER_LANG=en` (faster-whisper)
+- Credentials: unknown
+- Volumes: `whisper_data->/config`
+- Setup notes:
+  - Port 10300 is the Wyoming protocol, not HTTP; http://localhost:18331 will not serve a web page. Add it as a Wyoming integration in Home Assistant at this host and port, or use a Wyoming client.
+  - WHISPER_MODEL=base-int8 downloads about 80 MB on first start and stores it in whisper_data. Change it to another faster-whisper model if needed; startup waits for the download before announcing the model.
+  - The image runs CPU inference by default. For NVIDIA acceleration use the :gpu tag and the NVIDIA container runtime; this template does not request GPU access.
+  - There is no authentication on the Wyoming port; keep it on a trusted local network.
+  - The LinuxServer image is a Wyoming faster-whisper server, not an HTTP transcription webservice. It does not expose a browser UI.
+  - Transcription was not exercised in the catalog test because no audio sample was submitted; the service was verified by its Wyoming describe response for model base-int8.
+
+### LiteLLM
+
+OpenAI-compatible gateway for routing and managing multiple LLM providers
+
+- Image: `ghcr.io/berriai/litellm:main-latest`
+- Platform: `linux/amd64`
+- Container name: `litellm`
+- Documentation: https://docs.litellm.ai
+- Verification: `verified`; runtime test: `passed (app_version=v1.115.0-dev.1 (main-latest), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/litellm.md)`
+- Ports: 18332->4000/tcp
+- Connect: none
+- Requirements: none
+- Environment: `LITELLM_MASTER_KEY=sk-change-me` (litellm)
+- Credentials: `LITELLM_MASTER_KEY=sk-change-me` (configured; insecure demo default)
+- Volumes: `litellm_config->/app/config`
+- Setup notes:
+  - Open http://localhost:18332/ for the built-in API reference. /health/liveliness returns 200; /v1/models returns an empty list until a model is configured.
+  - LITELLM_MASTER_KEY=sk-change-me is a demo key. Replace it before use; clients send it as Authorization: Bearer <key>.
+  - No provider keys or models are configured. Add a config file at /app/config/config.yaml and add the command ["--config", "/app/config/config.yaml"], or set provider keys and configure models. Provider keys such as OPENAI_API_KEY are required.
+  - Without a database the Admin UI at /ui/ cannot log in and /health can return 500 because no model health checks are configured; the OpenAI-compatible proxy and /v1/models still work. Add DATABASE_URL and a Postgres service to use the UI.
+  - The image runs as UID 65532. Mount a read-only config file into /app/config rather than expecting the container to write there.
+  - No real model proxying was tested; the test only confirmed the gateway process and its HTTP endpoints.
+  - litellm.LITELLM_MASTER_KEY is a literal demo credential from templates.yaml; replace it before non-demo use.
+
+### Flowise
+
+Visual low-code builder for LLM agents, chatflows, and assistants
+
+- Image: `flowiseai/flowise:latest`
+- Platform: `linux/amd64`
+- Container name: `flowise`
+- Documentation: https://flowiseai.com
+- Verification: `verified`; runtime test: `passed (app_version=3.1.2, windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/flowise.md)`
+- Ports: 18333->3000/tcp
+- Connect: none
+- Requirements: none
+- Environment: `DATABASE_TYPE=postgres` (flowise), `DATABASE_HOST=flowise-db` (flowise), `DATABASE_PORT=5432` (flowise), `DATABASE_NAME=flowise` (flowise), `DATABASE_USER=flowise` (flowise), `DATABASE_PASSWORD=change-me` (flowise), `POSTGRES_DB=flowise` (flowise-db), `POSTGRES_USER=flowise` (flowise-db), `POSTGRES_PASSWORD=change-me` (flowise-db)
+- Credentials: `DATABASE_USER=flowise` (configured; insecure demo default), `DATABASE_PASSWORD=change-me` (configured; insecure demo default), `POSTGRES_USER=flowise` (configured; insecure demo default), `POSTGRES_PASSWORD=change-me` (configured; insecure demo default)
+- Volumes: `flowise_data->/home/node`, `flowise_db->/var/lib/postgresql/data`
+- Setup notes:
+  - Open http://localhost:18333 and create the first administrator account on the setup screen. Flowise 3.x ignores the legacy FLOWISE_USERNAME and FLOWISE_PASSWORD variables, so this template does not set them.
+  - The stack bundles PostgreSQL because the latest Flowise image crashes at startup with SQLite (TypeError: this.db.exec is not a function). Do not remove flowise-db or the DATABASE_* variables.
+  - The web container runs as the node user (UID 1000). The named volume is mounted at /home/node, not /root/.flowise, because /home/node/.flowise is not pre-created in the image and a fresh named volume at that path would be root-owned. Flowise data lives in /home/node/.flowise.
+  - DATABASE_PASSWORD and POSTGRES_PASSWORD are demo values; change both together. The database stores flows, credentials, and accounts.
+  - Flowise displays a sunset notice in the UI; the project is winding down. No LLM provider credentials are configured, so flows that call a model need credentials added in the UI.
+  - Keep both flowise_data and flowise_db for a full restore.
+  - flowise.DATABASE_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - flowise.DATABASE_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - flowise-db.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - flowise-db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
