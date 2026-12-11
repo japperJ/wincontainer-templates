@@ -470,5 +470,15 @@
     "The container requires NET_ADMIN and SYS_MODULE capabilities and net.ipv4.ip_forward=1. Runtimes that cannot grant these capabilities fail to create the WireGuard interface and the UI cannot serve working tunnels.",
     "On some Windows hosts, host port 51821 falls inside a Hyper-V/WSL excluded port range. Change the host-side mapping (for example 18821:51821) if the container fails to bind.",
     "Client keys and configurations persist in wg_data. UDP port 51820 must be reachable from VPN clients. The image's latest tag tracks the v14 line; v15 is a rewrite with a different setup flow."
+  ],
+  "Tautulli": [
+    "Open http://localhost:18310 for the setup wizard login. On a new install Tautulli generates a one-time username and password and prints them to the container logs (look for the 'Setup wizard login' banner); sign in with those credentials and change them during setup.",
+    "Tautulli monitors an existing Plex Media Server. It needs the Plex server URL and token before it can show libraries, users, or playback statistics; no Plex server is bundled with this template, so the dashboard stays empty until the wizard is completed.",
+    "Configuration, the database, and generated credentials persist in the tautulli_config volume mounted at /config."
+  ],
+  "Komga": [
+    "Open http://localhost:18311. On the first visit the login page offers Create user account because the server has no users yet; create the first account there, then sign in.",
+    "Komga serves comics from library folders. Add a library in the UI and point it at /data, or place comic folders in the komga_library volume before scanning; the empty volume contains no comics.",
+    "Configuration and the database persist in komga_config, and the comic library persists in komga_library. Both volumes are required; removing them deletes the account and library data."
   ]
 }

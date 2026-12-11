@@ -2,7 +2,7 @@
 
 Generated from `templates.metadata.yaml` by `tools/validate_templates_metadata.py`.
 
-Catalog entries: **110**
+Catalog entries: **112**
 
 Unknown values are explicit. `partially_verified` means the record was derived from the catalog and checked for structural consistency, but the container was not started in a runtime.
 
@@ -110,6 +110,8 @@ Credentials shown here are local/demo values from the template. Change them befo
 | Immich | `ghcr.io/immich-app/immich-server:release` | 2283->2283/tcp | partially_verified |
 | Lidarr | `lscr.io/linuxserver/lidarr:latest` | 8686->8686/tcp | partially_verified |
 | Bazarr | `lscr.io/linuxserver/bazarr:latest` | 6767->6767/tcp | partially_verified |
+| Tautulli | `lscr.io/linuxserver/tautulli:latest` | http://localhost:18310 | verified |
+| Komga | `gotson/komga:latest` | http://localhost:18311 | verified |
 
 ## Media Automation
 
@@ -2489,3 +2491,43 @@ WireGuard VPN server with a web UI for managing clients and configurations
   - On some Windows hosts, host port 51821 falls inside a Hyper-V/WSL excluded port range. Change the host-side mapping (for example 18821:51821) if the container fails to bind.
   - Client keys and configurations persist in wg_data. UDP port 51820 must be reachable from VPN clients. The image's latest tag tracks the v14 line; v15 is a rewrite with a different setup flow.
   - wg-easy.PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+
+### Tautulli
+
+Plex media server monitoring, analytics, and notification dashboard
+
+- Image: `lscr.io/linuxserver/tautulli:latest`
+- Platform: `linux/amd64`
+- Container name: `tautulli`
+- Documentation: https://tautulli.com
+- Verification: `verified`; runtime test: `passed (app_version=v2.19.2-ls256 (LinuxServer build 2026-12-11), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/tautulli.md)`
+- Ports: 18310->8181/tcp
+- Connect: none
+- Requirements: none
+- Environment: `PUID=1000` (tautulli), `PGID=1000` (tautulli), `TZ=UTC` (tautulli)
+- Credentials: unknown
+- Volumes: `tautulli_config->/config`
+- Setup notes:
+  - Open http://localhost:18310 for the setup wizard login. On a new install Tautulli generates a one-time username and password and prints them to the container logs (look for the 'Setup wizard login' banner); sign in with those credentials and change them during setup.
+  - Tautulli monitors an existing Plex Media Server. It needs the Plex server URL and token before it can show libraries, users, or playback statistics; no Plex server is bundled with this template, so the dashboard stays empty until the wizard is completed.
+  - Configuration, the database, and generated credentials persist in the tautulli_config volume mounted at /config.
+
+### Komga
+
+Comic and manga library server with a web reader and OPDS access
+
+- Image: `gotson/komga:latest`
+- Platform: `linux/amd64`
+- Container name: `komga`
+- Documentation: https://komga.org
+- Verification: `verified`; runtime test: `passed (app_version=v1.30.3-master, windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/komga.md)`
+- Ports: 18311->25600/tcp
+- Connect: none
+- Requirements: none
+- Environment: unknown
+- Credentials: unknown
+- Volumes: `komga_config->/config`, `komga_library->/data`
+- Setup notes:
+  - Open http://localhost:18311. On the first visit the login page offers Create user account because the server has no users yet; create the first account there, then sign in.
+  - Komga serves comics from library folders. Add a library in the UI and point it at /data, or place comic folders in the komga_library volume before scanning; the empty volume contains no comics.
+  - Configuration and the database persist in komga_config, and the comic library persists in komga_library. Both volumes are required; removing them deletes the account and library data.

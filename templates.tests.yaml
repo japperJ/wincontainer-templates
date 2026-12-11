@@ -137,5 +137,21 @@
     "tested_at": "2026-12-11",
     "evidence_url": "docs/evidence/wg-easy.md",
     "reason": "The MCP run_container path cannot add NET_ADMIN or SYS_MODULE (CapAdd empty; ip link add wg0 returns Operation not permitted and /lib/modules is absent), so the container exits before the UI is reachable. Host port 51821 also falls inside this host's Windows excluded range 51776-51875; a retry on 15821 reached the same capability failure."
+  },
+  "Tautulli": {
+    "status": "passed",
+    "app_version": "v2.19.2-ls256 (LinuxServer build 2026-12-11)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/tautulli.md"
+  },
+  "Komga": {
+    "status": "passed",
+    "app_version": "v1.30.3-master",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/komga.md"
   }
 }

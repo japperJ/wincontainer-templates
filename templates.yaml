@@ -2371,3 +2371,45 @@
         restart: unless-stopped
     volumes:
       wg_data:
+
+- name: Tautulli
+  description: Plex media server monitoring, analytics, and notification dashboard
+  category: Media & Photos
+  image: lscr.io/linuxserver/tautulli:latest
+  container_name: tautulli
+  website: https://tautulli.com
+  compose: |
+    services:
+      tautulli:
+        image: lscr.io/linuxserver/tautulli:latest
+        ports:
+          - "18310:8181"
+        environment:
+          PUID: 1000
+          PGID: 1000
+          TZ: UTC
+        volumes:
+          - tautulli_config:/config
+        restart: unless-stopped
+    volumes:
+      tautulli_config:
+
+- name: Komga
+  description: Comic and manga library server with a web reader and OPDS access
+  category: Media & Photos
+  image: gotson/komga:latest
+  container_name: komga
+  website: https://komga.org
+  compose: |
+    services:
+      komga:
+        image: gotson/komga:latest
+        ports:
+          - "18311:25600"
+        volumes:
+          - komga_config:/config
+          - komga_library:/data
+        restart: unless-stopped
+    volumes:
+      komga_config:
+      komga_library:
