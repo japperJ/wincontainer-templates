@@ -8506,5 +8506,233 @@
         "evidence_url": "docs/evidence/minecraft-bedrock.md"
       }
     }
+  },
+  {
+    "name": "Valheim",
+    "image": "lloesche/valheim-server:latest",
+    "category": "Games",
+    "description": "Dedicated Valheim game server with automatic updates and world backups",
+    "container_name": "valheim",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "valheim",
+          "host": 2456,
+          "container": 2456,
+          "protocol": "udp"
+        },
+        {
+          "service": "valheim",
+          "host": 2457,
+          "container": 2457,
+          "protocol": "udp"
+        }
+      ],
+      "connect": [
+        {
+          "service": "valheim",
+          "protocol": "udp",
+          "host_port": 2456,
+          "container_port": 2456,
+          "address_hint": "localhost:2456"
+        },
+        {
+          "service": "valheim",
+          "protocol": "udp",
+          "host_port": 2457,
+          "container_port": 2457,
+          "address_hint": "localhost:2457"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "valheim",
+        "name": "SERVER_NAME",
+        "value": "WinContainers"
+      },
+      {
+        "service": "valheim",
+        "name": "WORLD_NAME",
+        "value": "WinContainers"
+      },
+      {
+        "service": "valheim",
+        "name": "SERVER_PASS",
+        "value": "change-me"
+      },
+      {
+        "service": "valheim",
+        "name": "SERVER_PUBLIC",
+        "value": "false"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "valheim",
+        "name": "SERVER_PASS",
+        "value": "change-me",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "valheim",
+        "source": "valheim_config",
+        "target": "/config",
+        "read_only": false
+      },
+      {
+        "service": "valheim",
+        "source": "valheim_data",
+        "target": "/opt/valheim",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/config",
+      "/opt/valheim"
+    ],
+    "setup_notes": [
+      "The first start downloads the Valheim dedicated server from Steam (about 2 GB) and takes several minutes; wait for the log line 'Game server connected' before joining.",
+      "Join by IP on UDP 2456. UDP 2457 is the query port and must also be reachable; SERVER_PUBLIC=false keeps the server out of the public browser.",
+      "Change SERVER_PASS before use (minimum 5 characters). World saves, admins, and backups persist in valheim_config; the downloaded server and SteamCMD cache persist in valheim_data.",
+      "valheim.SERVER_PASS is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://github.com/community-valheim-tools/valheim-server-docker"
+    ],
+    "verification": {
+      "status": "verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "passed",
+        "app_version": "WinContainers in-app session (Wincontainer MCP)",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/valheim.md"
+      }
+    }
+  },
+  {
+    "name": "Palworld",
+    "image": "thijsvanloef/palworld-server-docker:latest",
+    "category": "Games",
+    "description": "Dedicated Palworld game server with REST API and automatic backups",
+    "container_name": "palworld",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "palworld",
+          "host": 8211,
+          "container": 8211,
+          "protocol": "udp"
+        },
+        {
+          "service": "palworld",
+          "host": 27015,
+          "container": 27015,
+          "protocol": "udp"
+        }
+      ],
+      "connect": [
+        {
+          "service": "palworld",
+          "protocol": "udp",
+          "host_port": 8211,
+          "container_port": 8211,
+          "address_hint": "localhost:8211"
+        },
+        {
+          "service": "palworld",
+          "protocol": "udp",
+          "host_port": 27015,
+          "container_port": 27015,
+          "address_hint": "localhost:27015"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "palworld",
+        "name": "SERVER_NAME",
+        "value": "WinContainers"
+      },
+      {
+        "service": "palworld",
+        "name": "SERVER_PASSWORD",
+        "value": "change-me"
+      },
+      {
+        "service": "palworld",
+        "name": "ADMIN_PASSWORD",
+        "value": "change-me-admin"
+      },
+      {
+        "service": "palworld",
+        "name": "COMMUNITY",
+        "value": "false"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "palworld",
+        "name": "SERVER_PASSWORD",
+        "value": "change-me",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "palworld",
+        "name": "ADMIN_PASSWORD",
+        "value": "change-me-admin",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "palworld",
+        "source": "palworld_data",
+        "target": "/palworld",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/palworld"
+    ],
+    "setup_notes": [
+      "The first start downloads the Palworld dedicated server (about 4.5 GB) and generates the world; allow several minutes and wait for 'Running Palworld dedicated server on :8211'.",
+      "Allocate at least 8 GB RAM, preferably 16 GB or more; upstream recommends 16 GB minimum and 32 GB for stable operation.",
+      "Join on UDP 8211. UDP 27015 is the Steam query port for the community server browser. The REST API on 8212/tcp is intentionally not published.",
+      "COMMUNITY=false keeps the server out of the community browser. Change SERVER_PASSWORD and ADMIN_PASSWORD before use; saves, config, and backups persist in palworld_data.",
+      "palworld.SERVER_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "palworld.ADMIN_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://github.com/thijsvanloef/palworld-server-docker"
+    ],
+    "verification": {
+      "status": "verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "passed",
+        "app_version": "WinContainers in-app session (Wincontainer MCP)",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/palworld.md"
+      }
+    }
   }
 ]

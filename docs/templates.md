@@ -2,7 +2,7 @@
 
 Generated from `templates.metadata.yaml` by `tools/validate_templates_metadata.py`.
 
-Catalog entries: **99**
+Catalog entries: **101**
 
 Unknown values are explicit. `partially_verified` means the record was derived from the catalog and checked for structural consistency, but the container was not started in a runtime.
 
@@ -85,6 +85,8 @@ Credentials shown here are local/demo values from the template. Change them befo
 | --- | --- | --- | --- |
 | Minecraft Server | `itzg/minecraft-server:latest` | 25565->25565/tcp | partially_verified |
 | Minecraft Bedrock | `itzg/minecraft-bedrock-server:latest` | 19132->19132/tcp, 19140-19155:19140-19155->?/udp | verified |
+| Valheim | `lloesche/valheim-server:latest` | 2456->2456/udp, 2457->2457/udp | verified |
+| Palworld | `thijsvanloef/palworld-server-docker:latest` | 8211->8211/udp, 27015->27015/udp | verified |
 
 ## Home & IoT
 
@@ -2228,3 +2230,47 @@ Bedrock Edition Minecraft game server
   - The allow list is enabled by default and starts empty, so every player is refused until you add gamertags/XUIDs (allowlist add or ALLOW_LIST_USERS) or deliberately set ALLOW_LIST=false.
   - On a Docker bridge network, if clients cannot reach the UDP ports the server advertises, set SERVER_UDP_PORTS to the host LAN IP followed by the same range on both sides (for example 192.168.1.10:19140-19155:19140-19155) and recreate the container.
   - The world and server configuration persist in the minecraft_bedrock_data volume mounted at /data; removing the volume deletes the world.
+
+### Valheim
+
+Dedicated Valheim game server with automatic updates and world backups
+
+- Image: `lloesche/valheim-server:latest`
+- Platform: `linux/amd64`
+- Container name: `valheim`
+- Documentation: https://github.com/community-valheim-tools/valheim-server-docker
+- Verification: `verified`; runtime test: `passed (app_version=WinContainers in-app session (Wincontainer MCP), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/valheim.md)`
+- Ports: 2456->2456/udp, 2457->2457/udp
+- Connect: localhost:2456 (udp, 2456), localhost:2457 (udp, 2457)
+- Requirements: none
+- Environment: `SERVER_NAME=WinContainers` (valheim), `WORLD_NAME=WinContainers` (valheim), `SERVER_PASS=change-me` (valheim), `SERVER_PUBLIC=false` (valheim)
+- Credentials: `SERVER_PASS=change-me` (configured; insecure demo default)
+- Volumes: `valheim_config->/config`, `valheim_data->/opt/valheim`
+- Setup notes:
+  - The first start downloads the Valheim dedicated server from Steam (about 2 GB) and takes several minutes; wait for the log line 'Game server connected' before joining.
+  - Join by IP on UDP 2456. UDP 2457 is the query port and must also be reachable; SERVER_PUBLIC=false keeps the server out of the public browser.
+  - Change SERVER_PASS before use (minimum 5 characters). World saves, admins, and backups persist in valheim_config; the downloaded server and SteamCMD cache persist in valheim_data.
+  - valheim.SERVER_PASS is a literal demo credential from templates.yaml; replace it before non-demo use.
+
+### Palworld
+
+Dedicated Palworld game server with REST API and automatic backups
+
+- Image: `thijsvanloef/palworld-server-docker:latest`
+- Platform: `linux/amd64`
+- Container name: `palworld`
+- Documentation: https://github.com/thijsvanloef/palworld-server-docker
+- Verification: `verified`; runtime test: `passed (app_version=WinContainers in-app session (Wincontainer MCP), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/palworld.md)`
+- Ports: 8211->8211/udp, 27015->27015/udp
+- Connect: localhost:8211 (udp, 8211), localhost:27015 (udp, 27015)
+- Requirements: none
+- Environment: `SERVER_NAME=WinContainers` (palworld), `SERVER_PASSWORD=change-me` (palworld), `ADMIN_PASSWORD=change-me-admin` (palworld), `COMMUNITY=false` (palworld)
+- Credentials: `SERVER_PASSWORD=change-me` (configured; insecure demo default), `ADMIN_PASSWORD=change-me-admin` (configured; insecure demo default)
+- Volumes: `palworld_data->/palworld`
+- Setup notes:
+  - The first start downloads the Palworld dedicated server (about 4.5 GB) and generates the world; allow several minutes and wait for 'Running Palworld dedicated server on :8211'.
+  - Allocate at least 8 GB RAM, preferably 16 GB or more; upstream recommends 16 GB minimum and 32 GB for stable operation.
+  - Join on UDP 8211. UDP 27015 is the Steam query port for the community server browser. The REST API on 8212/tcp is intentionally not published.
+  - COMMUNITY=false keeps the server out of the community browser. Change SERVER_PASSWORD and ADMIN_PASSWORD before use; saves, config, and backups persist in palworld_data.
+  - palworld.SERVER_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - palworld.ADMIN_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.

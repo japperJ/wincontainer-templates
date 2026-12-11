@@ -2037,3 +2037,50 @@
           - minecraft_bedrock_data:/data
     volumes:
       minecraft_bedrock_data:
+- name: Valheim
+  description: Dedicated Valheim game server with automatic updates and world backups
+  category: Games
+  image: lloesche/valheim-server:latest
+  container_name: valheim
+  website: https://github.com/community-valheim-tools/valheim-server-docker
+  compose: |
+    services:
+      valheim:
+        image: lloesche/valheim-server:latest
+        ports:
+          - "2456:2456/udp"
+          - "2457:2457/udp"
+        environment:
+          SERVER_NAME: WinContainers
+          WORLD_NAME: WinContainers
+          SERVER_PASS: change-me
+          SERVER_PUBLIC: "false"
+        volumes:
+          - valheim_config:/config
+          - valheim_data:/opt/valheim
+    volumes:
+      valheim_config:
+      valheim_data:
+
+- name: Palworld
+  description: Dedicated Palworld game server with REST API and automatic backups
+  category: Games
+  image: thijsvanloef/palworld-server-docker:latest
+  container_name: palworld
+  website: https://github.com/thijsvanloef/palworld-server-docker
+  compose: |
+    services:
+      palworld:
+        image: thijsvanloef/palworld-server-docker:latest
+        ports:
+          - "8211:8211/udp"
+          - "27015:27015/udp"
+        environment:
+          SERVER_NAME: WinContainers
+          SERVER_PASSWORD: change-me
+          ADMIN_PASSWORD: change-me-admin
+          COMMUNITY: "false"
+        volumes:
+          - palworld_data:/palworld
+    volumes:
+      palworld_data:
