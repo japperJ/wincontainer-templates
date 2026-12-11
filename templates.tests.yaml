@@ -193,5 +193,21 @@
     "docker_version": "wslc 3.0.5.0",
     "tested_at": "2026-12-11",
     "evidence_url": "docs/evidence/maintainerr.md"
+  },
+  "Factorio": {
+    "status": "passed",
+    "app_version": "2.1.26",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/factorio.md"
+  },
+  "Terraria": {
+    "status": "passed",
+    "app_version": "TShock 6.2.1.0 / Terraria 1.4.5.8",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/terraria.md"
   }
 }

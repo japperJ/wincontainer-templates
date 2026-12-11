@@ -10269,5 +10269,196 @@
         "evidence_url": "docs/evidence/maintainerr.md"
       }
     }
+  },
+  {
+    "name": "Factorio",
+    "image": "factoriotools/factorio:latest",
+    "category": "Games",
+    "description": "Dedicated Factorio game server with automatic world generation and RCON",
+    "container_name": "factorio",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "factorio",
+          "host": 34197,
+          "container": 34197,
+          "protocol": "udp"
+        },
+        {
+          "service": "factorio",
+          "host": 27016,
+          "container": 27015,
+          "protocol": "tcp"
+        }
+      ],
+      "connect": [
+        {
+          "service": "factorio",
+          "protocol": "udp",
+          "host_port": 34197,
+          "container_port": 34197,
+          "address_hint": "localhost:34197"
+        },
+        {
+          "service": "factorio",
+          "protocol": "tcp",
+          "host_port": 27016,
+          "container_port": 27015,
+          "address_hint": "localhost:27016"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "factorio",
+        "name": "GENERATE_NEW_SAVE",
+        "value": "true"
+      },
+      {
+        "service": "factorio",
+        "name": "SAVE_NAME",
+        "value": "WinContainers"
+      },
+      {
+        "service": "factorio",
+        "name": "UPDATE_MODS_ON_START",
+        "value": "false"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "factorio",
+        "source": "factorio_data",
+        "target": "/factorio",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/factorio"
+    ],
+    "setup_notes": [
+      "The first start generates WinContainers.zip in /factorio/saves and takes about a minute; wait for the log line 'Hosting game at IP ADDR:({0.0.0.0:34197})' before connecting.",
+      "Join on UDP 34197. TCP 27016 maps to the container RCON port 27015 because host port 27015 is reserved by another catalog template; RCON is optional and its password is generated in /factorio/config/rconpw.",
+      "GENERATE_NEW_SAVE=true creates the named save only when it does not exist; later starts load WinContainers.zip. UPDATE_MODS_ON_START=false avoids the Factorio.com credentials requirement for mod updates.",
+      "The server is not publicly listed and needs no Factorio.com token for a private game. Saves, mods, and server settings persist in factorio_data."
+    ],
+    "documentation_urls": [
+      "https://factorio.com"
+    ],
+    "verification": {
+      "status": "verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "passed",
+        "app_version": "2.1.26",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/factorio.md"
+      }
+    }
+  },
+  {
+    "name": "Terraria",
+    "image": "ryshe/terraria:latest",
+    "category": "Games",
+    "description": "Dedicated Terraria game server (TShock) with a generated world",
+    "container_name": "terraria",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "terraria",
+          "host": 17777,
+          "container": 7777,
+          "protocol": "tcp"
+        }
+      ],
+      "connect": [
+        {
+          "service": "terraria",
+          "protocol": "tcp",
+          "host_port": 17777,
+          "container_port": 7777,
+          "address_hint": "localhost:17777"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "terraria",
+        "name": "WORLD_FILENAME",
+        "value": "WinContainers.wld"
+      },
+      {
+        "service": "terraria",
+        "name": "WORLD_SIZE",
+        "value": "2"
+      },
+      {
+        "service": "terraria",
+        "name": "PASSWORD",
+        "value": "change-me"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "terraria",
+        "name": "PASSWORD",
+        "value": "change-me",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "terraria",
+        "source": "terraria_data",
+        "target": "/root/.local/share/Terraria/Worlds",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/root/.local/share/Terraria/Worlds"
+    ],
+    "setup_notes": [
+      "The ryshe/terraria bootstrap reads WORLD_FILENAME but not WORLD_SIZE or PASSWORD. The -autocreate 2 command creates a medium world named WinContainers.wld on the first start and loads that world on later starts.",
+      "First start runs full world generation and prints generation progress; wait for 'Listening on port 7777' and 'Server started' (several minutes for a medium world).",
+      "Join by IP on TCP 17777 (container port 7777). This template publishes the TCP game port only; open UDP 7777 as well if your network or client requires it.",
+      "PASSWORD=change-me is not applied by the current image, so the server starts without a join password. After the first start, set Settings.ServerPassword in /root/.local/share/Terraria/Worlds/config.json and restart, or change it in-game.",
+      "The first TShock administrator is created with the one-time code in setup-code.txt (also printed in the logs): join the server and run /setup <code>. The world, config.json, whitelist, and TShock database persist in terraria_data.",
+      "terraria.PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://terraria.org"
+    ],
+    "verification": {
+      "status": "verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "passed",
+        "app_version": "TShock 6.2.1.0 / Terraria 1.4.5.8",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/terraria.md"
+      }
+    }
   }
 ]

@@ -2,7 +2,7 @@
 
 Generated from `templates.metadata.yaml` by `tools/validate_templates_metadata.py`.
 
-Catalog entries: **117**
+Catalog entries: **119**
 
 Unknown values are explicit. `partially_verified` means the record was derived from the catalog and checked for structural consistency, but the container was not started in a runtime.
 
@@ -87,6 +87,8 @@ Credentials shown here are local/demo values from the template. Change them befo
 | Minecraft Bedrock | `itzg/minecraft-bedrock-server:latest` | 19132->19132/tcp, 19140-19155:19140-19155->?/udp | verified |
 | Valheim | `lloesche/valheim-server:latest` | 2456->2456/udp, 2457->2457/udp | verified |
 | Palworld | `thijsvanloef/palworld-server-docker:latest` | 8211->8211/udp, 27015->27015/udp | verified |
+| Factorio | `factoriotools/factorio:latest` | 34197->34197/udp, 27016->27015/tcp | verified |
+| Terraria | `ryshe/terraria:latest` | 17777->7777/tcp | verified |
 
 ## Home & IoT
 
@@ -2642,3 +2644,47 @@ Rule-based cleanup that removes unwatched media from Plex, Jellyfin, and the *ar
   - The SQLite database and logs persist in maintainerr_data mounted at /opt/data. The image runs as the node user, so a bind-mount replacement must be writable by UID/GID 1000.
   - No Plex/Jellyfin server was available during the catalog test, so rule evaluation, collection cleanup, and *arr actions could not be exercised.
   - Host port 18321 avoids collisions with the other media templates; the container listens on 6246.
+
+### Factorio
+
+Dedicated Factorio game server with automatic world generation and RCON
+
+- Image: `factoriotools/factorio:latest`
+- Platform: `linux/amd64`
+- Container name: `factorio`
+- Documentation: https://factorio.com
+- Verification: `verified`; runtime test: `passed (app_version=2.1.26, windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/factorio.md)`
+- Ports: 34197->34197/udp, 27016->27015/tcp
+- Connect: localhost:34197 (udp, 34197), localhost:27016 (tcp, 27015)
+- Requirements: none
+- Environment: `GENERATE_NEW_SAVE=true` (factorio), `SAVE_NAME=WinContainers` (factorio), `UPDATE_MODS_ON_START=false` (factorio)
+- Credentials: unknown
+- Volumes: `factorio_data->/factorio`
+- Setup notes:
+  - The first start generates WinContainers.zip in /factorio/saves and takes about a minute; wait for the log line 'Hosting game at IP ADDR:({0.0.0.0:34197})' before connecting.
+  - Join on UDP 34197. TCP 27016 maps to the container RCON port 27015 because host port 27015 is reserved by another catalog template; RCON is optional and its password is generated in /factorio/config/rconpw.
+  - GENERATE_NEW_SAVE=true creates the named save only when it does not exist; later starts load WinContainers.zip. UPDATE_MODS_ON_START=false avoids the Factorio.com credentials requirement for mod updates.
+  - The server is not publicly listed and needs no Factorio.com token for a private game. Saves, mods, and server settings persist in factorio_data.
+
+### Terraria
+
+Dedicated Terraria game server (TShock) with a generated world
+
+- Image: `ryshe/terraria:latest`
+- Platform: `linux/amd64`
+- Container name: `terraria`
+- Documentation: https://terraria.org
+- Verification: `verified`; runtime test: `passed (app_version=TShock 6.2.1.0 / Terraria 1.4.5.8, windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/terraria.md)`
+- Ports: 17777->7777/tcp
+- Connect: localhost:17777 (tcp, 7777)
+- Requirements: none
+- Environment: `WORLD_FILENAME=WinContainers.wld` (terraria), `WORLD_SIZE=2` (terraria), `PASSWORD=change-me` (terraria)
+- Credentials: `PASSWORD=change-me` (configured; insecure demo default)
+- Volumes: `terraria_data->/root/.local/share/Terraria/Worlds`
+- Setup notes:
+  - The ryshe/terraria bootstrap reads WORLD_FILENAME but not WORLD_SIZE or PASSWORD. The -autocreate 2 command creates a medium world named WinContainers.wld on the first start and loads that world on later starts.
+  - First start runs full world generation and prints generation progress; wait for 'Listening on port 7777' and 'Server started' (several minutes for a medium world).
+  - Join by IP on TCP 17777 (container port 7777). This template publishes the TCP game port only; open UDP 7777 as well if your network or client requires it.
+  - PASSWORD=change-me is not applied by the current image, so the server starts without a join password. After the first start, set Settings.ServerPassword in /root/.local/share/Terraria/Worlds/config.json and restart, or change it in-game.
+  - The first TShock administrator is created with the one-time code in setup-code.txt (also printed in the logs): join the server and run /setup <code>. The world, config.json, whitelist, and TShock database persist in terraria_data.
+  - terraria.PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.

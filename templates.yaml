@@ -2503,3 +2503,51 @@
         restart: unless-stopped
     volumes:
       maintainerr_data:
+
+- name: Factorio
+  description: Dedicated Factorio game server with automatic world generation and RCON
+  category: Games
+  image: factoriotools/factorio:latest
+  container_name: factorio
+  website: https://factorio.com
+  compose: |
+    services:
+      factorio:
+        image: factoriotools/factorio:latest
+        ports:
+          - "34197:34197/udp"
+          - "27016:27015/tcp"
+        environment:
+          GENERATE_NEW_SAVE: "true"
+          SAVE_NAME: WinContainers
+          UPDATE_MODS_ON_START: "false"
+        volumes:
+          - factorio_data:/factorio
+        restart: unless-stopped
+    volumes:
+      factorio_data:
+
+- name: Terraria
+  description: Dedicated Terraria game server (TShock) with a generated world
+  category: Games
+  image: ryshe/terraria:latest
+  container_name: terraria
+  website: https://terraria.org
+  compose: |
+    services:
+      terraria:
+        image: ryshe/terraria:latest
+        ports:
+          - "17777:7777"
+        environment:
+          WORLD_FILENAME: WinContainers.wld
+          WORLD_SIZE: "2"
+          PASSWORD: change-me
+        command:
+          - "-autocreate"
+          - "2"
+        volumes:
+          - terraria_data:/root/.local/share/Terraria/Worlds
+        restart: unless-stopped
+    volumes:
+      terraria_data:

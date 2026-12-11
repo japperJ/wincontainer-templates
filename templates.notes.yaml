@@ -509,5 +509,18 @@
     "The SQLite database and logs persist in maintainerr_data mounted at /opt/data. The image runs as the node user, so a bind-mount replacement must be writable by UID/GID 1000.",
     "No Plex/Jellyfin server was available during the catalog test, so rule evaluation, collection cleanup, and *arr actions could not be exercised.",
     "Host port 18321 avoids collisions with the other media templates; the container listens on 6246."
+  ],
+  "Factorio": [
+    "The first start generates WinContainers.zip in /factorio/saves and takes about a minute; wait for the log line 'Hosting game at IP ADDR:({0.0.0.0:34197})' before connecting.",
+    "Join on UDP 34197. TCP 27016 maps to the container RCON port 27015 because host port 27015 is reserved by another catalog template; RCON is optional and its password is generated in /factorio/config/rconpw.",
+    "GENERATE_NEW_SAVE=true creates the named save only when it does not exist; later starts load WinContainers.zip. UPDATE_MODS_ON_START=false avoids the Factorio.com credentials requirement for mod updates.",
+    "The server is not publicly listed and needs no Factorio.com token for a private game. Saves, mods, and server settings persist in factorio_data."
+  ],
+  "Terraria": [
+    "The ryshe/terraria bootstrap reads WORLD_FILENAME but not WORLD_SIZE or PASSWORD. The -autocreate 2 command creates a medium world named WinContainers.wld on the first start and loads that world on later starts.",
+    "First start runs full world generation and prints generation progress; wait for 'Listening on port 7777' and 'Server started' (several minutes for a medium world).",
+    "Join by IP on TCP 17777 (container port 7777). This template publishes the TCP game port only; open UDP 7777 as well if your network or client requires it.",
+    "PASSWORD=change-me is not applied by the current image, so the server starts without a join password. After the first start, set Settings.ServerPassword in /root/.local/share/Terraria/Worlds/config.json and restart, or change it in-game.",
+    "The first TShock administrator is created with the one-time code in setup-code.txt (also printed in the logs): join the server and run /setup <code>. The world, config.json, whitelist, and TShock database persist in terraria_data."
   ]
 }
