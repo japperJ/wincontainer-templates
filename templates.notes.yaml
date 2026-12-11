@@ -152,7 +152,9 @@
   ],
   "Minecraft Server": [
     "EULA=TRUE accepts the Minecraft EULA and the server initializes its world in minecraft_data on first run.",
-    "Open the game port at host 25565. TYPE=VANILLA, VERSION=LATEST, and MEMORY=2G are configured; player access/OP credentials are not configured."
+    "Open the game port at host 25565. TYPE=VANILLA, VERSION=LATEST, and MEMORY=2G are configured; player access/OP credentials are not configured.",
+    "To run Paper, Fabric, or Forge instead of vanilla, change TYPE to PAPER, FABRIC, or FORGE and recreate the container; the minecraft_data volume is reused. Back up the world before changing TYPE or VERSION, because server software and world formats are not always interchangeable.",
+    "PAPER, FABRIC, and FORGE download extra server files during first start, and modded servers may need more than the configured MEMORY=2G; raise MEMORY if startup fails or the container is killed for running out of memory."
   ],
   "Traefik": [
     "The Docker socket is mounted read/write and no dynamic routes or provider labels are defined in this Compose record; useful routing configuration is missing.",
@@ -396,5 +398,12 @@
     "This template runs only the act_runner; it connects to an existing Gitea instance instead of starting a second one.",
     "Set GITEA_INSTANCE_URL and GITEA_RUNNER_REGISTRATION_TOKEN before starting; the token comes from Gitea Site Administration -> Actions -> Runners. The placeholder token is not valid.",
     "Runner state persists in runner_data. No ports are exposed by the runner."
+  ],
+  "Minecraft Bedrock": [
+    "EULA=TRUE accepts the Minecraft EULA. The Bedrock server software is downloaded from Mojang at startup, so the first start needs internet access and takes longer than later starts.",
+    "This image uses the NetherNet transport: clients connect to TCP 19132 for the signaling handshake, then use a UDP gameplay port from the published 19140-19155 range (SERVER_UDP_PORTS). Do not open or document only UDP 19132; that is the legacy RakNet model. Publish TCP 19132 and the full UDP range, and allow both through the host firewall.",
+    "The allow list is enabled by default and starts empty, so every player is refused until you add gamertags/XUIDs (allowlist add or ALLOW_LIST_USERS) or deliberately set ALLOW_LIST=false.",
+    "On a Docker bridge network, if clients cannot reach the UDP ports the server advertises, set SERVER_UDP_PORTS to the host LAN IP followed by the same range on both sides (for example 192.168.1.10:19140-19155:19140-19155) and recreate the container.",
+    "The world and server configuration persist in the minecraft_bedrock_data volume mounted at /data; removing the volume deletes the world."
   ]
 }

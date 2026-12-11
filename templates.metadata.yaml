@@ -3281,7 +3281,9 @@
     ],
     "setup_notes": [
       "EULA=TRUE accepts the Minecraft EULA and the server initializes its world in minecraft_data on first run.",
-      "Open the game port at host 25565. TYPE=VANILLA, VERSION=LATEST, and MEMORY=2G are configured; player access/OP credentials are not configured."
+      "Open the game port at host 25565. TYPE=VANILLA, VERSION=LATEST, and MEMORY=2G are configured; player access/OP credentials are not configured.",
+      "To run Paper, Fabric, or Forge instead of vanilla, change TYPE to PAPER, FABRIC, or FORGE and recreate the container; the minecraft_data volume is reused. Back up the world before changing TYPE or VERSION, because server software and world formats are not always interchangeable.",
+      "PAPER, FABRIC, and FORGE download extra server files during first start, and modded servers may need more than the configured MEMORY=2G; raise MEMORY if startup fails or the container is killed for running out of memory."
     ],
     "documentation_urls": [
       "https://minecraft.net"
@@ -8396,6 +8398,112 @@
       "source": "templates.yaml and repository research table",
       "runtime_test": {
         "status": "not_run"
+      }
+    }
+  },
+  {
+    "name": "Minecraft Bedrock",
+    "image": "itzg/minecraft-bedrock-server:latest",
+    "category": "Games",
+    "description": "Bedrock Edition Minecraft game server",
+    "container_name": "minecraft-bedrock",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "bedrock",
+          "host": 19132,
+          "container": 19132,
+          "protocol": "tcp"
+        },
+        {
+          "service": "bedrock",
+          "mapping": "19140-19155:19140-19155",
+          "protocol": "udp"
+        }
+      ],
+      "connect": [
+        {
+          "service": "bedrock",
+          "protocol": "tcp",
+          "host_port": 19132,
+          "container_port": 19132,
+          "address_hint": "localhost:19132"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "bedrock",
+        "name": "EULA",
+        "value": "TRUE"
+      },
+      {
+        "service": "bedrock",
+        "name": "SERVER_NAME",
+        "value": "WinContainers"
+      },
+      {
+        "service": "bedrock",
+        "name": "GAMEMODE",
+        "value": "survival"
+      },
+      {
+        "service": "bedrock",
+        "name": "DIFFICULTY",
+        "value": "normal"
+      },
+      {
+        "service": "bedrock",
+        "name": "SERVER_UDP_PORTS",
+        "value": "19140-19155"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "bedrock",
+        "source": "minecraft_bedrock_data",
+        "target": "/data",
+        "read_only": false
+      }
+    ],
+    "requirements": {
+      "eula": true
+    },
+    "data_paths": [
+      "/data"
+    ],
+    "setup_notes": [
+      "EULA=TRUE accepts the Minecraft EULA. The Bedrock server software is downloaded from Mojang at startup, so the first start needs internet access and takes longer than later starts.",
+      "This image uses the NetherNet transport: clients connect to TCP 19132 for the signaling handshake, then use a UDP gameplay port from the published 19140-19155 range (SERVER_UDP_PORTS). Do not open or document only UDP 19132; that is the legacy RakNet model. Publish TCP 19132 and the full UDP range, and allow both through the host firewall.",
+      "The allow list is enabled by default and starts empty, so every player is refused until you add gamertags/XUIDs (allowlist add or ALLOW_LIST_USERS) or deliberately set ALLOW_LIST=false.",
+      "On a Docker bridge network, if clients cannot reach the UDP ports the server advertises, set SERVER_UDP_PORTS to the host LAN IP followed by the same range on both sides (for example 192.168.1.10:19140-19155:19140-19155) and recreate the container.",
+      "The world and server configuration persist in the minecraft_bedrock_data volume mounted at /data; removing the volume deletes the world."
+    ],
+    "documentation_urls": [
+      "https://github.com/itzg/docker-minecraft-bedrock-server"
+    ],
+    "verification": {
+      "status": "verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "passed",
+        "app_version": "WinContainers in-app session (Wincontainer MCP)",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/minecraft-bedrock.md"
       }
     }
   }

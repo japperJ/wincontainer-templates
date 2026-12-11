@@ -2013,3 +2013,27 @@
         image: quay.io/keycloak/keycloak:latest
         ports:
           - "8083:8080"
+
+- name: Minecraft Bedrock
+  description: Bedrock Edition Minecraft game server
+  category: Games
+  image: itzg/minecraft-bedrock-server:latest
+  container_name: minecraft-bedrock
+  website: https://github.com/itzg/docker-minecraft-bedrock-server
+  compose: |
+    services:
+      bedrock:
+        image: itzg/minecraft-bedrock-server:latest
+        ports:
+          - "19132:19132/tcp"
+          - "19140-19155:19140-19155/udp"
+        environment:
+          EULA: "TRUE"
+          SERVER_NAME: WinContainers
+          GAMEMODE: survival
+          DIFFICULTY: normal
+          SERVER_UDP_PORTS: 19140-19155
+        volumes:
+          - minecraft_bedrock_data:/data
+    volumes:
+      minecraft_bedrock_data:

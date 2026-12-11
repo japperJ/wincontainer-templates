@@ -2,7 +2,7 @@
 
 Generated from `templates.metadata.yaml` by `tools/validate_templates_metadata.py`.
 
-Catalog entries: **98**
+Catalog entries: **99**
 
 Unknown values are explicit. `partially_verified` means the record was derived from the catalog and checked for structural consistency, but the container was not started in a runtime.
 
@@ -84,6 +84,7 @@ Credentials shown here are local/demo values from the template. Change them befo
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
 | Minecraft Server | `itzg/minecraft-server:latest` | 25565->25565/tcp | partially_verified |
+| Minecraft Bedrock | `itzg/minecraft-bedrock-server:latest` | 19132->19132/tcp, 19140-19155:19140-19155->?/udp | verified |
 
 ## Home & IoT
 
@@ -967,6 +968,8 @@ Java Edition Minecraft game server
 - Setup notes:
   - EULA=TRUE accepts the Minecraft EULA and the server initializes its world in minecraft_data on first run.
   - Open the game port at host 25565. TYPE=VANILLA, VERSION=LATEST, and MEMORY=2G are configured; player access/OP credentials are not configured.
+  - To run Paper, Fabric, or Forge instead of vanilla, change TYPE to PAPER, FABRIC, or FORGE and recreate the container; the minecraft_data volume is reused. Back up the world before changing TYPE or VERSION, because server software and world formats are not always interchangeable.
+  - PAPER, FABRIC, and FORGE download extra server files during first start, and modded servers may need more than the configured MEMORY=2G; raise MEMORY if startup fails or the container is killed for running out of memory.
 
 ### Traefik
 
@@ -2203,3 +2206,25 @@ Identity and access management provider for modern applications
 - Setup notes:
   - Open http://localhost:8083 to access the Keycloak admin console after first run.
   - No admin credentials or database are configured in this minimal Compose record; complete realm setup in the UI. Host port 8083 may conflict with Heimdall or Calibre-Web.
+
+### Minecraft Bedrock
+
+Bedrock Edition Minecraft game server
+
+- Image: `itzg/minecraft-bedrock-server:latest`
+- Platform: `linux/amd64`
+- Container name: `minecraft-bedrock`
+- Documentation: https://github.com/itzg/docker-minecraft-bedrock-server
+- Verification: `verified`; runtime test: `passed (app_version=WinContainers in-app session (Wincontainer MCP), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/minecraft-bedrock.md)`
+- Ports: 19132->19132/tcp, 19140-19155:19140-19155->?/udp
+- Connect: localhost:19132 (tcp, 19132)
+- Requirements: eula
+- Environment: `EULA=TRUE` (bedrock), `SERVER_NAME=WinContainers` (bedrock), `GAMEMODE=survival` (bedrock), `DIFFICULTY=normal` (bedrock), `SERVER_UDP_PORTS=19140-19155` (bedrock)
+- Credentials: unknown
+- Volumes: `minecraft_bedrock_data->/data`
+- Setup notes:
+  - EULA=TRUE accepts the Minecraft EULA. The Bedrock server software is downloaded from Mojang at startup, so the first start needs internet access and takes longer than later starts.
+  - This image uses the NetherNet transport: clients connect to TCP 19132 for the signaling handshake, then use a UDP gameplay port from the published 19140-19155 range (SERVER_UDP_PORTS). Do not open or document only UDP 19132; that is the legacy RakNet model. Publish TCP 19132 and the full UDP range, and allow both through the host firewall.
+  - The allow list is enabled by default and starts empty, so every player is refused until you add gamertags/XUIDs (allowlist add or ALLOW_LIST_USERS) or deliberately set ALLOW_LIST=false.
+  - On a Docker bridge network, if clients cannot reach the UDP ports the server advertises, set SERVER_UDP_PORTS to the host LAN IP followed by the same range on both sides (for example 192.168.1.10:19140-19155:19140-19155) and recreate the container.
+  - The world and server configuration persist in the minecraft_bedrock_data volume mounted at /data; removing the volume deletes the world.
