@@ -2239,3 +2239,135 @@
     volumes:
       linkwarden_data:
       linkwarden_db:
+- name: Authentik
+  description: Open-source identity provider for single sign-on, MFA, and access control
+  category: Networking & Security
+  image: ghcr.io/goauthentik/server:2026.11.0
+  container_name: authentik
+  website: https://goauthentik.io
+  compose: |
+    services:
+      postgresql:
+        image: postgres:16-alpine
+        environment:
+          POSTGRES_DB: authentik
+          POSTGRES_USER: authentik
+          POSTGRES_PASSWORD: change-me-authentik-db
+        volumes:
+          - authentik_db:/var/lib/postgresql/data
+        healthcheck:
+          test: ["CMD-SHELL", "pg_isready -d authentik -U authentik"]
+          interval: 10s
+          timeout: 5s
+          retries: 10
+      redis:
+        image: redis:alpine
+        command: --save 60 1 --loglevel warning
+        volumes:
+          - authentik_redis:/data
+        healthcheck:
+          test: ["CMD-SHELL", "redis-cli ping | grep PONG"]
+          interval: 10s
+          timeout: 5s
+          retries: 10
+      server:
+        image: ghcr.io/goauthentik/server:2026.11.0
+        container_name: authentik
+        command: server
+        environment:
+          AUTHENTIK_SECRET_KEY: change-me-authentik-secret-key-0123456789abcdefghijklmnopqrstuvwxyz
+          AUTHENTIK_POSTGRESQL__HOST: postgresql
+          AUTHENTIK_POSTGRESQL__NAME: authentik
+          AUTHENTIK_POSTGRESQL__USER: authentik
+          AUTHENTIK_POSTGRESQL__PASSWORD: change-me-authentik-db
+          AUTHENTIK_REDIS__HOST: redis
+          AUTHENTIK_STORAGE__MEDIA__FILE__PATH: /media
+        ports:
+          - "19000:9000"
+          - "19443:9443"
+        volumes:
+          - authentik_media:/media
+          - authentik_certs:/certs
+        depends_on:
+          postgresql:
+            condition: service_healthy
+          redis:
+            condition: service_healthy
+        restart: unless-stopped
+      worker:
+        image: ghcr.io/goauthentik/server:2026.11.0
+        command: worker
+        environment:
+          AUTHENTIK_SECRET_KEY: change-me-authentik-secret-key-0123456789abcdefghijklmnopqrstuvwxyz
+          AUTHENTIK_POSTGRESQL__HOST: postgresql
+          AUTHENTIK_POSTGRESQL__NAME: authentik
+          AUTHENTIK_POSTGRESQL__USER: authentik
+          AUTHENTIK_POSTGRESQL__PASSWORD: change-me-authentik-db
+          AUTHENTIK_REDIS__HOST: redis
+          AUTHENTIK_STORAGE__MEDIA__FILE__PATH: /media
+        volumes:
+          - authentik_media:/media
+          - authentik_certs:/certs
+        depends_on:
+          postgresql:
+            condition: service_healthy
+          redis:
+            condition: service_healthy
+        restart: unless-stopped
+    volumes:
+      authentik_db:
+      authentik_redis:
+      authentik_media:
+      authentik_certs:
+
+- name: Nginx Proxy Manager
+  description: Web UI for managing Nginx reverse proxy hosts and Let's Encrypt certificates
+  category: Networking & Security
+  image: jc21/nginx-proxy-manager:latest
+  container_name: nginx-proxy-manager
+  website: https://nginxproxymanager.com
+  compose: |
+    services:
+      app:
+        image: jc21/nginx-proxy-manager:latest
+        container_name: nginx-proxy-manager
+        ports:
+          - "18180:80"
+          - "18181:81"
+          - "18443:443"
+        volumes:
+          - npm_data:/data
+          - npm_letsencrypt:/etc/letsencrypt
+        restart: unless-stopped
+    volumes:
+      npm_data:
+      npm_letsencrypt:
+
+- name: wg-easy
+  description: WireGuard VPN server with a web UI for managing clients and configurations
+  category: Remote Access
+  image: ghcr.io/wg-easy/wg-easy:latest
+  container_name: wg-easy
+  website: https://github.com/wg-easy/wg-easy
+  compose: |
+    services:
+      wg-easy:
+        image: ghcr.io/wg-easy/wg-easy:latest
+        container_name: wg-easy
+        environment:
+          WG_HOST: localhost
+          PASSWORD: change-me
+        ports:
+          - "51821:51821/tcp"
+          - "51820:51820/udp"
+        cap_add:
+          - NET_ADMIN
+          - SYS_MODULE
+        sysctls:
+          - net.ipv4.ip_forward=1
+          - net.ipv4.conf.all.src_valid_mark=1
+        volumes:
+          - wg_data:/etc/wireguard
+        restart: unless-stopped
+    volumes:
+      wg_data:

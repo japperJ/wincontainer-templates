@@ -451,5 +451,24 @@
     "Linkwarden stores accounts, links, and collections in PostgreSQL (linkwarden_db) and archived pages, previews, and screenshots in linkwarden_data, mounted at /data (archive files live under /data/data/archives).",
     "This minimal stack omits Meilisearch. Bookmarking, archiving, and login work without it, but full-text search is limited; add a getmeili/meilisearch service and set MEILI_HOST and MEILI_MASTER_KEY to enable it.",
     "The first start applies 100+ Prisma migrations and can take a minute before the login page responds. Host port 18241 maps to container port 3000 (HTTP)."
+  ],
+  "Authentik": [
+    "Open http://localhost:19000 for the initial setup. authentik prompts for an admin email, password, and base URL, then signs in as akadmin; there is no preconfigured admin password.",
+    "The bundled PostgreSQL and Redis services must be healthy before the server starts. The first start runs database migrations and can take several minutes on a cold machine.",
+    "AUTHENTIK_SECRET_KEY, AUTHENTIK_POSTGRESQL__PASSWORD, and POSTGRES_PASSWORD are literal demo values. Replace them before exposing authentik beyond localhost; changing the secret key invalidates active sessions.",
+    "Host ports 19000 and 19443 map to the container's HTTP 9000 and HTTPS 9443 listeners. The HTTPS listener presents an authentik self-signed certificate until a trusted certificate is configured.",
+    "AUTHENTIK_STORAGE__MEDIA__FILE__PATH=/media makes the authentik_media volume hold uploaded application and source icons; configuration itself lives in PostgreSQL. The worker runs without the Docker socket, so outposts must be deployed manually."
+  ],
+  "Nginx Proxy Manager": [
+    "Open http://localhost:18181 for the admin UI. A fresh npm_data volume shows a create-admin form instead of a login page; the account you save becomes the administrator. Upstream documents admin@example.com / changeme as the default for an existing database.",
+    "Host port 18180 serves HTTP 80 and shows the default NPM welcome page until a proxy host is created. Host port 18443 maps to HTTPS 443 and only serves traffic after a proxy host with a certificate exists; before that Nginx rejects TLS handshakes for localhost.",
+    "Proxy host configuration, users, and the SQLite database persist in npm_data. Certificates and Let's Encrypt state persist in npm_letsencrypt; back up both before upgrading.",
+    "Do not expose the admin UI on port 18181 without changing the admin password and restricting network access."
+  ],
+  "wg-easy": [
+    "Open http://localhost:51821 and sign in with PASSWORD (change-me). Set WG_HOST to a public hostname or IP before creating client configurations; localhost only works for clients on this machine.",
+    "The container requires NET_ADMIN and SYS_MODULE capabilities and net.ipv4.ip_forward=1. Runtimes that cannot grant these capabilities fail to create the WireGuard interface and the UI cannot serve working tunnels.",
+    "On some Windows hosts, host port 51821 falls inside a Hyper-V/WSL excluded port range. Change the host-side mapping (for example 18821:51821) if the container fails to bind.",
+    "Client keys and configurations persist in wg_data. UDP port 51820 must be reachable from VPN clients. The image's latest tag tracks the v14 line; v15 is a rewrite with a different setup flow."
   ]
 }

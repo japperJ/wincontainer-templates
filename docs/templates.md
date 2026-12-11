@@ -2,7 +2,7 @@
 
 Generated from `templates.metadata.yaml` by `tools/validate_templates_metadata.py`.
 
-Catalog entries: **107**
+Catalog entries: **110**
 
 Unknown values are explicit. `partially_verified` means the record was derived from the catalog and checked for structural consistency, but the container was not started in a runtime.
 
@@ -148,6 +148,8 @@ Credentials shown here are local/demo values from the template. Change them befo
 | Traefik | `traefik:latest` | http://localhost:443, http://localhost:80, http://localhost:8080 | partially_verified |
 | Vault | `vault:latest` | http://localhost:8200 | partially_verified |
 | Keycloak | `quay.io/keycloak/keycloak:latest` | http://localhost:8083 | partially_verified |
+| Authentik | `ghcr.io/goauthentik/server:2026.11.0` | http://localhost:19000 | verified |
+| Nginx Proxy Manager | `jc21/nginx-proxy-manager:latest` | http://localhost:18180, http://localhost:18443 | verified |
 
 ## Notes & Knowledge
 
@@ -182,6 +184,7 @@ Credentials shown here are local/demo values from the template. Change them befo
 | --- | --- | --- | --- |
 | Headscale | `headscale/headscale:latest` | http://localhost:8080 | verified |
 | RustDesk Server | `rustdesk/rustdesk-server:latest` | 21115->21115/tcp, 21116->21116/tcp, 21116->21116/udp, 21118->21118/tcp, 21117->21117/tcp, 21119->21119/tcp | partially_verified |
+| wg-easy | `ghcr.io/wg-easy/wg-easy:latest` | 51821->51821/tcp, 51820->51820/udp | partially_verified |
 
 ## Web & CMS
 
@@ -2413,3 +2416,76 @@ Collaborative bookmark manager that preserves pages and screenshots
   - linkwarden.NEXTAUTH_SECRET is a literal demo credential from templates.yaml; replace it before non-demo use.
   - db.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
   - db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+
+### Authentik
+
+Open-source identity provider for single sign-on, MFA, and access control
+
+- Image: `ghcr.io/goauthentik/server:2026.11.0`
+- Platform: `linux/amd64`
+- Container name: `authentik`
+- Documentation: https://goauthentik.io
+- Verification: `verified`; runtime test: `passed (app_version=WinContainers in-app session (Wincontainer MCP), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/authentik.md)`
+- Ports: 19000->9000/tcp, 19443->9443/tcp
+- Connect: none
+- Requirements: none
+- Environment: `POSTGRES_DB=authentik` (postgresql), `POSTGRES_USER=authentik` (postgresql), `POSTGRES_PASSWORD=change-me-authentik-db` (postgresql), `AUTHENTIK_SECRET_KEY=change-me-authentik-secret-key-0123456789abcdefghijklmnopqrstuvwxyz` (server), `AUTHENTIK_POSTGRESQL__HOST=postgresql` (server), `AUTHENTIK_POSTGRESQL__NAME=authentik` (server), `AUTHENTIK_POSTGRESQL__USER=authentik` (server), `AUTHENTIK_POSTGRESQL__PASSWORD=change-me-authentik-db` (server), `AUTHENTIK_REDIS__HOST=redis` (server), `AUTHENTIK_STORAGE__MEDIA__FILE__PATH=/media` (server), `AUTHENTIK_SECRET_KEY=change-me-authentik-secret-key-0123456789abcdefghijklmnopqrstuvwxyz` (worker), `AUTHENTIK_POSTGRESQL__HOST=postgresql` (worker), `AUTHENTIK_POSTGRESQL__NAME=authentik` (worker), `AUTHENTIK_POSTGRESQL__USER=authentik` (worker), `AUTHENTIK_POSTGRESQL__PASSWORD=change-me-authentik-db` (worker), `AUTHENTIK_REDIS__HOST=redis` (worker), `AUTHENTIK_STORAGE__MEDIA__FILE__PATH=/media` (worker)
+- Credentials: `POSTGRES_USER=authentik` (configured; insecure demo default), `POSTGRES_PASSWORD=change-me-authentik-db` (configured; insecure demo default), `AUTHENTIK_SECRET_KEY=change-me-authentik-secret-key-0123456789abcdefghijklmnopqrstuvwxyz` (configured; insecure demo default), `AUTHENTIK_POSTGRESQL__USER=authentik` (configured; insecure demo default), `AUTHENTIK_POSTGRESQL__PASSWORD=change-me-authentik-db` (configured; insecure demo default), `AUTHENTIK_SECRET_KEY=change-me-authentik-secret-key-0123456789abcdefghijklmnopqrstuvwxyz` (configured; insecure demo default), `AUTHENTIK_POSTGRESQL__USER=authentik` (configured; insecure demo default), `AUTHENTIK_POSTGRESQL__PASSWORD=change-me-authentik-db` (configured; insecure demo default)
+- Volumes: `authentik_db->/var/lib/postgresql/data`, `authentik_redis->/data`, `authentik_media->/media`, `authentik_certs->/certs`, `authentik_media->/media`, `authentik_certs->/certs`
+- Setup notes:
+  - Open http://localhost:19000 for the initial setup. authentik prompts for an admin email, password, and base URL, then signs in as akadmin; there is no preconfigured admin password.
+  - The bundled PostgreSQL and Redis services must be healthy before the server starts. The first start runs database migrations and can take several minutes on a cold machine.
+  - AUTHENTIK_SECRET_KEY, AUTHENTIK_POSTGRESQL__PASSWORD, and POSTGRES_PASSWORD are literal demo values. Replace them before exposing authentik beyond localhost; changing the secret key invalidates active sessions.
+  - Host ports 19000 and 19443 map to the container's HTTP 9000 and HTTPS 9443 listeners. The HTTPS listener presents an authentik self-signed certificate until a trusted certificate is configured.
+  - AUTHENTIK_STORAGE__MEDIA__FILE__PATH=/media makes the authentik_media volume hold uploaded application and source icons; configuration itself lives in PostgreSQL. The worker runs without the Docker socket, so outposts must be deployed manually.
+  - postgresql.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - postgresql.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - server.AUTHENTIK_SECRET_KEY is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - server.AUTHENTIK_POSTGRESQL__USER is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - server.AUTHENTIK_POSTGRESQL__PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - worker.AUTHENTIK_SECRET_KEY is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - worker.AUTHENTIK_POSTGRESQL__USER is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - worker.AUTHENTIK_POSTGRESQL__PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+
+### Nginx Proxy Manager
+
+Web UI for managing Nginx reverse proxy hosts and Let's Encrypt certificates
+
+- Image: `jc21/nginx-proxy-manager:latest`
+- Platform: `linux/amd64`
+- Container name: `nginx-proxy-manager`
+- Documentation: https://nginxproxymanager.com
+- Verification: `verified`; runtime test: `passed (app_version=WinContainers in-app session (Wincontainer MCP), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/nginx-proxy-manager.md)`
+- Ports: 18180->80/tcp, 18181->81/tcp, 18443->443/tcp
+- Connect: none
+- Requirements: none
+- Environment: unknown
+- Credentials: unknown
+- Volumes: `npm_data->/data`, `npm_letsencrypt->/etc/letsencrypt`
+- Setup notes:
+  - Open http://localhost:18181 for the admin UI. A fresh npm_data volume shows a create-admin form instead of a login page; the account you save becomes the administrator. Upstream documents admin@example.com / changeme as the default for an existing database.
+  - Host port 18180 serves HTTP 80 and shows the default NPM welcome page until a proxy host is created. Host port 18443 maps to HTTPS 443 and only serves traffic after a proxy host with a certificate exists; before that Nginx rejects TLS handshakes for localhost.
+  - Proxy host configuration, users, and the SQLite database persist in npm_data. Certificates and Let's Encrypt state persist in npm_letsencrypt; back up both before upgrading.
+  - Do not expose the admin UI on port 18181 without changing the admin password and restricting network access.
+
+### wg-easy
+
+WireGuard VPN server with a web UI for managing clients and configurations
+
+- Image: `ghcr.io/wg-easy/wg-easy:latest`
+- Platform: `linux/amd64`
+- Container name: `wg-easy`
+- Documentation: https://github.com/wg-easy/wg-easy
+- Verification: `partially_verified`; runtime test: `failed (app_version=WinContainers in-app session (Wincontainer MCP), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/wg-easy.md, reason=The MCP run_container path cannot add NET_ADMIN or SYS_MODULE (CapAdd empty; ip link add wg0 returns Operation not permitted and /lib/modules is absent), so the container exits before the UI is reachable. Host port 51821 also falls inside this host's Windows excluded range 51776-51875; a retry on 15821 reached the same capability failure.)`
+- Ports: 51821->51821/tcp, 51820->51820/udp
+- Connect: localhost:51820 (udp, 51820)
+- Requirements: none
+- Environment: `WG_HOST=localhost` (wg-easy), `PASSWORD=change-me` (wg-easy)
+- Credentials: `PASSWORD=change-me` (configured; insecure demo default)
+- Volumes: `wg_data->/etc/wireguard`
+- Setup notes:
+  - Open http://localhost:51821 and sign in with PASSWORD (change-me). Set WG_HOST to a public hostname or IP before creating client configurations; localhost only works for clients on this machine.
+  - The container requires NET_ADMIN and SYS_MODULE capabilities and net.ipv4.ip_forward=1. Runtimes that cannot grant these capabilities fail to create the WireGuard interface and the UI cannot serve working tunnels.
+  - On some Windows hosts, host port 51821 falls inside a Hyper-V/WSL excluded port range. Change the host-side mapping (for example 18821:51821) if the container fails to bind.
+  - Client keys and configurations persist in wg_data. UDP port 51820 must be reachable from VPN clients. The image's latest tag tracks the v14 line; v15 is a rewrite with a different setup flow.
+  - wg-easy.PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.

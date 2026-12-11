@@ -9309,5 +9309,440 @@
         "evidence_url": "docs/evidence/linkwarden.md"
       }
     }
+  },
+  {
+    "name": "Authentik",
+    "image": "ghcr.io/goauthentik/server:2026.11.0",
+    "category": "Networking & Security",
+    "description": "Open-source identity provider for single sign-on, MFA, and access control",
+    "container_name": "authentik",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [
+        "http://localhost:19000"
+      ],
+      "ports": [
+        {
+          "service": "server",
+          "host": 19000,
+          "container": 9000,
+          "protocol": "tcp",
+          "url": "http://localhost:19000"
+        },
+        {
+          "service": "server",
+          "host": 19443,
+          "container": 9443,
+          "protocol": "tcp"
+        }
+      ],
+      "connect": []
+    },
+    "environment": [
+      {
+        "service": "postgresql",
+        "name": "POSTGRES_DB",
+        "value": "authentik"
+      },
+      {
+        "service": "postgresql",
+        "name": "POSTGRES_USER",
+        "value": "authentik"
+      },
+      {
+        "service": "postgresql",
+        "name": "POSTGRES_PASSWORD",
+        "value": "change-me-authentik-db"
+      },
+      {
+        "service": "server",
+        "name": "AUTHENTIK_SECRET_KEY",
+        "value": "change-me-authentik-secret-key-0123456789abcdefghijklmnopqrstuvwxyz"
+      },
+      {
+        "service": "server",
+        "name": "AUTHENTIK_POSTGRESQL__HOST",
+        "value": "postgresql"
+      },
+      {
+        "service": "server",
+        "name": "AUTHENTIK_POSTGRESQL__NAME",
+        "value": "authentik"
+      },
+      {
+        "service": "server",
+        "name": "AUTHENTIK_POSTGRESQL__USER",
+        "value": "authentik"
+      },
+      {
+        "service": "server",
+        "name": "AUTHENTIK_POSTGRESQL__PASSWORD",
+        "value": "change-me-authentik-db"
+      },
+      {
+        "service": "server",
+        "name": "AUTHENTIK_REDIS__HOST",
+        "value": "redis"
+      },
+      {
+        "service": "server",
+        "name": "AUTHENTIK_STORAGE__MEDIA__FILE__PATH",
+        "value": "/media"
+      },
+      {
+        "service": "worker",
+        "name": "AUTHENTIK_SECRET_KEY",
+        "value": "change-me-authentik-secret-key-0123456789abcdefghijklmnopqrstuvwxyz"
+      },
+      {
+        "service": "worker",
+        "name": "AUTHENTIK_POSTGRESQL__HOST",
+        "value": "postgresql"
+      },
+      {
+        "service": "worker",
+        "name": "AUTHENTIK_POSTGRESQL__NAME",
+        "value": "authentik"
+      },
+      {
+        "service": "worker",
+        "name": "AUTHENTIK_POSTGRESQL__USER",
+        "value": "authentik"
+      },
+      {
+        "service": "worker",
+        "name": "AUTHENTIK_POSTGRESQL__PASSWORD",
+        "value": "change-me-authentik-db"
+      },
+      {
+        "service": "worker",
+        "name": "AUTHENTIK_REDIS__HOST",
+        "value": "redis"
+      },
+      {
+        "service": "worker",
+        "name": "AUTHENTIK_STORAGE__MEDIA__FILE__PATH",
+        "value": "/media"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "postgresql",
+        "name": "POSTGRES_USER",
+        "value": "authentik",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "postgresql",
+        "name": "POSTGRES_PASSWORD",
+        "value": "change-me-authentik-db",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "server",
+        "name": "AUTHENTIK_SECRET_KEY",
+        "value": "change-me-authentik-secret-key-0123456789abcdefghijklmnopqrstuvwxyz",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "server",
+        "name": "AUTHENTIK_POSTGRESQL__USER",
+        "value": "authentik",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "server",
+        "name": "AUTHENTIK_POSTGRESQL__PASSWORD",
+        "value": "change-me-authentik-db",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "worker",
+        "name": "AUTHENTIK_SECRET_KEY",
+        "value": "change-me-authentik-secret-key-0123456789abcdefghijklmnopqrstuvwxyz",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "worker",
+        "name": "AUTHENTIK_POSTGRESQL__USER",
+        "value": "authentik",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "worker",
+        "name": "AUTHENTIK_POSTGRESQL__PASSWORD",
+        "value": "change-me-authentik-db",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "postgresql",
+        "source": "authentik_db",
+        "target": "/var/lib/postgresql/data",
+        "read_only": false
+      },
+      {
+        "service": "redis",
+        "source": "authentik_redis",
+        "target": "/data",
+        "read_only": false
+      },
+      {
+        "service": "server",
+        "source": "authentik_media",
+        "target": "/media",
+        "read_only": false
+      },
+      {
+        "service": "server",
+        "source": "authentik_certs",
+        "target": "/certs",
+        "read_only": false
+      },
+      {
+        "service": "worker",
+        "source": "authentik_media",
+        "target": "/media",
+        "read_only": false
+      },
+      {
+        "service": "worker",
+        "source": "authentik_certs",
+        "target": "/certs",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/certs",
+      "/data",
+      "/media",
+      "/var/lib/postgresql/data"
+    ],
+    "setup_notes": [
+      "Open http://localhost:19000 for the initial setup. authentik prompts for an admin email, password, and base URL, then signs in as akadmin; there is no preconfigured admin password.",
+      "The bundled PostgreSQL and Redis services must be healthy before the server starts. The first start runs database migrations and can take several minutes on a cold machine.",
+      "AUTHENTIK_SECRET_KEY, AUTHENTIK_POSTGRESQL__PASSWORD, and POSTGRES_PASSWORD are literal demo values. Replace them before exposing authentik beyond localhost; changing the secret key invalidates active sessions.",
+      "Host ports 19000 and 19443 map to the container's HTTP 9000 and HTTPS 9443 listeners. The HTTPS listener presents an authentik self-signed certificate until a trusted certificate is configured.",
+      "AUTHENTIK_STORAGE__MEDIA__FILE__PATH=/media makes the authentik_media volume hold uploaded application and source icons; configuration itself lives in PostgreSQL. The worker runs without the Docker socket, so outposts must be deployed manually.",
+      "postgresql.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "postgresql.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "server.AUTHENTIK_SECRET_KEY is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "server.AUTHENTIK_POSTGRESQL__USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "server.AUTHENTIK_POSTGRESQL__PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "worker.AUTHENTIK_SECRET_KEY is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "worker.AUTHENTIK_POSTGRESQL__USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "worker.AUTHENTIK_POSTGRESQL__PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://goauthentik.io"
+    ],
+    "verification": {
+      "status": "verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "passed",
+        "app_version": "WinContainers in-app session (Wincontainer MCP)",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/authentik.md"
+      }
+    }
+  },
+  {
+    "name": "Nginx Proxy Manager",
+    "image": "jc21/nginx-proxy-manager:latest",
+    "category": "Networking & Security",
+    "description": "Web UI for managing Nginx reverse proxy hosts and Let's Encrypt certificates",
+    "container_name": "nginx-proxy-manager",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [
+        "http://localhost:18180",
+        "http://localhost:18443"
+      ],
+      "ports": [
+        {
+          "service": "app",
+          "host": 18180,
+          "container": 80,
+          "protocol": "tcp",
+          "url": "http://localhost:18180"
+        },
+        {
+          "service": "app",
+          "host": 18181,
+          "container": 81,
+          "protocol": "tcp"
+        },
+        {
+          "service": "app",
+          "host": 18443,
+          "container": 443,
+          "protocol": "tcp",
+          "url": "http://localhost:18443"
+        }
+      ],
+      "connect": []
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "app",
+        "source": "npm_data",
+        "target": "/data",
+        "read_only": false
+      },
+      {
+        "service": "app",
+        "source": "npm_letsencrypt",
+        "target": "/etc/letsencrypt",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/data",
+      "/etc/letsencrypt"
+    ],
+    "setup_notes": [
+      "Open http://localhost:18181 for the admin UI. A fresh npm_data volume shows a create-admin form instead of a login page; the account you save becomes the administrator. Upstream documents admin@example.com / changeme as the default for an existing database.",
+      "Host port 18180 serves HTTP 80 and shows the default NPM welcome page until a proxy host is created. Host port 18443 maps to HTTPS 443 and only serves traffic after a proxy host with a certificate exists; before that Nginx rejects TLS handshakes for localhost.",
+      "Proxy host configuration, users, and the SQLite database persist in npm_data. Certificates and Let's Encrypt state persist in npm_letsencrypt; back up both before upgrading.",
+      "Do not expose the admin UI on port 18181 without changing the admin password and restricting network access."
+    ],
+    "documentation_urls": [
+      "https://nginxproxymanager.com"
+    ],
+    "verification": {
+      "status": "verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "passed",
+        "app_version": "WinContainers in-app session (Wincontainer MCP)",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/nginx-proxy-manager.md"
+      }
+    }
+  },
+  {
+    "name": "wg-easy",
+    "image": "ghcr.io/wg-easy/wg-easy:latest",
+    "category": "Remote Access",
+    "description": "WireGuard VPN server with a web UI for managing clients and configurations",
+    "container_name": "wg-easy",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [],
+      "ports": [
+        {
+          "service": "wg-easy",
+          "host": 51821,
+          "container": 51821,
+          "protocol": "tcp"
+        },
+        {
+          "service": "wg-easy",
+          "host": 51820,
+          "container": 51820,
+          "protocol": "udp"
+        }
+      ],
+      "connect": [
+        {
+          "service": "wg-easy",
+          "protocol": "udp",
+          "host_port": 51820,
+          "container_port": 51820,
+          "address_hint": "localhost:51820"
+        }
+      ]
+    },
+    "environment": [
+      {
+        "service": "wg-easy",
+        "name": "WG_HOST",
+        "value": "localhost"
+      },
+      {
+        "service": "wg-easy",
+        "name": "PASSWORD",
+        "value": "change-me"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "wg-easy",
+        "name": "PASSWORD",
+        "value": "change-me",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "wg-easy",
+        "source": "wg_data",
+        "target": "/etc/wireguard",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/etc/wireguard"
+    ],
+    "setup_notes": [
+      "Open http://localhost:51821 and sign in with PASSWORD (change-me). Set WG_HOST to a public hostname or IP before creating client configurations; localhost only works for clients on this machine.",
+      "The container requires NET_ADMIN and SYS_MODULE capabilities and net.ipv4.ip_forward=1. Runtimes that cannot grant these capabilities fail to create the WireGuard interface and the UI cannot serve working tunnels.",
+      "On some Windows hosts, host port 51821 falls inside a Hyper-V/WSL excluded port range. Change the host-side mapping (for example 18821:51821) if the container fails to bind.",
+      "Client keys and configurations persist in wg_data. UDP port 51820 must be reachable from VPN clients. The image's latest tag tracks the v14 line; v15 is a rewrite with a different setup flow.",
+      "wg-easy.PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://github.com/wg-easy/wg-easy"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "failed",
+        "app_version": "WinContainers in-app session (Wincontainer MCP)",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/wg-easy.md",
+        "reason": "The MCP run_container path cannot add NET_ADMIN or SYS_MODULE (CapAdd empty; ip link add wg0 returns Operation not permitted and /lib/modules is absent), so the container exits before the UI is reachable. Host port 51821 also falls inside this host's Windows excluded range 51776-51875; a retry on 15821 reached the same capability failure."
+      }
+    }
   }
 ]
