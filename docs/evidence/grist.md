@@ -77,3 +77,6 @@ persist across a container restart in `grist_data`.
 
 Removed container `grist-test` and volume `grist_data`. No custom network was
 created. The pulled image was kept for reuse.
+
+Final cleanup check: no `grist-test` container, `grist_data` volume, test
+network, or browser tab remains.

@@ -51,6 +51,9 @@ No Docmost template, metadata entry, setup note, or runtime test record was
 added. No container, volume, network, or browser tab was created for Docmost,
 so there is nothing to clean up.
 
+Final cleanup check: no `docmost-test` container, volume, network, or browser
+tab exists.
+
 ## Revisit criteria
 
 If the product later decides it wants a Confluence-style wiki where local

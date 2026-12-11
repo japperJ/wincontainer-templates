@@ -53,3 +53,6 @@ browser's local storage, which is expected for this template.
 
 Removed container `excalidraw-test`. No volume or network was created. The
 pulled image was kept for reuse.
+
+Final cleanup check: no `excalidraw-test` container, test volume, test network,
+or browser tab remains.
