@@ -47,7 +47,7 @@ Credentials shown here are local/demo values from the template. Change them befo
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
 | Jenkins | `jenkins/jenkins:lts` | http://localhost:8082 | partially_verified |
-| Gitea + Runner | `gitea/gitea:latest` | http://localhost:3002 | partially_verified |
+| Gitea Actions Runner | `gitea/act_runner:latest` | unknown | partially_verified |
 
 ## CMS
 
@@ -272,14 +272,14 @@ Credentials shown here are local/demo values from the template. Change them befo
 
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
-| PhotoPrism | `photoprism/photoprism:latest` | http://localhost:2342 | unknown |
+| PhotoPrism | `photoprism/photoprism:latest` | http://localhost:2342 | verified |
 | Immich | `ghcr.io/immich-app/immich-server:release` | 2283->2283/tcp | partially_verified |
 
 ## Productivity
 
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
-| Nextcloud | `nextcloud:latest` | http://localhost:8080 | unknown |
+| Nextcloud | `nextcloud:latest` | http://localhost:8080 | verified |
 | Vaultwarden | `vaultwarden/server:latest` | http://localhost:8084 | partially_verified |
 
 ## Recipes
@@ -323,7 +323,7 @@ Credentials shown here are local/demo values from the template. Change them befo
 
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
-| Headscale | `headscale/headscale:latest` | http://localhost:8080 | unknown |
+| Headscale | `headscale/headscale:latest` | http://localhost:8080 | verified |
 
 ## Video Surveillance
 
@@ -355,10 +355,13 @@ Each entry below preserves configured environment, credentials, volumes, setup n
 High-performance static web server and reverse proxy
 
 - Image: `nginx:latest`
+- Platform: `linux/amd64`
 - Container name: `nginx-web`
 - Documentation: https://nginx.org
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8080->80/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: unknown
@@ -371,10 +374,13 @@ High-performance static web server and reverse proxy
 Popular open-source web server
 
 - Image: `httpd:latest`
+- Platform: `linux/amd64`
 - Container name: `apache-web`
 - Documentation: https://httpd.apache.org
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8080->80/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: unknown
@@ -387,10 +393,13 @@ Popular open-source web server
 Automatic HTTPS web server
 
 - Image: `caddy:latest`
+- Platform: `linux/amd64`
 - Container name: `caddy-web`
 - Documentation: https://caddyserver.com
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8080->80/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `./Caddyfile->/etc/caddy/Caddyfile`
@@ -403,10 +412,13 @@ Automatic HTTPS web server
 Advanced open-source relational database
 
 - Image: `postgres:16`
+- Platform: `linux/amd64`
 - Container name: `postgres`
 - Documentation: https://postgresql.org
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 5432->5432/tcp
+- Connect: none
+- Requirements: none
 - Environment: `POSTGRES_PASSWORD=postgres` (db)
 - Credentials: `POSTGRES_PASSWORD=postgres` (configured; insecure demo default)
 - Volumes: `pg_data->/var/lib/postgresql/data`
@@ -420,10 +432,13 @@ Advanced open-source relational database
 Popular open-source relational database
 
 - Image: `mysql:8`
+- Platform: `linux/amd64`
 - Container name: `mysql`
 - Documentation: https://mysql.com
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 3306->3306/tcp
+- Connect: none
+- Requirements: none
 - Environment: `MYSQL_ROOT_PASSWORD=root` (db), `MYSQL_DATABASE=app` (db)
 - Credentials: `MYSQL_ROOT_PASSWORD=root` (configured; insecure demo default)
 - Volumes: `mysql_data->/var/lib/mysql`
@@ -437,10 +452,13 @@ Popular open-source relational database
 Community-developed MySQL-compatible database
 
 - Image: `mariadb:lts`
+- Platform: `linux/amd64`
 - Container name: `mariadb`
 - Documentation: https://mariadb.org
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 3307->3306/tcp
+- Connect: none
+- Requirements: none
 - Environment: `MYSQL_ROOT_PASSWORD=root` (db), `MYSQL_DATABASE=app` (db)
 - Credentials: `MYSQL_ROOT_PASSWORD=root` (configured; insecure demo default)
 - Volumes: `mariadb_data->/var/lib/mysql`
@@ -454,10 +472,13 @@ Community-developed MySQL-compatible database
 In-memory data structure store, cache, and message broker
 
 - Image: `redis:latest`
+- Platform: `linux/amd64`
 - Container name: `redis`
 - Documentation: https://redis.io
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 6379->6379/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: unknown
@@ -470,10 +491,13 @@ In-memory data structure store, cache, and message broker
 Document-oriented NoSQL database
 
 - Image: `mongo:7`
+- Platform: `linux/amd64`
 - Container name: `mongo`
 - Documentation: https://mongodb.com
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 27017->27017/tcp
+- Connect: none
+- Requirements: none
 - Environment: `MONGO_INITDB_ROOT_USERNAME=admin` (db), `MONGO_INITDB_ROOT_PASSWORD=password` (db)
 - Credentials: `MONGO_INITDB_ROOT_USERNAME=admin` (configured; insecure demo default), `MONGO_INITDB_ROOT_PASSWORD=password` (configured; insecure demo default)
 - Volumes: `mongo_data->/data/db`
@@ -488,10 +512,13 @@ Document-oriented NoSQL database
 Lightweight container management UI
 
 - Image: `portainer/portainer-ce:latest`
+- Platform: `linux/amd64`
 - Container name: `portainer`
 - Documentation: https://portainer.io
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 9000->9000/tcp
+- Connect: none
+- Requirements: docker_socket
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `/var/run/docker.sock->/var/run/docker.sock`
@@ -505,10 +532,13 @@ Lightweight container management UI
 Automatically update running containers
 
 - Image: `containrrr/watchtower:latest`
+- Platform: `linux/amd64`
 - Container name: `watchtower`
 - Documentation: https://containrrr.dev/watchtower
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: unknown
+- Connect: none
+- Requirements: docker_socket
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `/var/run/docker.sock->/var/run/docker.sock`
@@ -522,10 +552,13 @@ Automatically update running containers
 Realtime log viewer for containers
 
 - Image: `amir20/dozzle:latest`
+- Platform: `linux/amd64`
 - Container name: `dozzle`
 - Documentation: https://dozzle.dev
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8081->8080/tcp
+- Connect: none
+- Requirements: docker_socket
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `/var/run/docker.sock->/var/run/docker.sock`
@@ -539,10 +572,13 @@ Realtime log viewer for containers
 Open-source home automation platform
 
 - Image: `ghcr.io/home-assistant/home-assistant:stable`
+- Platform: `linux/amd64`
 - Container name: `homeassistant`
 - Documentation: https://home-assistant.io
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8123->8123/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `./config->/config`
@@ -555,10 +591,13 @@ Open-source home automation platform
 Workflow automation with visual editor
 
 - Image: `n8nio/n8n:latest`
+- Platform: `linux/amd64`
 - Container name: `n8n`
 - Documentation: https://n8n.io
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 5678->5678/tcp
+- Connect: none
+- Requirements: none
 - Environment: `N8N_HOST=localhost` (n8n), `N8N_PORT=5678` (n8n)
 - Credentials: unknown
 - Volumes: `n8n_data->/home/node/.n8n`
@@ -571,10 +610,13 @@ Workflow automation with visual editor
 Low-code programming for event-driven applications
 
 - Image: `nodered/node-red:latest`
+- Platform: `linux/amd64`
 - Container name: `nodered`
 - Documentation: https://nodered.org
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 1880->1880/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `nodered_data->/data`
@@ -587,10 +629,13 @@ Low-code programming for event-driven applications
 Simple static homepage for your server
 
 - Image: `b4bz/homer:latest`
+- Platform: `linux/amd64`
 - Container name: `homer`
 - Documentation: https://github.com/bastienwirtz/homer
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8082->8080/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `./config->/www/assets`
@@ -603,10 +648,13 @@ Simple static homepage for your server
 Application dashboard for your homelab
 
 - Image: `linuxserver/heimdall:latest`
+- Platform: `linux/amd64`
 - Container name: `heimdall`
 - Documentation: https://heimdall.site
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8083->80/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `heimdall_config->/config`
@@ -619,10 +667,13 @@ Application dashboard for your homelab
 Free media server for streaming
 
 - Image: `jellyfin/jellyfin:latest`
+- Platform: `linux/amd64`
 - Container name: `jellyfin`
 - Documentation: https://jellyfin.org
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8096->8096/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `jellyfin_config->/config`, `/path/to/media->/media`
@@ -636,10 +687,13 @@ Free media server for streaming
 Stream your media collection anywhere
 
 - Image: `plexinc/pms-docker:latest`
+- Platform: `linux/amd64`
 - Container name: `plex`
 - Documentation: https://plex.tv
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 32400->32400/tcp
+- Connect: none
+- Requirements: none
 - Environment: `TZ=UTC` (plex)
 - Credentials: unknown
 - Volumes: `plex_config->/config`, `/path/to/media->/data`
@@ -653,10 +707,13 @@ Stream your media collection anywhere
 Analytics and monitoring dashboards
 
 - Image: `grafana/grafana:latest`
+- Platform: `linux/amd64`
 - Container name: `grafana`
 - Documentation: https://grafana.com
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 3000->3000/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `grafana_data->/var/lib/grafana`
@@ -669,10 +726,13 @@ Analytics and monitoring dashboards
 Metrics collection and alerting toolkit
 
 - Image: `prom/prometheus:latest`
+- Platform: `linux/amd64`
 - Container name: `prometheus`
 - Documentation: https://prometheus.io
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 9090->9090/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `./prometheus.yml->/etc/prometheus/prometheus.yml`
@@ -685,10 +745,13 @@ Metrics collection and alerting toolkit
 Self-hosted uptime monitoring
 
 - Image: `louislam/uptime-kuma:latest`
+- Platform: `linux/amd64`
 - Container name: `uptime-kuma`
 - Documentation: https://github.com/louislam/uptime-kuma
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 3001->3001/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `uptime_kuma_data->/app/data`
@@ -701,28 +764,37 @@ Self-hosted uptime monitoring
 Self-hosted file sync and share platform
 
 - Image: `nextcloud:latest`
+- Platform: `linux/amd64`
 - Container name: `nextcloud`
 - Documentation: https://nextcloud.com
-- Verification: `unknown`; runtime test: `unknown`
+- Verification: `verified`; runtime test: `passed (app_version=WinContainers in-app session (Wincontainer MCP), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/nextcloud.md)`
 - Ports: 8080->80/tcp
-- Environment: `MYSQL_HOST=db` (nextcloud), `MYSQL_DATABASE=nextcloud` (nextcloud), `MYSQL_USER=nextcloud` (nextcloud), `MYSQL_PASSWORD=nextcloud` (nextcloud)
-- Credentials: `MYSQL_USER=nextcloud` (configured; insecure demo default), `MYSQL_PASSWORD=nextcloud` (configured; insecure demo default)
-- Volumes: `nextcloud_data->/var/www/html`
+- Connect: none
+- Requirements: none
+- Environment: `MYSQL_HOST=db` (nextcloud), `MYSQL_DATABASE=nextcloud` (nextcloud), `MYSQL_USER=nextcloud` (nextcloud), `MYSQL_PASSWORD=nextcloud` (nextcloud), `MARIADB_ROOT_PASSWORD=nextcloud` (db), `MARIADB_DATABASE=nextcloud` (db), `MARIADB_USER=nextcloud` (db), `MARIADB_PASSWORD=nextcloud` (db)
+- Credentials: `MYSQL_USER=nextcloud` (configured; insecure demo default), `MYSQL_PASSWORD=nextcloud` (configured; insecure demo default), `MARIADB_ROOT_PASSWORD=nextcloud` (configured; insecure demo default), `MARIADB_USER=nextcloud` (configured; insecure demo default), `MARIADB_PASSWORD=nextcloud` (configured; insecure demo default)
+- Volumes: `nextcloud_data->/var/www/html`, `nextcloud_db->/var/lib/mysql`
 - Setup notes:
-  - Known blocker: the Compose record references database host db but does not define a db service, so first-run installation cannot complete as written.
-  - The configured nextcloud/nextcloud database credentials are demo values. Add and configure a compatible database service before use; exact database setup is otherwise unknown.
+  - The bundled MariaDB service initializes database nextcloud, and the app waits for its healthcheck before starting.
+  - Open http://localhost:8080 and complete the Nextcloud installer. Database user/password are demo values; change them before exposing the service.
   - nextcloud.MYSQL_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
   - nextcloud.MYSQL_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - db.MARIADB_ROOT_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - db.MARIADB_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - db.MARIADB_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
 
 ### Vaultwarden
 
 Lightweight Bitwarden-compatible password manager
 
 - Image: `vaultwarden/server:latest`
+- Platform: `linux/amd64`
 - Container name: `vaultwarden`
 - Documentation: https://github.com/dani-garcia/vaultwarden
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8084->80/tcp
+- Connect: none
+- Requirements: none
 - Environment: `SIGNUPS_ALLOWED=true` (vaultwarden)
 - Credentials: unknown
 - Volumes: `vaultwarden_data->/data`
@@ -735,10 +807,13 @@ Lightweight Bitwarden-compatible password manager
 Network-wide ad blocking and DNS sinkhole
 
 - Image: `pihole/pihole:latest`
+- Platform: `linux/amd64`
 - Container name: `pihole`
 - Documentation: https://pi-hole.net
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 53->53/tcp, 53->53/udp, 8085->80/tcp
+- Connect: localhost:53 (udp, 53)
+- Requirements: none
 - Environment: `TZ=UTC` (pihole), `WEBPASSWORD=admin` (pihole)
 - Credentials: `WEBPASSWORD=admin` (configured; insecure demo default)
 - Volumes: `pihole_config->/etc/pihole`
@@ -752,10 +827,13 @@ Network-wide ad blocking and DNS sinkhole
 Network-wide ad and tracker blocking DNS server
 
 - Image: `adguard/adguardhome:latest`
+- Platform: `linux/amd64`
 - Container name: `adguard`
 - Documentation: https://adguard.com/adguard-home
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 53->53/tcp, 53->53/udp, 8086->80/tcp
+- Connect: localhost:53 (udp, 53)
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `adguard_data->/opt/adguardhome/work`
@@ -768,10 +846,13 @@ Network-wide ad and tracker blocking DNS server
 Lightweight self-hosted Git service
 
 - Image: `gitea/gitea:latest`
+- Platform: `linux/amd64`
 - Container name: `gitea`
 - Documentation: https://about.gitea.com
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 3000->3000/tcp, 2222->22/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `gitea_data->/data`, `/etc/timezone->/etc/timezone`, `/etc/localtime->/etc/localtime`
@@ -786,10 +867,13 @@ Lightweight self-hosted Git service
 Open-source CMS and blogging platform
 
 - Image: `wordpress:latest`
+- Platform: `linux/amd64`
 - Container name: `wordpress`
 - Documentation: https://wordpress.org
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8080->80/tcp
+- Connect: none
+- Requirements: none
 - Environment: `WORDPRESS_DB_HOST=db` (wordpress), `WORDPRESS_DB_USER=wordpress` (wordpress), `WORDPRESS_DB_PASSWORD=wordpress` (wordpress), `WORDPRESS_DB_NAME=wordpress` (wordpress), `MYSQL_DATABASE=wordpress` (db), `MYSQL_USER=wordpress` (db), `MYSQL_PASSWORD=wordpress` (db), `MYSQL_RANDOM_ROOT_PASSWORD=1` (db)
 - Credentials: `WORDPRESS_DB_USER=wordpress` (configured; insecure demo default), `WORDPRESS_DB_PASSWORD=wordpress` (configured; insecure demo default), `MYSQL_USER=wordpress` (configured; insecure demo default), `MYSQL_PASSWORD=wordpress` (configured; insecure demo default), `MYSQL_RANDOM_ROOT_PASSWORD=1` (configured; insecure demo default)
 - Volumes: `wordpress_data->/var/www/html`, `wp_db->/var/lib/mysql`
@@ -807,10 +891,13 @@ Open-source CMS and blogging platform
 Modern publishing platform for newsletters and content
 
 - Image: `ghost:5-alpine`
+- Platform: `linux/amd64`
 - Container name: `ghost`
 - Documentation: https://ghost.org
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 2368->2368/tcp
+- Connect: none
+- Requirements: none
 - Environment: `database__client=mysql` (ghost), `database__connection__host=db` (ghost), `database__connection__user=root` (ghost), `database__connection__password=example` (ghost), `database__connection__database=ghost` (ghost), `url=http://localhost:2368` (ghost), `MYSQL_ROOT_PASSWORD=example` (db)
 - Credentials: `database__connection__user=root` (configured; insecure demo default), `database__connection__password=example` (configured; insecure demo default), `MYSQL_ROOT_PASSWORD=example` (configured; insecure demo default)
 - Volumes: `ghost_data->/var/lib/ghost/content`, `ghost_db->/var/lib/mysql`
@@ -826,10 +913,13 @@ Modern publishing platform for newsletters and content
 Privacy-friendly web analytics platform
 
 - Image: `matomo:latest`
+- Platform: `linux/amd64`
 - Container name: `matomo`
 - Documentation: https://matomo.org
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8080->80/tcp
+- Connect: none
+- Requirements: none
 - Environment: `MATOMO_DATABASE_HOST=db` (matomo), `MATOMO_DATABASE_ADAPTER=pdo_mysql` (matomo), `MATOMO_DATABASE_TABLES_PREFIX=matomo_` (matomo), `MATOMO_DATABASE_USERNAME=matomo` (matomo), `MATOMO_DATABASE_PASSWORD=matomo` (matomo), `MATOMO_DATABASE_DBNAME=matomo` (matomo), `MYSQL_DATABASE=matomo` (db), `MYSQL_USER=matomo` (db), `MYSQL_PASSWORD=matomo` (db), `MYSQL_ROOT_PASSWORD=root` (db)
 - Credentials: `MATOMO_DATABASE_USERNAME=matomo` (configured; insecure demo default), `MATOMO_DATABASE_PASSWORD=matomo` (configured; insecure demo default), `MYSQL_USER=matomo` (configured; insecure demo default), `MYSQL_PASSWORD=matomo` (configured; insecure demo default), `MYSQL_ROOT_PASSWORD=root` (configured; insecure demo default)
 - Volumes: `matomo_data->/var/www/html`, `matomo_db->/var/lib/mysql`
@@ -847,10 +937,13 @@ Privacy-friendly web analytics platform
 Self-hosted personal finance manager
 
 - Image: `fireflyiii/core:latest`
+- Platform: `linux/amd64`
 - Container name: `firefly`
 - Documentation: https://firefly-iii.org
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8080->8080/tcp
+- Connect: none
+- Requirements: none
 - Environment: `APP_ENV=production` (firefly), `APP_DEBUG=false` (firefly), `APP_KEY=SomeRandomStringOf32CharsExactly` (firefly), `APP_URL=http://localhost:8080` (firefly), `DB_CONNECTION=pgsql` (firefly), `DB_HOST=db` (firefly), `DB_PORT=5432` (firefly), `DB_DATABASE=firefly` (firefly), `DB_USERNAME=firefly` (firefly), `DB_PASSWORD=firefly_pass` (firefly), `POSTGRES_DB=firefly` (db), `POSTGRES_USER=firefly` (db), `POSTGRES_PASSWORD=firefly_pass` (db)
 - Credentials: `APP_KEY=SomeRandomStringOf32CharsExactly` (configured; insecure demo default), `DB_USERNAME=firefly` (configured; insecure demo default), `DB_PASSWORD=firefly_pass` (configured; insecure demo default), `POSTGRES_USER=firefly` (configured; insecure demo default), `POSTGRES_PASSWORD=firefly_pass` (configured; insecure demo default)
 - Volumes: `firefly_upload->/var/www/html/storage/upload`, `firefly_db->/var/lib/postgresql/data`
@@ -868,10 +961,13 @@ Self-hosted personal finance manager
 VS Code in the browser
 
 - Image: `lscr.io/linuxserver/code-server:latest`
+- Platform: `linux/amd64`
 - Container name: `code-server`
 - Documentation: https://coder.com
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8443->8443/tcp
+- Connect: none
+- Requirements: none
 - Environment: `PUID=1000` (code-server), `PGID=1000` (code-server), `TZ=UTC` (code-server), `PASSWORD=password` (code-server), `SUDO_PASSWORD=password` (code-server), `DEFAULT_WORKSPACE=/config/workspace` (code-server)
 - Credentials: `PASSWORD=password` (configured; insecure demo default), `SUDO_PASSWORD=password` (configured; insecure demo default)
 - Volumes: `code_server_config->/config`
@@ -886,10 +982,13 @@ VS Code in the browser
 TV show download automation and library manager
 
 - Image: `lscr.io/linuxserver/sonarr:latest`
+- Platform: `linux/amd64`
 - Container name: `sonarr`
 - Documentation: https://sonarr.tv
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8989->8989/tcp
+- Connect: none
+- Requirements: none
 - Environment: `PUID=1000` (sonarr), `PGID=1000` (sonarr), `TZ=UTC` (sonarr)
 - Credentials: unknown
 - Volumes: `sonarr_config->/config`, `/path/to/data->/data`
@@ -903,10 +1002,13 @@ TV show download automation and library manager
 Movie download automation and library manager
 
 - Image: `lscr.io/linuxserver/radarr:latest`
+- Platform: `linux/amd64`
 - Container name: `radarr`
 - Documentation: https://radarr.video
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 7878->7878/tcp
+- Connect: none
+- Requirements: none
 - Environment: `PUID=1000` (radarr), `PGID=1000` (radarr), `TZ=UTC` (radarr)
 - Credentials: unknown
 - Volumes: `radarr_config->/config`, `/path/to/data->/data`
@@ -920,10 +1022,13 @@ Movie download automation and library manager
 Centralized indexer manager for media automation
 
 - Image: `lscr.io/linuxserver/prowlarr:latest`
+- Platform: `linux/amd64`
 - Container name: `prowlarr`
 - Documentation: https://prowlarr.com
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 9696->9696/tcp
+- Connect: none
+- Requirements: none
 - Environment: `PUID=1000` (prowlarr), `PGID=1000` (prowlarr), `TZ=UTC` (prowlarr)
 - Credentials: unknown
 - Volumes: `prowlarr_config->/config`
@@ -936,10 +1041,13 @@ Centralized indexer manager for media automation
 Open-source music server and streamer
 
 - Image: `deluan/navidrome:latest`
+- Platform: `linux/amd64`
 - Container name: `navidrome`
 - Documentation: https://navidrome.org
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 4533->4533/tcp
+- Connect: none
+- Requirements: none
 - Environment: `ND_SCANSCHEDULE=1h` (navidrome), `ND_LOGLEVEL=info` (navidrome)
 - Credentials: unknown
 - Volumes: `navidrome_data->/data`, `/path/to/music->/music`
@@ -953,15 +1061,18 @@ Open-source music server and streamer
 AI-powered photo management application
 
 - Image: `photoprism/photoprism:latest`
+- Platform: `linux/amd64`
 - Container name: `photoprism`
 - Documentation: https://photoprism.app
-- Verification: `unknown`; runtime test: `unknown`
+- Verification: `verified`; runtime test: `passed (app_version=WinContainers in-app session (Wincontainer MCP), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/photoprism.md)`
 - Ports: 2342->2342/tcp
-- Environment: `PHOTOPRISM_ADMIN_PASSWORD=admin` (photoprism), `PHOTOPRISM_DATABASE_DRIVER=mysql` (photoprism), `PHOTOPRISM_DATABASE_SERVER=db:4001` (photoprism), `PHOTOPRISM_DATABASE_NAME=photoprism` (photoprism), `PHOTOPRISM_DATABASE_USER=photoprism` (photoprism), `PHOTOPRISM_DATABASE_PASSWORD=photoprism` (photoprism), `MYSQL_ROOT_PASSWORD=root` (db), `MYSQL_DATABASE=photoprism` (db), `MYSQL_USER=photoprism` (db), `MYSQL_PASSWORD=photoprism` (db)
+- Connect: none
+- Requirements: none
+- Environment: `PHOTOPRISM_ADMIN_PASSWORD=admin` (photoprism), `PHOTOPRISM_DATABASE_DRIVER=mysql` (photoprism), `PHOTOPRISM_DATABASE_SERVER=db:3306` (photoprism), `PHOTOPRISM_DATABASE_NAME=photoprism` (photoprism), `PHOTOPRISM_DATABASE_USER=photoprism` (photoprism), `PHOTOPRISM_DATABASE_PASSWORD=photoprism` (photoprism), `MYSQL_ROOT_PASSWORD=root` (db), `MYSQL_DATABASE=photoprism` (db), `MYSQL_USER=photoprism` (db), `MYSQL_PASSWORD=photoprism` (db)
 - Credentials: `PHOTOPRISM_ADMIN_PASSWORD=admin` (configured; insecure demo default), `PHOTOPRISM_DATABASE_USER=photoprism` (configured; insecure demo default), `PHOTOPRISM_DATABASE_PASSWORD=photoprism` (configured; insecure demo default), `MYSQL_ROOT_PASSWORD=root` (configured; insecure demo default), `MYSQL_USER=photoprism` (configured; insecure demo default), `MYSQL_PASSWORD=photoprism` (configured; insecure demo default)
 - Volumes: `photoprism_data->/photoprism/storage`, `/path/to/photos->/photoprism/originals`, `photoprism_db->/var/lib/mysql`
 - Setup notes:
-  - Known blocker: PHOTOPRISM_DATABASE_SERVER is set to db:4001, while the bundled MariaDB service exposes its normal container port; database connectivity is therefore expected to fail as written.
+  - The bundled MariaDB service is reached at db:3306; allow it to initialize before opening http://localhost:2342.
   - Admin password and database credentials are demo values. Replace /path/to/photos with the host originals directory before use.
   - photoprism.PHOTOPRISM_ADMIN_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
   - photoprism.PHOTOPRISM_DATABASE_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
@@ -976,10 +1087,13 @@ AI-powered photo management application
 Self-hosted wiki and documentation platform
 
 - Image: `lscr.io/linuxserver/bookstack:latest`
+- Platform: `linux/amd64`
 - Container name: `bookstack`
 - Documentation: https://bookstackapp.com
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 6875->80/tcp
+- Connect: none
+- Requirements: none
 - Environment: `PUID=1000` (bookstack), `PGID=1000` (bookstack), `TZ=UTC` (bookstack), `APP_URL=http://localhost:6875` (bookstack), `DB_HOST=db` (bookstack), `DB_USER=bookstack` (bookstack), `DB_PASS=bookstack` (bookstack), `DB_DATABASE=bookstack` (bookstack), `MYSQL_ROOT_PASSWORD=root` (db), `MYSQL_DATABASE=bookstack` (db), `MYSQL_USER=bookstack` (db), `MYSQL_PASSWORD=bookstack` (db)
 - Credentials: `DB_USER=bookstack` (configured; insecure demo default), `DB_PASS=bookstack` (configured; insecure demo default), `MYSQL_ROOT_PASSWORD=root` (configured; insecure demo default), `MYSQL_USER=bookstack` (configured; insecure demo default), `MYSQL_PASSWORD=bookstack` (configured; insecure demo default)
 - Volumes: `bookstack_data->/config`, `bookstack_db->/var/lib/mysql`
@@ -997,10 +1111,13 @@ Self-hosted wiki and documentation platform
 Java Edition Minecraft game server
 
 - Image: `itzg/minecraft-server:latest`
+- Platform: `linux/amd64`
 - Container name: `minecraft`
 - Documentation: https://minecraft.net
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 25565->25565/tcp
+- Connect: localhost:25565 (tcp, 25565)
+- Requirements: eula
 - Environment: `EULA=TRUE` (minecraft), `TYPE=VANILLA` (minecraft), `VERSION=LATEST` (minecraft), `MEMORY=2G` (minecraft)
 - Credentials: unknown
 - Volumes: `minecraft_data->/data`
@@ -1013,10 +1130,13 @@ Java Edition Minecraft game server
 Cloud-native reverse proxy and load balancer
 
 - Image: `traefik:latest`
+- Platform: `linux/amd64`
 - Container name: `traefik`
 - Documentation: https://traefik.io
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 80->80/tcp, 443->443/tcp, 8080->8080/tcp
+- Connect: none
+- Requirements: docker_socket
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `/var/run/docker.sock->/var/run/docker.sock`, `traefik_config->/etc/traefik`
@@ -1030,10 +1150,13 @@ Cloud-native reverse proxy and load balancer
 Real-time server monitoring and dashboards
 
 - Image: `netdata/netdata:latest`
+- Platform: `linux/amd64`
 - Container name: `netdata`
 - Documentation: https://netdata.cloud
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 19999->19999/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `/etc/passwd->/host/etc/passwd`, `/etc/group->/host/etc/group`, `/proc->/host/proc`, `/sys->/host/sys`
@@ -1050,10 +1173,13 @@ Real-time server monitoring and dashboards
 Lightweight self-hosted Git service
 
 - Image: `codeberg.org/forgejo/forgejo:latest`
+- Platform: `linux/amd64`
 - Container name: `forgejo`
 - Documentation: https://forgejo.org
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 3000->3000/tcp, 2222->22/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `forgejo_data->/data`
@@ -1066,10 +1192,13 @@ Lightweight self-hosted Git service
 Continuous peer-to-peer file synchronization
 
 - Image: `syncthing/syncthing:latest`
+- Platform: `linux/amd64`
 - Container name: `syncthing`
 - Documentation: https://syncthing.net
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8384->8384/tcp, 22000->22000/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `syncthing_data->/var/syncthing`
@@ -1082,10 +1211,13 @@ Continuous peer-to-peer file synchronization
 Web-based file management interface
 
 - Image: `filebrowser/filebrowser:latest`
+- Platform: `linux/amd64`
 - Container name: `filebrowser`
 - Documentation: https://filebrowser.org
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8080->80/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `filebrowser_data->/srv`, `filebrowser_database->/database`
@@ -1098,10 +1230,13 @@ Web-based file management interface
 Document management with OCR and full-text search
 
 - Image: `ghcr.io/paperless-ngx/paperless-ngx:latest`
+- Platform: `linux/amd64`
 - Container name: `paperless`
 - Documentation: https://docs.paperless-ngx.com
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8000->8000/tcp
+- Connect: none
+- Requirements: none
 - Environment: `PAPERLESS_REDIS=redis://broker:6379` (paperless), `PAPERLESS_DBHOST=db` (paperless), `PAPERLESS_URL=http://localhost:8000` (paperless), `POSTGRES_DB=paperless` (db), `POSTGRES_USER=paperless` (db), `POSTGRES_PASSWORD=paperless` (db)
 - Credentials: `POSTGRES_USER=paperless` (configured; insecure demo default), `POSTGRES_PASSWORD=paperless` (configured; insecure demo default)
 - Volumes: `paperless_data->/usr/src/paperless/data`, `paperless_media->/usr/src/paperless/media`, `paperless_db->/var/lib/postgresql/data`
@@ -1116,10 +1251,13 @@ Document management with OCR and full-text search
 Self-hosted PDF editing and conversion toolkit
 
 - Image: `stirlingtools/stirling-pdf:latest`
+- Platform: `linux/amd64`
 - Container name: `stirling-pdf`
 - Documentation: https://stirlingpdf.com
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8080->8080/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `stirling_data->/configs`
@@ -1132,10 +1270,13 @@ Self-hosted PDF editing and conversion toolkit
 Self-hosted recipe manager and meal planner
 
 - Image: `ghcr.io/mealie-recipes/mealie:latest`
+- Platform: `linux/amd64`
 - Container name: `mealie`
 - Documentation: https://mealie.io
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 9000->9000/tcp
+- Connect: none
+- Requirements: none
 - Environment: `ALLOW_SIGNUP=false` (mealie), `TZ=UTC` (mealie)
 - Credentials: unknown
 - Volumes: `mealie_data->/app/data`
@@ -1148,10 +1289,13 @@ Self-hosted recipe manager and meal planner
 Open-source task and project management platform
 
 - Image: `vikunja/vikunja:latest`
+- Platform: `linux/amd64`
 - Container name: `vikunja`
 - Documentation: https://vikunja.io
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 3456->3456/tcp
+- Connect: none
+- Requirements: none
 - Environment: `VIKUNJA_SERVICE_PUBLICURL=http://localhost:3456` (vikunja)
 - Credentials: unknown
 - Volumes: `vikunja_data->/app/vikunja/files`
@@ -1164,10 +1308,13 @@ Open-source task and project management platform
 Fast self-hosted note-taking and knowledge capture
 
 - Image: `ghcr.io/usememos/memos:stable`
+- Platform: `linux/amd64`
 - Container name: `memos`
 - Documentation: https://www.usememos.com
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 5230->5230/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `memos_data->/var/opt/memos`
@@ -1180,10 +1327,13 @@ Fast self-hosted note-taking and knowledge capture
 Privacy-respecting metasearch engine
 
 - Image: `searxng/searxng:latest`
+- Platform: `linux/amd64`
 - Container name: `searxng`
 - Documentation: https://searxng.org
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8080->8080/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `searxng_config->/etc/searxng`
@@ -1196,10 +1346,13 @@ Privacy-respecting metasearch engine
 Simple self-hosted push notification service
 
 - Image: `binwiederhier/ntfy:latest`
+- Platform: `linux/amd64`
 - Container name: `ntfy`
 - Documentation: https://ntfy.sh
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8080->80/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `ntfy_cache->/var/cache/ntfy`
@@ -1212,10 +1365,13 @@ Simple self-hosted push notification service
 Self-hosted real-time push notification server
 
 - Image: `gotify/server:latest`
+- Platform: `linux/amd64`
 - Container name: `gotify`
 - Documentation: https://gotify.net
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8080->80/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `gotify_data->/app/data`
@@ -1228,10 +1384,13 @@ Self-hosted real-time push notification server
 Self-hosted audiobook and podcast server
 
 - Image: `ghcr.io/advplyr/audiobookshelf:latest`
+- Platform: `linux/amd64`
 - Container name: `audiobookshelf`
 - Documentation: https://www.audiobookshelf.org
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8080->80/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `audiobookshelf_config->/config`, `audiobookshelf_metadata->/metadata`, `/path/to/audiobooks->/audiobooks`, `/path/to/podcasts->/podcasts`
@@ -1246,10 +1405,13 @@ Self-hosted audiobook and podcast server
 Web-based e-book library manager and reader
 
 - Image: `lscr.io/linuxserver/calibre-web:latest`
+- Platform: `linux/amd64`
 - Container name: `calibre-web`
 - Documentation: https://github.com/janeczsupreme/calibre-web
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8083->8083/tcp
+- Connect: none
+- Requirements: none
 - Environment: `PUID=1000` (calibre-web), `PGID=1000` (calibre-web), `TZ=UTC` (calibre-web)
 - Credentials: unknown
 - Volumes: `calibre_config->/config`, `/path/to/books->/books`
@@ -1263,10 +1425,13 @@ Web-based e-book library manager and reader
 Media request and discovery tool for Jellyfin and Plex
 
 - Image: `fallenbagel/jellyseerr:latest`
+- Platform: `linux/amd64`
 - Container name: `jellyseerr`
 - Documentation: https://github.com/Fallenbagel/jellyseerr
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 5055->5055/tcp
+- Connect: none
+- Requirements: none
 - Environment: `LOG_LEVEL=info` (jellyseerr), `TZ=UTC` (jellyseerr)
 - Credentials: unknown
 - Volumes: `jellyseerr_config->/app/config`
@@ -1279,10 +1444,13 @@ Media request and discovery tool for Jellyfin and Plex
 Open-source BitTorrent client with web interface
 
 - Image: `lscr.io/linuxserver/qbittorrent:latest`
+- Platform: `linux/amd64`
 - Container name: `qbittorrent`
 - Documentation: https://www.qbittorrent.org
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8080->8080/tcp, 6881->6881/tcp
+- Connect: none
+- Requirements: none
 - Environment: `PUID=1000` (qbittorrent), `PGID=1000` (qbittorrent), `TZ=UTC` (qbittorrent), `WEBUI_PORT=8080` (qbittorrent)
 - Credentials: unknown
 - Volumes: `qbittorrent_config->/config`, `/path/to/data->/data`
@@ -1296,10 +1464,13 @@ Open-source BitTorrent client with web interface
 Usenet download client with web interface
 
 - Image: `lscr.io/linuxserver/sabnzbd:latest`
+- Platform: `linux/amd64`
 - Container name: `sabnzbd`
 - Documentation: https://sabnzbd.org
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8080->8080/tcp
+- Connect: none
+- Requirements: none
 - Environment: `PUID=1000` (sabnzbd), `PGID=1000` (sabnzbd), `TZ=UTC` (sabnzbd)
 - Credentials: unknown
 - Volumes: `sabnzbd_config->/config`, `/path/to/data->/data`
@@ -1313,10 +1484,13 @@ Usenet download client with web interface
 HomeKit bridge for smart home devices
 
 - Image: `homebridge/homebridge:latest`
+- Platform: `linux/amd64`
 - Container name: `homebridge`
 - Documentation: https://homebridge.io
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8581->8581/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `homebridge_data->/homebridge`
@@ -1329,10 +1503,13 @@ HomeKit bridge for smart home devices
 Lightweight MQTT message broker
 
 - Image: `eclipse-mosquitto:2`
+- Platform: `linux/amd64`
 - Container name: `mosquitto`
 - Documentation: https://mosquitto.org
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 1883->1883/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `mosquitto_data->/mosquitto/data`, `mosquitto_config->/mosquitto/config`
@@ -1345,26 +1522,33 @@ Lightweight MQTT message broker
 Zigbee to MQTT bridge for smart home devices
 
 - Image: `koenkk/zigbee2mqtt:latest`
+- Platform: `linux/amd64`
 - Container name: `zigbee2mqtt`
 - Documentation: https://www.zigbee2mqtt.io
-- Verification: `unknown`; runtime test: `unknown`
+- Verification: `unknown`; runtime test: `failed (app_version=WinContainers in-app session (Wincontainer MCP), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/zigbee2mqtt.md, reason=Bundled Mosquitto broker verified, but the bridge needs a Zigbee coordinator. WSLC has no USB passthrough; expose the adapter over TCP.)`
 - Ports: 8080->8080/tcp
+- Connect: none
+- Requirements: none
 - Environment: `TZ=UTC` (zigbee2mqtt)
 - Credentials: unknown
-- Volumes: `zigbee2mqtt_data->/app/data`
+- Volumes: `zigbee2mqtt_data->/app/data`, `mosquitto_data->/mosquitto/data`, `mosquitto_config->/mosquitto/config`
 - Setup notes:
-  - Known missing dependencies: no MQTT broker service or broker configuration is included; provide a reachable broker before first run.
-  - Known host dependency: no Zigbee coordinator device is mapped. Configure the adapter path and /app/data settings before use; login behavior is unknown.
+  - The bundled Mosquitto broker starts alongside Zigbee2MQTT. In /app/data/configuration.yaml set mqtt.server to mqtt://mqtt:1883.
+  - A Zigbee coordinator is required. USB passthrough is not available in WinContainers (WSLC), so expose the adapter over TCP (for example with ser2net) and set serial.port to tcp://<host>:<port>. The bridge cannot start fully without a coordinator.
+  - Mosquitto starts without authentication or a supplied mosquitto.conf; configure credentials before exposing port 1883.
 
 ### MinIO
 
 S3-compatible object storage server
 
 - Image: `quay.io/minio/minio:latest`
+- Platform: `linux/amd64`
 - Container name: `minio`
 - Documentation: https://min.io
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 9000->9000/tcp, 9001->9001/tcp
+- Connect: none
+- Requirements: none
 - Environment: `MINIO_ROOT_USER=minioadmin` (minio), `MINIO_ROOT_PASSWORD=minioadmin` (minio)
 - Credentials: `MINIO_ROOT_USER=minioadmin` (configured; insecure demo default), `MINIO_ROOT_PASSWORD=minioadmin` (configured; insecure demo default)
 - Volumes: `minio_data->/data`
@@ -1379,10 +1563,13 @@ S3-compatible object storage server
 Reliable open-source message broker with management UI
 
 - Image: `rabbitmq:4-management`
+- Platform: `linux/amd64`
 - Container name: `rabbitmq`
 - Documentation: https://www.rabbitmq.com
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 5672->5672/tcp, 15672->15672/tcp
+- Connect: none
+- Requirements: none
 - Environment: `RABBITMQ_DEFAULT_USER=rabbitmq` (rabbitmq), `RABBITMQ_DEFAULT_PASS=rabbitmq` (rabbitmq)
 - Credentials: `RABBITMQ_DEFAULT_USER=rabbitmq` (configured; insecure demo default), `RABBITMQ_DEFAULT_PASS=rabbitmq` (configured; insecure demo default)
 - Volumes: `rabbitmq_data->/var/lib/rabbitmq`
@@ -1397,10 +1584,13 @@ Reliable open-source message broker with management UI
 Self-hosted web interface for local and remote AI models
 
 - Image: `ghcr.io/open-webui/open-webui:main`
+- Platform: `linux/amd64`
 - Container name: `open-webui`
 - Documentation: https://openwebui.com
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 3000->8080/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `open_webui_data->/app/backend/data`
@@ -1413,10 +1603,13 @@ Self-hosted web interface for local and remote AI models
 Local large language model runtime
 
 - Image: `ollama/ollama:latest`
+- Platform: `linux/amd64`
 - Container name: `ollama`
 - Documentation: https://ollama.com
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 11434->11434/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `ollama_data->/root/.ollama`
@@ -1429,26 +1622,61 @@ Local large language model runtime
 Open-source self-hosted control server for Tailscale clients
 
 - Image: `headscale/headscale:latest`
+- Platform: `linux/amd64`
 - Container name: `headscale`
 - Documentation: https://headscale.net
-- Verification: `unknown`; runtime test: `unknown`
+- Verification: `verified`; runtime test: `passed (app_version=WinContainers in-app session (Wincontainer MCP), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/headscale.md)`
 - Ports: 8080->8080/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
-- Volumes: `headscale_config->/etc/headscale`
+- Volumes: `headscale_data->/var/lib/headscale`, `./headscale/config.yaml->/etc/headscale/config.yaml`
 - Setup notes:
-  - Known blocker: only an empty named /etc/headscale volume is mounted; no headscale config file is supplied, so `serve` is expected to fail or be unusable until configuration is added.
-  - Open host port 8080 only after a valid config is installed. Server URL, database, keys, and client login/bootstrap details are unknown.
+  - Create ./headscale/config.yaml before starting. A minimal config that passes `headscale configtest` is:
+server_url: http://localhost:8080
+listen_addr: 0.0.0.0:8080
+metrics_listen_addr: 127.0.0.1:9090
+grpc_listen_addr: 127.0.0.1:50443
+noise:
+  private_key_path: /var/lib/headscale/noise_private.key
+prefixes:
+  v4: 100.64.0.0/10
+  v6: fd7a:115c:a1e0::/48
+  allocation: sequential
+database:
+  type: sqlite
+  sqlite:
+    path: /var/lib/headscale/db.sqlite
+dns:
+  magic_dns: true
+  base_domain: headscale.local
+  override_local_dns: false
+policy:
+  mode: file
+  path: ""
+derp:
+  server:
+    enabled: false
+  urls:
+    - https://controlplane.tailscale.com/derpmap/default
+log:
+  level: info
+  - dns.base_domain is required when MagicDNS is enabled, and policy.mode must be set; omitting either makes `headscale serve` exit. Validate changes with `headscale configtest`.
+  - Keys and the SQLite database persist in headscale_data. Create a user and pre-auth key with the headscale CLI before connecting Tailscale clients to http://localhost:8080.
 
 ### Duplicati
 
 Encrypted, incremental backup client with web interface
 
 - Image: `lscr.io/linuxserver/duplicati:latest`
+- Platform: `linux/amd64`
 - Container name: `duplicati`
 - Documentation: https://www.duplicati.com
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8200->8200/tcp
+- Connect: none
+- Requirements: none
 - Environment: `PUID=1000` (duplicati), `PGID=1000` (duplicati), `TZ=UTC` (duplicati)
 - Credentials: unknown
 - Volumes: `duplicati_config->/config`, `/path/to/backups->/backups`, `/path/to/source->/source`
@@ -1463,10 +1691,13 @@ Encrypted, incremental backup client with web interface
 Self-hosted photo and video backup solution
 
 - Image: `ghcr.io/immich-app/immich-server:release`
+- Platform: `linux/amd64`
 - Container name: `immich`
 - Documentation: https://immich.app
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 2283->2283/tcp
+- Connect: none
+- Requirements: none
 - Environment: `DB_HOST=db` (immich-server), `DB_USERNAME=postgres` (immich-server), `DB_PASSWORD=postgres` (immich-server), `DB_DATABASE=immich` (immich-server), `REDIS_HOST=redis` (immich-server), `POSTGRES_PASSWORD=postgres` (db), `POSTGRES_DB=immich` (db)
 - Credentials: `DB_USERNAME=postgres` (configured; insecure demo default), `DB_PASSWORD=postgres` (configured; insecure demo default), `POSTGRES_PASSWORD=postgres` (configured; insecure demo default)
 - Volumes: `immich_photos->/usr/src/app/upload`, `immich_db->/var/lib/postgresql/data`
@@ -1482,10 +1713,13 @@ Self-hosted photo and video backup solution
 Self-hosted RSS feed aggregator and reader
 
 - Image: `freshrss/freshrss:latest`
+- Platform: `linux/amd64`
 - Container name: `freshrss`
 - Documentation: https://freshrss.org
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8080->80/tcp
+- Connect: none
+- Requirements: none
 - Environment: `TZ=UTC` (freshrss), `CRON_MIN=1,31` (freshrss)
 - Credentials: unknown
 - Volumes: `freshrss_data->/var/www/FreshRSS/data`, `freshrss_extensions->/var/www/FreshRSS/extensions`
@@ -1498,10 +1732,13 @@ Self-hosted RSS feed aggregator and reader
 Complete DevOps platform with Git, CI/CD, and registry
 
 - Image: `gitlab/gitlab-ce:latest`
+- Platform: `linux/amd64`
 - Container name: `gitlab`
 - Documentation: https://about.gitlab.com
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8080->80/tcp, 8443->443/tcp, 2222->22/tcp
+- Connect: none
+- Requirements: none
 - Environment: `GITLAB_OMNIBUS_CONFIG=|` (gitlab)
 - Credentials: unknown
 - Volumes: `gitlab_config->/etc/gitlab`, `gitlab_logs->/var/log/gitlab`, `gitlab_data->/var/opt/gitlab`
@@ -1514,10 +1751,13 @@ Complete DevOps platform with Git, CI/CD, and registry
 Self-hosted remote desktop server
 
 - Image: `rustdesk/rustdesk-server:latest`
+- Platform: `linux/amd64`
 - Container name: `rustdesk`
 - Documentation: https://rustdesk.com
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 21115->21115/tcp, 21116->21116/tcp, 21116->21116/udp, 21118->21118/tcp, 21117->21117/tcp, 21119->21119/tcp
+- Connect: localhost:21116 (udp, 21116)
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `rustdesk_data->/data`, `rustdesk_data->/data`
@@ -1530,10 +1770,13 @@ Self-hosted remote desktop server
 Self-hosted URL shortener with REST API
 
 - Image: `shlinkio/shlink:latest`
+- Platform: `linux/amd64`
 - Container name: `shlink`
 - Documentation: https://shlink.io
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8080->8080/tcp
+- Connect: none
+- Requirements: none
 - Environment: `DEFAULT_DOMAIN=localhost:8080` (shlink), `IS_HTTPS_ENABLED=false` (shlink), `DB_DRIVER=postgres` (shlink), `DB_HOST=db` (shlink), `DB_NAME=shlink` (shlink), `DB_USER=shlink` (shlink), `DB_PASSWORD=shlink` (shlink), `POSTGRES_DB=shlink` (db), `POSTGRES_USER=shlink` (db), `POSTGRES_PASSWORD=shlink` (db)
 - Credentials: `DB_USER=shlink` (configured; insecure demo default), `DB_PASSWORD=shlink` (configured; insecure demo default), `POSTGRES_USER=shlink` (configured; insecure demo default), `POSTGRES_PASSWORD=shlink` (configured; insecure demo default)
 - Volumes: `shlink_data->/etc/shlink`, `shlink_db->/var/lib/postgresql/data`
@@ -1550,10 +1793,13 @@ Self-hosted URL shortener with REST API
 Household management and grocery tracking
 
 - Image: `ghcr.io/grocy/grocy:latest`
+- Platform: `linux/amd64`
 - Container name: `grocy`
 - Documentation: https://grocy.info
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 9283->80/tcp
+- Connect: none
+- Requirements: none
 - Environment: `TZ=UTC` (grocy)
 - Credentials: unknown
 - Volumes: `grocy_data->/var/www/html/data`, `grocy_plugins->/var/www/html/plugins`
@@ -1566,10 +1812,13 @@ Household management and grocery tracking
 Simple, fast, privacy-focused web analytics
 
 - Image: `ghcr.io/umami-software/umami:latest`
+- Platform: `linux/amd64`
 - Container name: `umami`
 - Documentation: https://umami.is
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 3000->3000/tcp
+- Connect: none
+- Requirements: none
 - Environment: `DATABASE_URL=postgresql://umami:umami@db:5432/umami` (umami), `DATABASE_TYPE=postgresql` (umami), `APP_SECRET=change-me-to-a-random-string` (umami), `POSTGRES_DB=umami` (db), `POSTGRES_USER=umami` (db), `POSTGRES_PASSWORD=umami` (db)
 - Credentials: `APP_SECRET=change-me-to-a-random-string` (configured; insecure demo default), `POSTGRES_USER=umami` (configured; insecure demo default), `POSTGRES_PASSWORD=umami` (configured; insecure demo default)
 - Volumes: `umami_db->/var/lib/postgresql/data`
@@ -1585,10 +1834,13 @@ Simple, fast, privacy-focused web analytics
 Note-taking and to-do app with synchronization
 
 - Image: `joplin/server:latest`
+- Platform: `linux/amd64`
 - Container name: `joplin`
 - Documentation: https://joplinapp.org
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 22300->22300/tcp
+- Connect: none
+- Requirements: none
 - Environment: `APP_BASE_URL=http://localhost:22300` (joplin), `DB_CLIENT=pg` (joplin), `POSTGRES_PASSWORD=joplin` (joplin), `POSTGRES_DATABASE=joplin` (joplin), `POSTGRES_USER=joplin` (joplin), `POSTGRES_PORT=5432` (joplin), `POSTGRES_HOST=db` (joplin), `POSTGRES_DB=joplin` (db), `POSTGRES_USER=joplin` (db), `POSTGRES_PASSWORD=joplin` (db)
 - Credentials: `POSTGRES_PASSWORD=joplin` (configured; insecure demo default), `POSTGRES_USER=joplin` (configured; insecure demo default), `POSTGRES_USER=joplin` (configured; insecure demo default), `POSTGRES_PASSWORD=joplin` (configured; insecure demo default)
 - Volumes: `joplin_data->/home/joplin/data`, `joplin_db->/var/lib/postgresql/data`
@@ -1605,10 +1857,13 @@ Note-taking and to-do app with synchronization
 Modern knowledge base and wiki for teams
 
 - Image: `outlinewiki/outline:latest`
+- Platform: `linux/amd64`
 - Container name: `outline`
 - Documentation: https://getoutline.com
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 3000->3000/tcp
+- Connect: none
+- Requirements: none
 - Environment: `PGSSLMODE=disable` (outline), `DB_URL=postgres://outline:outline@db:5432/outline` (outline), `SECRET_KEY=change-me-to-a-random-string` (outline), `UTILS_SECRET=change-me-to-another-random-string` (outline), `REDIS_URL=redis://redis:6379` (outline), `URL=http://localhost:3000` (outline), `POSTGRES_DB=outline` (db), `POSTGRES_USER=outline` (db), `POSTGRES_PASSWORD=outline` (db)
 - Credentials: `SECRET_KEY=change-me-to-a-random-string` (configured; insecure demo default), `UTILS_SECRET=change-me-to-another-random-string` (configured; insecure demo default), `POSTGRES_USER=outline` (configured; insecure demo default), `POSTGRES_PASSWORD=outline` (configured; insecure demo default)
 - Volumes: `outline_data->/var/lib/outline/data`, `outline_db->/var/lib/postgresql/data`
@@ -1625,10 +1880,13 @@ Modern knowledge base and wiki for teams
 Music collection manager and download automator
 
 - Image: `lscr.io/linuxserver/lidarr:latest`
+- Platform: `linux/amd64`
 - Container name: `lidarr`
 - Documentation: https://lidarr.audio
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8686->8686/tcp
+- Connect: none
+- Requirements: none
 - Environment: `PUID=1000` (lidarr), `PGID=1000` (lidarr), `TZ=UTC` (lidarr)
 - Credentials: unknown
 - Volumes: `lidarr_config->/config`, `/path/to/music->/music`, `/path/to/downloads->/downloads`
@@ -1643,10 +1901,13 @@ Music collection manager and download automator
 Subtitle management and download tool for Sonarr and Radarr
 
 - Image: `lscr.io/linuxserver/bazarr:latest`
+- Platform: `linux/amd64`
 - Container name: `bazarr`
 - Documentation: https://bazarr.media
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 6767->6767/tcp
+- Connect: none
+- Requirements: none
 - Environment: `PUID=1000` (bazarr), `PGID=1000` (bazarr), `TZ=UTC` (bazarr)
 - Credentials: unknown
 - Volumes: `bazarr_config->/config`, `/path/to/movies->/movies`, `/path/to/tv->/tv`
@@ -1661,10 +1922,13 @@ Subtitle management and download tool for Sonarr and Radarr
 Torrent indexer proxy and search aggregator
 
 - Image: `lscr.io/linuxserver/jackett:latest`
+- Platform: `linux/amd64`
 - Container name: `jackett`
 - Documentation: https://github.com/Jackett/Jackett
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 9117->9117/tcp
+- Connect: none
+- Requirements: none
 - Environment: `PUID=1000` (jackett), `PGID=1000` (jackett), `TZ=UTC` (jackett)
 - Credentials: unknown
 - Volumes: `jackett_config->/config`, `/path/to/downloads->/downloads`
@@ -1678,10 +1942,13 @@ Torrent indexer proxy and search aggregator
 Open-source Airtable alternative for building databases
 
 - Image: `nocodb/nocodb:latest`
+- Platform: `linux/amd64`
 - Container name: `nocodb`
 - Documentation: https://nocodb.com
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8080->8080/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `nocodb_data->/usr/app/data`
@@ -1694,10 +1961,13 @@ Open-source Airtable alternative for building databases
 Time-series database for metrics and events
 
 - Image: `influxdb:latest`
+- Platform: `linux/amd64`
 - Container name: `influxdb`
 - Documentation: https://influxdata.com
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8086->8086/tcp
+- Connect: none
+- Requirements: none
 - Environment: `INFLUXDB_DB=metrics` (influxdb), `INFLUXDB_ADMIN_USER=admin` (influxdb), `INFLUXDB_ADMIN_PASSWORD=admin123` (influxdb)
 - Credentials: `INFLUXDB_ADMIN_USER=admin` (configured; insecure demo default), `INFLUXDB_ADMIN_PASSWORD=admin123` (configured; insecure demo default)
 - Volumes: `influxdb_data->/var/lib/influxdb2`
@@ -1712,10 +1982,13 @@ Time-series database for metrics and events
 AI-powered NVR for IP cameras with object detection
 
 - Image: `ghcr.io/blakeblackshear/frigate:stable`
+- Platform: `linux/amd64`
 - Container name: `frigate`
 - Documentation: https://frigate.video
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 5000->5000/tcp, 1935->1935/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: `frigate_config->/config`, `frigate_media->/media/frigate`, `/etc/localtime->/etc/localtime`, `type-> tmpfs`
@@ -1729,10 +2002,13 @@ AI-powered NVR for IP cameras with object detection
 No-code workflow automation platform
 
 - Image: `activepieces/activepieces:latest`
+- Platform: `linux/amd64`
 - Container name: `activepieces`
 - Documentation: https://activepieces.com
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8080->80/tcp
+- Connect: none
+- Requirements: none
 - Environment: `AP_ENCRYPTION_KEY=change-me-to-a-random-string` (activepieces), `AP_JWT_SECRET=change-me-to-another-string` (activepieces), `AP_POSTGRES_DATABASE=activepieces` (activepieces), `AP_POSTGRES_HOST=db` (activepieces), `AP_POSTGRES_PORT=5432` (activepieces), `AP_POSTGRES_USERNAME=activepieces` (activepieces), `AP_POSTGRES_PASSWORD=activepieces` (activepieces), `POSTGRES_DB=activepieces` (db), `POSTGRES_USER=activepieces` (db), `POSTGRES_PASSWORD=activepieces` (db)
 - Credentials: `AP_ENCRYPTION_KEY=change-me-to-a-random-string` (configured; insecure demo default), `AP_JWT_SECRET=change-me-to-another-string` (configured; insecure demo default), `AP_POSTGRES_USERNAME=activepieces` (configured; insecure demo default), `AP_POSTGRES_PASSWORD=activepieces` (configured; insecure demo default), `POSTGRES_USER=activepieces` (configured; insecure demo default), `POSTGRES_PASSWORD=activepieces` (configured; insecure demo default)
 - Volumes: `activepieces_data->/usr/src/app/dist/packages`, `activepieces_db->/var/lib/postgresql/data`
@@ -1751,10 +2027,13 @@ No-code workflow automation platform
 Monitor websites for changes and get notifications
 
 - Image: `ghcr.io/dgtlmoon/changedetection.io:latest`
+- Platform: `linux/amd64`
 - Container name: `changedetection`
 - Documentation: https://changedetection.io
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 5000->5000/tcp
+- Connect: none
+- Requirements: none
 - Environment: `PUID=1000` (changedetection), `PGID=1000` (changedetection)
 - Credentials: unknown
 - Volumes: `changedetection_data->/datastore`
@@ -1767,10 +2046,13 @@ Monitor websites for changes and get notifications
 Product analytics, feature flags, and session recording
 
 - Image: `posthog/posthog:latest`
+- Platform: `linux/amd64`
 - Container name: `posthog`
 - Documentation: https://posthog.com
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8000->8000/tcp
+- Connect: none
+- Requirements: none
 - Environment: `POSTHOG_REDIS_HOST=redis` (posthog), `POSTHOG_DB_HOST=db` (posthog), `POSTHOG_DB_NAME=posthog` (posthog), `POSTHOG_DB_USER=posthog` (posthog), `POSTHOG_DB_PASSWORD=posthog` (posthog), `POSTGRES_DB=posthog` (db), `POSTGRES_USER=posthog` (db), `POSTGRES_PASSWORD=posthog` (db)
 - Credentials: `POSTHOG_DB_USER=posthog` (configured; insecure demo default), `POSTHOG_DB_PASSWORD=posthog` (configured; insecure demo default), `POSTGRES_USER=posthog` (configured; insecure demo default), `POSTGRES_PASSWORD=posthog` (configured; insecure demo default)
 - Volumes: `posthog_data->/var/lib/posthog`, `posthog_db->/var/lib/postgresql/data`
@@ -1787,10 +2069,13 @@ Product analytics, feature flags, and session recording
 Self-hosted read-it-later and article saving service
 
 - Image: `wallabag/wallabag:latest`
+- Platform: `linux/amd64`
 - Container name: `wallabag`
 - Documentation: https://wallabag.org
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8080->80/tcp
+- Connect: none
+- Requirements: none
 - Environment: `SYMFONY__ENV__DATABASE_DRIVER=pdo_pgsql` (wallabag), `SYMFONY__ENV__DATABASE_HOST=db` (wallabag), `SYMFONY__ENV__DATABASE_PORT=5432` (wallabag), `SYMFONY__ENV__DATABASE_NAME=wallabag` (wallabag), `SYMFONY__ENV__DATABASE_USER=wallabag` (wallabag), `SYMFONY__ENV__DATABASE_PASSWORD=wallabag` (wallabag), `SYMFONY__ENV__MAILER_HOST=127.0.0.1` (wallabag), `SYMFONY__ENV__MAILER_USER=~` (wallabag), `SYMFONY__ENV__MAILER_PASSWORD=~` (wallabag), `DOMAIN_NAME=http://localhost:8080` (wallabag), `POSTGRES_DB=wallabag` (db), `POSTGRES_USER=wallabag` (db), `POSTGRES_PASSWORD=wallabag` (db)
 - Credentials: `SYMFONY__ENV__DATABASE_USER=wallabag` (configured; insecure demo default), `SYMFONY__ENV__DATABASE_PASSWORD=wallabag` (configured; insecure demo default), `SYMFONY__ENV__MAILER_USER=~` (configured; insecure demo default), `SYMFONY__ENV__MAILER_PASSWORD=~` (configured; insecure demo default), `POSTGRES_USER=wallabag` (configured; insecure demo default), `POSTGRES_PASSWORD=wallabag` (configured; insecure demo default)
 - Volumes: `wallabag_data->/var/www/wallabag/data`, `wallabag_db->/var/lib/postgresql/data`
@@ -1809,10 +2094,13 @@ Self-hosted read-it-later and article saving service
 Self-hosted team collaboration and messaging platform
 
 - Image: `mattermost/mattermost-team-edition:latest`
+- Platform: `linux/amd64`
 - Container name: `mattermost`
 - Documentation: https://mattermost.com
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8065->8065/tcp
+- Connect: none
+- Requirements: none
 - Environment: `MM_USERNAME=mmuser` (mattermost), `MM_PASSWORD=mmuser_password` (mattermost), `MM_DBNAME=mattermost` (mattermost), `MM_SQLSETTINGS_DATASOURCE=postgres://mmuser:mmuser_password@db:5432/mattermost?sslmode=disable` (mattermost), `POSTGRES_DB=mattermost` (db), `POSTGRES_USER=mmuser` (db), `POSTGRES_PASSWORD=mmuser_password` (db)
 - Credentials: `MM_USERNAME=mmuser` (configured; insecure demo default), `MM_PASSWORD=mmuser_password` (configured; insecure demo default), `POSTGRES_USER=mmuser` (configured; insecure demo default), `POSTGRES_PASSWORD=mmuser_password` (configured; insecure demo default)
 - Volumes: `mattermost_config->/mattermost/config`, `mattermost_data->/mattermost/data`, `mattermost_logs->/mattermost/logs`, `mattermost_plugins->/mattermost/client-plugins`, `mattermost_db->/var/lib/postgresql/data`
@@ -1829,10 +2117,13 @@ Self-hosted team collaboration and messaging platform
 Lightweight high-performance publish/subscribe message broker
 
 - Image: `nats:latest`
+- Platform: `linux/amd64`
 - Container name: `nats`
 - Documentation: https://nats.io
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 4222->4222/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: unknown
@@ -1845,10 +2136,13 @@ Lightweight high-performance publish/subscribe message broker
 Distributed event streaming platform for high-throughput pipelines
 
 - Image: `bitnami/kafka:latest`
+- Platform: `linux/amd64`
 - Container name: `kafka`
 - Documentation: https://kafka.apache.org
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 9092->9092/tcp
+- Connect: none
+- Requirements: none
 - Environment: `KAFKA_CFG_NODE_ID=1` (kafka), `KAFKA_CFG_PROCESS_ROLES=controller,broker` (kafka), `KAFKA_CFG_CONTROLLER_QUORUM_VOTERS=1@localhost:9093` (kafka), `KAFKA_CFG_LISTENERS=PLAINTEXT://:9092,CONTROLLER://:9093` (kafka), `KAFKA_CFG_ADVERTISED_LISTENERS=PLAINTEXT://localhost:9092` (kafka), `KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP=CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT` (kafka), `KAFKA_CFG_CONTROLLER_LISTENER_NAMES=CONTROLLER` (kafka), `ALLOW_PLAINTEXT_LISTENER=yes` (kafka)
 - Credentials: unknown
 - Volumes: unknown
@@ -1861,10 +2155,13 @@ Distributed event streaming platform for high-throughput pipelines
 Local AI model server exposing an OpenAI-compatible API
 
 - Image: `lmstudio/server:latest`
+- Platform: `linux/amd64`
 - Container name: `lm-studio`
 - Documentation: https://lmstudio.ai
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 1234->1234/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: unknown
@@ -1877,10 +2174,13 @@ Local AI model server exposing an OpenAI-compatible API
 High-throughput LLM inference server with OpenAI-compatible API
 
 - Image: `vllm/vllm-openai:latest`
+- Platform: `linux/amd64`
 - Container name: `vllm`
 - Documentation: https://docs.vllm.ai
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8000->8000/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: unknown
@@ -1893,10 +2193,13 @@ High-throughput LLM inference server with OpenAI-compatible API
 Web interface for running local large language models (oobabooga)
 
 - Image: `oobabooga/text-generation-webui:latest`
+- Platform: `linux/amd64`
 - Container name: `tgwui`
 - Documentation: https://github.com/oobabooga/text-generation-webui
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 7860->7860/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: unknown
@@ -1909,10 +2212,13 @@ Web interface for running local large language models (oobabooga)
 Node.js application runtime starter template
 
 - Image: `node:latest`
+- Platform: `linux/amd64`
 - Container name: `nodeapp`
 - Documentation: https://nodejs.org
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8080->8080/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: unknown
@@ -1925,10 +2231,13 @@ Node.js application runtime starter template
 Python FastAPI application server starter template
 
 - Image: `tiangolo/uvicorn-gunicorn-fastapi:latest`
+- Platform: `linux/amd64`
 - Container name: `fastapi`
 - Documentation: https://fastapi.tiangolo.com
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8000->8000/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: unknown
@@ -1941,10 +2250,13 @@ Python FastAPI application server starter template
 ASP.NET Core application runtime starter template
 
 - Image: `mcr.microsoft.com/dotnet/aspnet:latest`
+- Platform: `linux/amd64`
 - Container name: `aspnet`
 - Documentation: https://dotnet.microsoft.com/apps/aspnet
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 5000->5000/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: unknown
@@ -1957,10 +2269,13 @@ ASP.NET Core application runtime starter template
 Headless CMS built on Node.js
 
 - Image: `strapi/strapi:latest`
+- Platform: `linux/amd64`
 - Container name: `strapi`
 - Documentation: https://strapi.io
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 1337->1337/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: unknown
@@ -1973,10 +2288,13 @@ Headless CMS built on Node.js
 Automation server for building and deploying CI/CD pipelines
 
 - Image: `jenkins/jenkins:lts`
+- Platform: `linux/amd64`
 - Container name: `jenkins`
 - Documentation: https://www.jenkins.io
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8082->8080/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: unknown
@@ -1984,31 +2302,39 @@ Automation server for building and deploying CI/CD pipelines
   - First run prints the initial administrator password to the container logs; use it to unlock http://localhost:8082.
   - No credentials are preconfigured in Compose; the web UI on host port 8082 may conflict with other local services.
 
-### Gitea + Runner
+### Gitea Actions Runner
 
-Gitea Git service paired with a self-hosted Actions runner
+Self-hosted CI runner for an existing Gitea instance
 
-- Image: `gitea/gitea:latest`
+- Image: `gitea/act_runner:latest`
+- Platform: `linux/amd64`
 - Container name: `gitea-runner`
 - Documentation: https://about.gitea.com
-- Verification: `partially_verified`; runtime test: `unknown`
-- Ports: 3002->3000/tcp
-- Environment: unknown
-- Credentials: unknown
-- Volumes: unknown
+- Verification: `partially_verified`; runtime test: `not_run`
+- Ports: unknown
+- Connect: none
+- Requirements: none
+- Environment: `GITEA_INSTANCE_URL=http://host.docker.internal:3000` (runner), `GITEA_RUNNER_REGISTRATION_TOKEN=replace-with-your-runner-token` (runner), `GITEA_RUNNER_NAME=wincontainer-runner` (runner)
+- Credentials: `GITEA_RUNNER_REGISTRATION_TOKEN=replace-with-your-runner-token` (configured; insecure demo default)
+- Volumes: `runner_data->/data`
 - Setup notes:
-  - Open http://localhost:3002 and complete the Gitea initial setup; repository data persists in the gitea volume.
-  - The act_runner service has no registration token configured; register it against the Gitea instance before jobs will run. Host port 3002 may conflict with other local services.
+  - This template runs only the act_runner; it connects to an existing Gitea instance instead of starting a second one.
+  - Set GITEA_INSTANCE_URL and GITEA_RUNNER_REGISTRATION_TOKEN before starting; the token comes from Gitea Site Administration -> Actions -> Runners. The placeholder token is not valid.
+  - Runner state persists in runner_data. No ports are exposed by the runner.
+  - runner.GITEA_RUNNER_REGISTRATION_TOKEN is a literal demo credential from templates.yaml; replace it before non-demo use.
 
 ### Vault
 
 Secrets management and encryption as a service
 
 - Image: `vault:latest`
+- Platform: `linux/amd64`
 - Container name: `vault`
 - Documentation: https://www.vaultproject.io
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8200->8200/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: unknown
@@ -2021,10 +2347,13 @@ Secrets management and encryption as a service
 Identity and access management provider for modern applications
 
 - Image: `quay.io/keycloak/keycloak:latest`
+- Platform: `linux/amd64`
 - Container name: `keycloak`
 - Documentation: https://www.keycloak.org
-- Verification: `partially_verified`; runtime test: `unknown`
+- Verification: `partially_verified`; runtime test: `not_run`
 - Ports: 8083->8080/tcp
+- Connect: none
+- Requirements: none
 - Environment: unknown
 - Credentials: unknown
 - Volumes: unknown

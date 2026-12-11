@@ -55,7 +55,8 @@
           - "5432:5432"
         volumes:
           - pg_data:/var/lib/postgresql/data
-
+    volumes:
+      pg_data:
 - name: MySQL
   description: Popular open-source relational database
   category: Databases
@@ -73,7 +74,8 @@
           - "3306:3306"
         volumes:
           - mysql_data:/var/lib/mysql
-
+    volumes:
+      mysql_data:
 - name: MariaDB
   description: Community-developed MySQL-compatible database
   category: Databases
@@ -91,7 +93,8 @@
           - "3307:3306"
         volumes:
           - mariadb_data:/var/lib/mysql
-
+    volumes:
+      mariadb_data:
 - name: Redis
   description: In-memory data structure store, cache, and message broker
   category: Databases
@@ -122,7 +125,8 @@
           - "27017:27017"
         volumes:
           - mongo_data:/data/db
-
+    volumes:
+      mongo_data:
 - name: Portainer
   description: Lightweight container management UI
   category: Management
@@ -198,7 +202,8 @@
           N8N_PORT: 5678
         volumes:
           - n8n_data:/home/node/.n8n
-
+    volumes:
+      n8n_data:
 - name: Node-RED
   description: Low-code programming for event-driven applications
   category: Automation
@@ -213,7 +218,8 @@
           - "1880:1880"
         volumes:
           - nodered_data:/data
-
+    volumes:
+      nodered_data:
 - name: Homer
   description: Simple static homepage for your server
   category: Dashboard
@@ -243,7 +249,8 @@
           - "8083:80"
         volumes:
           - heimdall_config:/config
-
+    volumes:
+      heimdall_config:
 - name: Jellyfin
   description: Free media server for streaming
   category: Media
@@ -259,7 +266,8 @@
         volumes:
           - jellyfin_config:/config
           - /path/to/media:/media
-
+    volumes:
+      jellyfin_config:
 - name: Plex
   description: Stream your media collection anywhere
   category: Media
@@ -277,7 +285,8 @@
         volumes:
           - plex_config:/config
           - /path/to/media:/data
-
+    volumes:
+      plex_config:
 - name: Grafana
   description: Analytics and monitoring dashboards
   category: Monitoring
@@ -292,7 +301,8 @@
           - "3000:3000"
         volumes:
           - grafana_data:/var/lib/grafana
-
+    volumes:
+      grafana_data:
 - name: Prometheus
   description: Metrics collection and alerting toolkit
   category: Monitoring
@@ -322,7 +332,8 @@
           - "3001:3001"
         volumes:
           - uptime_kuma_data:/app/data
-
+    volumes:
+      uptime_kuma_data:
 - name: Nextcloud
   description: Self-hosted file sync and share platform
   category: Productivity
@@ -342,7 +353,26 @@
           MYSQL_PASSWORD: nextcloud
         volumes:
           - nextcloud_data:/var/www/html
-
+        depends_on:
+          db:
+            condition: service_healthy
+      db:
+        image: mariadb:11
+        environment:
+          MARIADB_ROOT_PASSWORD: nextcloud
+          MARIADB_DATABASE: nextcloud
+          MARIADB_USER: nextcloud
+          MARIADB_PASSWORD: nextcloud
+        volumes:
+          - nextcloud_db:/var/lib/mysql
+        healthcheck:
+          test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+          interval: 10s
+          timeout: 5s
+          retries: 10
+    volumes:
+      nextcloud_data:
+      nextcloud_db:
 - name: Vaultwarden
   description: Lightweight Bitwarden-compatible password manager
   category: Productivity
@@ -359,7 +389,8 @@
           SIGNUPS_ALLOWED: "true"
         volumes:
           - vaultwarden_data:/data
-
+    volumes:
+      vaultwarden_data:
 - name: Pi-hole
   description: Network-wide ad blocking and DNS sinkhole
   category: Networking
@@ -379,7 +410,8 @@
           WEBPASSWORD: admin
         volumes:
           - pihole_config:/etc/pihole
-
+    volumes:
+      pihole_config:
 - name: AdGuard Home
   description: Network-wide ad and tracker blocking DNS server
   category: Networking
@@ -396,7 +428,8 @@
           - "8086:80"
         volumes:
           - adguard_data:/opt/adguardhome/work
-
+    volumes:
+      adguard_data:
 - name: Gitea
   description: Lightweight self-hosted Git service
   category: Git
@@ -414,7 +447,8 @@
           - gitea_data:/data
           - /etc/timezone:/etc/timezone:ro
           - /etc/localtime:/etc/localtime:ro
-
+    volumes:
+      gitea_data:
 - name: WordPress
   description: Open-source CMS and blogging platform
   category: CMS
@@ -443,7 +477,9 @@
           MYSQL_RANDOM_ROOT_PASSWORD: "1"
         volumes:
           - wp_db:/var/lib/mysql
-
+    volumes:
+      wordpress_data:
+      wp_db:
 - name: Ghost
   description: Modern publishing platform for newsletters and content
   category: CMS
@@ -471,7 +507,9 @@
           MYSQL_ROOT_PASSWORD: example
         volumes:
           - ghost_db:/var/lib/mysql
-
+    volumes:
+      ghost_data:
+      ghost_db:
 - name: Matomo
   description: Privacy-friendly web analytics platform
   category: Analytics
@@ -502,7 +540,9 @@
           MYSQL_ROOT_PASSWORD: root
         volumes:
           - matomo_db:/var/lib/mysql
-
+    volumes:
+      matomo_data:
+      matomo_db:
 - name: Firefly III
   description: Self-hosted personal finance manager
   category: Finance
@@ -536,7 +576,9 @@
           POSTGRES_PASSWORD: firefly_pass
         volumes:
           - firefly_db:/var/lib/postgresql/data
-
+    volumes:
+      firefly_db:
+      firefly_upload:
 - name: Code-Server
   description: VS Code in the browser
   category: Development
@@ -558,7 +600,8 @@
           DEFAULT_WORKSPACE: /config/workspace
         volumes:
           - code_server_config:/config
-
+    volumes:
+      code_server_config:
 - name: Sonarr
   description: TV show download automation and library manager
   category: Media Automation
@@ -578,7 +621,8 @@
         volumes:
           - sonarr_config:/config
           - /path/to/data:/data
-
+    volumes:
+      sonarr_config:
 - name: Radarr
   description: Movie download automation and library manager
   category: Media Automation
@@ -598,7 +642,8 @@
         volumes:
           - radarr_config:/config
           - /path/to/data:/data
-
+    volumes:
+      radarr_config:
 - name: Prowlarr
   description: Centralized indexer manager for media automation
   category: Media Automation
@@ -617,7 +662,8 @@
           TZ: UTC
         volumes:
           - prowlarr_config:/config
-
+    volumes:
+      prowlarr_config:
 - name: Navidrome
   description: Open-source music server and streamer
   category: Music
@@ -636,7 +682,8 @@
         volumes:
           - navidrome_data:/data
           - /path/to/music:/music
-
+    volumes:
+      navidrome_data:
 - name: PhotoPrism
   description: AI-powered photo management application
   category: Photo Management
@@ -652,7 +699,7 @@
         environment:
           PHOTOPRISM_ADMIN_PASSWORD: admin
           PHOTOPRISM_DATABASE_DRIVER: mysql
-          PHOTOPRISM_DATABASE_SERVER: db:4001
+          PHOTOPRISM_DATABASE_SERVER: db:3306
           PHOTOPRISM_DATABASE_NAME: photoprism
           PHOTOPRISM_DATABASE_USER: photoprism
           PHOTOPRISM_DATABASE_PASSWORD: photoprism
@@ -668,7 +715,9 @@
           MYSQL_PASSWORD: photoprism
         volumes:
           - photoprism_db:/var/lib/mysql
-
+    volumes:
+      photoprism_data:
+      photoprism_db:
 - name: BookStack
   description: Self-hosted wiki and documentation platform
   category: Wiki
@@ -701,7 +750,9 @@
           MYSQL_PASSWORD: bookstack
         volumes:
           - bookstack_db:/var/lib/mysql
-
+    volumes:
+      bookstack_data:
+      bookstack_db:
 - name: Minecraft Server
   description: Java Edition Minecraft game server
   category: Games
@@ -721,7 +772,8 @@
           MEMORY: 2G
         volumes:
           - minecraft_data:/data
-
+    volumes:
+      minecraft_data:
 - name: Traefik
   description: Cloud-native reverse proxy and load balancer
   category: Networking
@@ -739,7 +791,8 @@
         volumes:
           - /var/run/docker.sock:/var/run/docker.sock
           - traefik_config:/etc/traefik
-
+    volumes:
+      traefik_config:
 - name: Netdata
   description: Real-time server monitoring and dashboards
   category: Monitoring
@@ -777,7 +830,8 @@
           - "2222:22"
         volumes:
           - forgejo_data:/data
-
+    volumes:
+      forgejo_data:
 - name: Syncthing
   description: Continuous peer-to-peer file synchronization
   category: File Sync
@@ -793,7 +847,8 @@
           - "22000:22000"
         volumes:
           - syncthing_data:/var/syncthing
-
+    volumes:
+      syncthing_data:
 - name: File Browser
   description: Web-based file management interface
   category: File Management
@@ -809,7 +864,9 @@
         volumes:
           - filebrowser_data:/srv
           - filebrowser_database:/database
-
+    volumes:
+      filebrowser_data:
+      filebrowser_database:
 - name: Paperless-ngx
   description: Document management with OCR and full-text search
   category: Documents
@@ -839,7 +896,10 @@
           POSTGRES_PASSWORD: paperless
         volumes:
           - paperless_db:/var/lib/postgresql/data
-
+    volumes:
+      paperless_data:
+      paperless_db:
+      paperless_media:
 - name: Stirling-PDF
   description: Self-hosted PDF editing and conversion toolkit
   category: Documents
@@ -854,7 +914,8 @@
           - "8080:8080"
         volumes:
           - stirling_data:/configs
-
+    volumes:
+      stirling_data:
 - name: Mealie
   description: Self-hosted recipe manager and meal planner
   category: Recipes
@@ -872,7 +933,8 @@
           TZ: UTC
         volumes:
           - mealie_data:/app/data
-
+    volumes:
+      mealie_data:
 - name: Vikunja
   description: Open-source task and project management platform
   category: Tasks
@@ -889,7 +951,8 @@
           VIKUNJA_SERVICE_PUBLICURL: http://localhost:3456
         volumes:
           - vikunja_data:/app/vikunja/files
-
+    volumes:
+      vikunja_data:
 - name: Memos
   description: Fast self-hosted note-taking and knowledge capture
   category: Notes
@@ -904,7 +967,8 @@
           - "5230:5230"
         volumes:
           - memos_data:/var/opt/memos
-
+    volumes:
+      memos_data:
 - name: SearXNG
   description: Privacy-respecting metasearch engine
   category: Search
@@ -919,7 +983,8 @@
           - "8080:8080"
         volumes:
           - searxng_config:/etc/searxng
-
+    volumes:
+      searxng_config:
 - name: ntfy
   description: Simple self-hosted push notification service
   category: Notifications
@@ -935,7 +1000,8 @@
           - "8080:80"
         volumes:
           - ntfy_cache:/var/cache/ntfy
-
+    volumes:
+      ntfy_cache:
 - name: Gotify
   description: Self-hosted real-time push notification server
   category: Notifications
@@ -950,7 +1016,8 @@
           - "8080:80"
         volumes:
           - gotify_data:/app/data
-
+    volumes:
+      gotify_data:
 - name: Audiobookshelf
   description: Self-hosted audiobook and podcast server
   category: Audio Media
@@ -968,7 +1035,9 @@
           - audiobookshelf_metadata:/metadata
           - /path/to/audiobooks:/audiobooks
           - /path/to/podcasts:/podcasts
-
+    volumes:
+      audiobookshelf_config:
+      audiobookshelf_metadata:
 - name: Calibre-Web
   description: Web-based e-book library manager and reader
   category: E-books
@@ -988,7 +1057,8 @@
         volumes:
           - calibre_config:/config
           - /path/to/books:/books
-
+    volumes:
+      calibre_config:
 - name: Jellyseerr
   description: Media request and discovery tool for Jellyfin and Plex
   category: Media Discovery
@@ -1006,7 +1076,8 @@
           TZ: UTC
         volumes:
           - jellyseerr_config:/app/config
-
+    volumes:
+      jellyseerr_config:
 - name: qBittorrent
   description: Open-source BitTorrent client with web interface
   category: Downloads
@@ -1028,7 +1099,8 @@
         volumes:
           - qbittorrent_config:/config
           - /path/to/data:/data
-
+    volumes:
+      qbittorrent_config:
 - name: SABnzbd
   description: Usenet download client with web interface
   category: Downloads
@@ -1048,7 +1120,8 @@
         volumes:
           - sabnzbd_config:/config
           - /path/to/data:/data
-
+    volumes:
+      sabnzbd_config:
 - name: Homebridge
   description: HomeKit bridge for smart home devices
   category: Home Automation
@@ -1063,7 +1136,8 @@
           - "8581:8581"
         volumes:
           - homebridge_data:/homebridge
-
+    volumes:
+      homebridge_data:
 - name: Eclipse Mosquitto
   description: Lightweight MQTT message broker
   category: IoT Messaging
@@ -1079,7 +1153,9 @@
         volumes:
           - mosquitto_data:/mosquitto/data
           - mosquitto_config:/mosquitto/config
-
+    volumes:
+      mosquitto_config:
+      mosquitto_data:
 - name: Zigbee2MQTT
   description: Zigbee to MQTT bridge for smart home devices
   category: IoT
@@ -1096,7 +1172,17 @@
           TZ: UTC
         volumes:
           - zigbee2mqtt_data:/app/data
-
+        depends_on:
+          - mqtt
+      mqtt:
+        image: eclipse-mosquitto:2
+        volumes:
+          - mosquitto_data:/mosquitto/data
+          - mosquitto_config:/mosquitto/config
+    volumes:
+      zigbee2mqtt_data:
+      mosquitto_data:
+      mosquitto_config:
 - name: MinIO
   description: S3-compatible object storage server
   category: Object Storage
@@ -1116,7 +1202,8 @@
           MINIO_ROOT_PASSWORD: minioadmin
         volumes:
           - minio_data:/data
-
+    volumes:
+      minio_data:
 - name: RabbitMQ
   description: Reliable open-source message broker with management UI
   category: Message Broker
@@ -1135,7 +1222,8 @@
           RABBITMQ_DEFAULT_PASS: rabbitmq
         volumes:
           - rabbitmq_data:/var/lib/rabbitmq
-
+    volumes:
+      rabbitmq_data:
 - name: Open WebUI
   description: Self-hosted web interface for local and remote AI models
   category: AI Interface
@@ -1150,7 +1238,8 @@
           - "3000:8080"
         volumes:
           - open_webui_data:/app/backend/data
-
+    volumes:
+      open_webui_data:
 - name: Ollama
   description: Local large language model runtime
   category: Local AI
@@ -1165,7 +1254,8 @@
           - "11434:11434"
         volumes:
           - ollama_data:/root/.ollama
-
+    volumes:
+      ollama_data:
 - name: Headscale
   description: Open-source self-hosted control server for Tailscale clients
   category: VPN Control Plane
@@ -1180,8 +1270,10 @@
         ports:
           - "8080:8080"
         volumes:
-          - headscale_config:/etc/headscale
-
+          - headscale_data:/var/lib/headscale
+          - ./headscale/config.yaml:/etc/headscale/config.yaml
+    volumes:
+      headscale_data:
 - name: Duplicati
   description: Encrypted, incremental backup client with web interface
   category: Backup
@@ -1202,7 +1294,8 @@
           - duplicati_config:/config
           - /path/to/backups:/backups
           - /path/to/source:/source
-
+    volumes:
+      duplicati_config:
 - name: Immich
   description: Self-hosted photo and video backup solution
   category: Photo Management
@@ -1232,7 +1325,9 @@
           POSTGRES_DB: immich
         volumes:
           - immich_db:/var/lib/postgresql/data
-
+    volumes:
+      immich_db:
+      immich_photos:
 - name: FreshRSS
   description: Self-hosted RSS feed aggregator and reader
   category: Feed Reader
@@ -1251,7 +1346,9 @@
         volumes:
           - freshrss_data:/var/www/FreshRSS/data
           - freshrss_extensions:/var/www/FreshRSS/extensions
-
+    volumes:
+      freshrss_data:
+      freshrss_extensions:
 - name: GitLab CE
   description: Complete DevOps platform with Git, CI/CD, and registry
   category: Development
@@ -1273,7 +1370,10 @@
           - gitlab_config:/etc/gitlab
           - gitlab_logs:/var/log/gitlab
           - gitlab_data:/var/opt/gitlab
-
+    volumes:
+      gitlab_config:
+      gitlab_data:
+      gitlab_logs:
 - name: RustDesk Server
   description: Self-hosted remote desktop server
   category: Remote Access
@@ -1300,7 +1400,8 @@
           - "21119:21119"
         volumes:
           - rustdesk_data:/data
-
+    volumes:
+      rustdesk_data:
 - name: Shlink
   description: Self-hosted URL shortener with REST API
   category: URL Shorteners
@@ -1331,7 +1432,9 @@
           POSTGRES_PASSWORD: shlink
         volumes:
           - shlink_db:/var/lib/postgresql/data
-
+    volumes:
+      shlink_data:
+      shlink_db:
 - name: Grocy
   description: Household management and grocery tracking
   category: Home
@@ -1349,7 +1452,9 @@
         volumes:
           - grocy_data:/var/www/html/data
           - grocy_plugins:/var/www/html/plugins
-
+    volumes:
+      grocy_data:
+      grocy_plugins:
 - name: Umami
   description: Simple, fast, privacy-focused web analytics
   category: Analytics
@@ -1374,7 +1479,8 @@
           POSTGRES_PASSWORD: umami
         volumes:
           - umami_db:/var/lib/postgresql/data
-
+    volumes:
+      umami_db:
 - name: Joplin Server
   description: Note-taking and to-do app with synchronization
   category: Notes
@@ -1405,7 +1511,9 @@
           POSTGRES_PASSWORD: joplin
         volumes:
           - joplin_db:/var/lib/postgresql/data
-
+    volumes:
+      joplin_data:
+      joplin_db:
 - name: Outline
   description: Modern knowledge base and wiki for teams
   category: Wiki
@@ -1437,7 +1545,9 @@
           POSTGRES_PASSWORD: outline
         volumes:
           - outline_db:/var/lib/postgresql/data
-
+    volumes:
+      outline_data:
+      outline_db:
 - name: Lidarr
   description: Music collection manager and download automator
   category: Music
@@ -1458,7 +1568,8 @@
           - lidarr_config:/config
           - /path/to/music:/music
           - /path/to/downloads:/downloads
-
+    volumes:
+      lidarr_config:
 - name: Bazarr
   description: Subtitle management and download tool for Sonarr and Radarr
   category: Media
@@ -1479,7 +1590,8 @@
           - bazarr_config:/config
           - /path/to/movies:/movies
           - /path/to/tv:/tv
-
+    volumes:
+      bazarr_config:
 - name: Jackett
   description: Torrent indexer proxy and search aggregator
   category: Downloads
@@ -1499,7 +1611,8 @@
         volumes:
           - jackett_config:/config
           - /path/to/downloads:/downloads
-
+    volumes:
+      jackett_config:
 - name: NocoDB
   description: Open-source Airtable alternative for building databases
   category: Databases
@@ -1514,7 +1627,8 @@
           - "8080:8080"
         volumes:
           - nocodb_data:/usr/app/data
-
+    volumes:
+      nocodb_data:
 - name: InfluxDB
   description: Time-series database for metrics and events
   category: Databases
@@ -1533,7 +1647,8 @@
           INFLUXDB_ADMIN_PASSWORD: admin123
         volumes:
           - influxdb_data:/var/lib/influxdb2
-
+    volumes:
+      influxdb_data:
 - name: Frigate
   description: AI-powered NVR for IP cameras with object detection
   category: Video Surveillance
@@ -1555,7 +1670,9 @@
             target: /tmp/cache
             tmpfs:
               size: 1000000000
-
+    volumes:
+      frigate_config:
+      frigate_media:
 - name: Activepieces
   description: No-code workflow automation platform
   category: Automation
@@ -1586,7 +1703,9 @@
           POSTGRES_PASSWORD: activepieces
         volumes:
           - activepieces_db:/var/lib/postgresql/data
-
+    volumes:
+      activepieces_data:
+      activepieces_db:
 - name: Changedetection.io
   description: Monitor websites for changes and get notifications
   category: Monitoring
@@ -1604,7 +1723,8 @@
           PGID: 1000
         volumes:
           - changedetection_data:/datastore
-
+    volumes:
+      changedetection_data:
 - name: PostHog
   description: Product analytics, feature flags, and session recording
   category: Analytics
@@ -1635,7 +1755,9 @@
           POSTGRES_PASSWORD: posthog
         volumes:
           - posthog_db:/var/lib/postgresql/data
-
+    volumes:
+      posthog_data:
+      posthog_db:
 - name: Wallabag
   description: Self-hosted read-it-later and article saving service
   category: Documents
@@ -1669,7 +1791,9 @@
           POSTGRES_PASSWORD: wallabag
         volumes:
           - wallabag_db:/var/lib/postgresql/data
-
+    volumes:
+      wallabag_data:
+      wallabag_db:
 - name: Mattermost
   description: Self-hosted team collaboration and messaging platform
   category: Communication
@@ -1700,7 +1824,12 @@
           POSTGRES_PASSWORD: mmuser_password
         volumes:
           - mattermost_db:/var/lib/postgresql/data
-
+    volumes:
+      mattermost_config:
+      mattermost_data:
+      mattermost_db:
+      mattermost_logs:
+      mattermost_plugins:
 - name: NATS
   description: Lightweight high-performance publish/subscribe message broker
   category: Message Broker
@@ -1840,20 +1969,24 @@
         ports:
           - "8082:8080"
 
-- name: Gitea + Runner
-  description: Gitea Git service paired with a self-hosted Actions runner
+- name: Gitea Actions Runner
+  description: Self-hosted CI runner for an existing Gitea instance
   category: CI/CD
-  image: gitea/gitea:latest
+  image: gitea/act_runner:latest
   container_name: gitea-runner
   website: https://about.gitea.com
   compose: |
     services:
-      gitea:
-        image: gitea/gitea:latest
-        ports:
-          - "3002:3000"
       runner:
         image: gitea/act_runner:latest
+        environment:
+          GITEA_INSTANCE_URL: http://host.docker.internal:3000
+          GITEA_RUNNER_REGISTRATION_TOKEN: replace-with-your-runner-token
+          GITEA_RUNNER_NAME: wincontainer-runner
+        volumes:
+          - runner_data:/data
+    volumes:
+      runner_data:
 
 - name: Vault
   description: Secrets management and encryption as a service

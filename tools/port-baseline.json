@@ -1,0 +1,83 @@
+{
+  "53": [
+    "AdGuard Home",
+    "Pi-hole"
+  ],
+  "2222": [
+    "Forgejo",
+    "GitLab CE",
+    "Gitea"
+  ],
+  "3000": [
+    "Forgejo",
+    "Gitea",
+    "Grafana",
+    "Open WebUI",
+    "Outline",
+    "Umami"
+  ],
+  "5000": [
+    "ASP.NET",
+    "Changedetection.io",
+    "Frigate"
+  ],
+  "8000": [
+    "FastAPI",
+    "Paperless-ngx",
+    "PostHog",
+    "vLLM"
+  ],
+  "8080": [
+    "Activepieces",
+    "Apache HTTP Server",
+    "Audiobookshelf",
+    "Caddy",
+    "File Browser",
+    "Firefly III",
+    "FreshRSS",
+    "GitLab CE",
+    "Gotify",
+    "Headscale",
+    "Matomo",
+    "Nextcloud",
+    "Nginx",
+    "NocoDB",
+    "Node.js App",
+    "SABnzbd",
+    "SearXNG",
+    "Shlink",
+    "Stirling-PDF",
+    "Traefik",
+    "Wallabag",
+    "WordPress",
+    "Zigbee2MQTT",
+    "ntfy",
+    "qBittorrent"
+  ],
+  "8082": [
+    "Homer",
+    "Jenkins"
+  ],
+  "8083": [
+    "Calibre-Web",
+    "Heimdall",
+    "Keycloak"
+  ],
+  "8086": [
+    "AdGuard Home",
+    "InfluxDB"
+  ],
+  "8200": [
+    "Duplicati",
+    "Vault"
+  ],
+  "8443": [
+    "Code-Server",
+    "GitLab CE"
+  ],
+  "9000": [
+    "Mealie",
+    "MinIO",
+    "Portainer"
+  ]
+}
