@@ -530,5 +530,13 @@
     "ROMM_AUTH_SECRET_KEY is not set, so RomM generates a random session secret at each start. Accounts, settings, and the library persist in MariaDB and the named volumes, but you must sign in again after a restart.",
     "The bundled Redis service handles caching and background jobs; RomM's embedded Valkey stays disabled while REDIS_HOST is set.",
     "Cover art and fetched resources live under /romm/resources and are not mapped to a named volume by this template, so they may need to be regenerated if the container is recreated."
+  ],
+  "Sunshine": [
+    "Open https://localhost:14790 and accept the self-signed certificate. Sunshine serves its web UI over TLS on container port 47990; plain http://localhost:14790 returns an empty response.",
+    "On the first visit, create the Sunshine web UI username and password. They persist in the sunshine_config volume (sunshine_state.json and the credentials directory); the container logs still show the internal UI address as https://localhost:47990.",
+    "The web UI is for configuration and Moonlight pairing only. Real streaming also needs GPU/display access, and this template publishes 47984-47989/tcp, 48010/tcp, and 47998-48000/udp in addition to the 14790->47990 UI mapping.",
+    "For production, run Sunshine with host networking and give the container access to the host GPU and display (for example --device /dev/dri plus a graphical session on Linux). The Moonlight client must be able to reach the host over the LAN or a VPN. WSLC/Windows GPU and display passthrough is not guaranteed, so the web UI can work while streaming remains unavailable.",
+    "Moonlight pairing: add the Sunshine host in Moonlight, enter the PIN shown by Moonlight on the Sunshine web UI PIN page, and approve the pairing. Pairing, game launch, and video streaming were not tested here because no GPU/display or Moonlight client was available.",
+    "Upstream retired the bare lizardbyte/sunshine:latest tag in v0.18.0; tags combine version and OS, so this template uses latest-ubuntu-24.04. Pin a release tag if you need reproducible builds."
   ]
 }

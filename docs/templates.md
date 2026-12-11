@@ -2,7 +2,7 @@
 
 Generated from `templates.metadata.yaml` by `tools/validate_templates_metadata.py`.
 
-Catalog entries: **120**
+Catalog entries: **121**
 
 Unknown values are explicit. `partially_verified` means the record was derived from the catalog and checked for structural consistency, but the container was not started in a runtime.
 
@@ -90,6 +90,7 @@ Credentials shown here are local/demo values from the template. Change them befo
 | Factorio | `factoriotools/factorio:latest` | 34197->34197/udp, 27016->27015/tcp | verified |
 | Terraria | `ryshe/terraria:latest` | 17777->7777/tcp | verified |
 | RomM | `rommapp/romm:latest` | http://localhost:18300 | verified |
+| Sunshine | `lizardbyte/sunshine:latest-ubuntu-24.04` | 14790->47990/tcp, 47984-47989:47984-47989->?/tcp, 48010->48010/tcp, 47998-48000:47998-48000->?/udp | verified |
 
 ## Home & IoT
 
@@ -2717,3 +2718,26 @@ Self-hosted ROM manager and browser-based retro game player
   - db.MARIADB_ROOT_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
   - db.MARIADB_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
   - db.MARIADB_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+
+### Sunshine
+
+Moonlight-compatible game streaming host with a web UI for pairing and configuration
+
+- Image: `lizardbyte/sunshine:latest-ubuntu-24.04`
+- Platform: `linux/amd64`
+- Container name: `sunshine`
+- Documentation: https://github.com/LizardByte/Sunshine
+- Verification: `verified`; runtime test: `passed (app_version=2026.1211.42514, windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/sunshine.md, reason=Web UI, first-run credential setup, and restart persistence verified. Streaming and Moonlight pairing were not tested: no GPU/display and no Moonlight client are available.)`
+- Ports: 14790->47990/tcp, 47984-47989:47984-47989->?/tcp, 48010->48010/tcp, 47998-48000:47998-48000->?/udp
+- Connect: localhost:14790 (tcp, 47990)
+- Requirements: none
+- Environment: `PUID=1000` (sunshine), `PGID=1000` (sunshine), `TZ=UTC` (sunshine)
+- Credentials: unknown
+- Volumes: `sunshine_config->/config`
+- Setup notes:
+  - Open https://localhost:14790 and accept the self-signed certificate. Sunshine serves its web UI over TLS on container port 47990; plain http://localhost:14790 returns an empty response.
+  - On the first visit, create the Sunshine web UI username and password. They persist in the sunshine_config volume (sunshine_state.json and the credentials directory); the container logs still show the internal UI address as https://localhost:47990.
+  - The web UI is for configuration and Moonlight pairing only. Real streaming also needs GPU/display access, and this template publishes 47984-47989/tcp, 48010/tcp, and 47998-48000/udp in addition to the 14790->47990 UI mapping.
+  - For production, run Sunshine with host networking and give the container access to the host GPU and display (for example --device /dev/dri plus a graphical session on Linux). The Moonlight client must be able to reach the host over the LAN or a VPN. WSLC/Windows GPU and display passthrough is not guaranteed, so the web UI can work while streaming remains unavailable.
+  - Moonlight pairing: add the Sunshine host in Moonlight, enter the PIN shown by Moonlight on the Sunshine web UI PIN page, and approve the pairing. Pairing, game launch, and video streaming were not tested here because no GPU/display or Moonlight client was available.
+  - Upstream retired the bare lizardbyte/sunshine:latest tag in v0.18.0; tags combine version and OS, so this template uses latest-ubuntu-24.04. Pin a release tag if you need reproducible builds.

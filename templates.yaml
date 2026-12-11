@@ -2604,3 +2604,28 @@
       romm_library:
       romm_assets:
       romm_config:
+
+- name: Sunshine
+  description: Moonlight-compatible game streaming host with a web UI for pairing and configuration
+  category: Games
+  image: lizardbyte/sunshine:latest-ubuntu-24.04
+  container_name: sunshine
+  website: https://github.com/LizardByte/Sunshine
+  compose: |
+    services:
+      sunshine:
+        image: lizardbyte/sunshine:latest-ubuntu-24.04
+        ports:
+          - "14790:47990"
+          - "47984-47989:47984-47989/tcp"
+          - "48010:48010/tcp"
+          - "47998-48000:47998-48000/udp"
+        environment:
+          PUID: "1000"
+          PGID: "1000"
+          TZ: UTC
+        volumes:
+          - sunshine_config:/config
+        restart: unless-stopped
+    volumes:
+      sunshine_config:

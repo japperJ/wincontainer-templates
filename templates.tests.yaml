@@ -217,5 +217,14 @@
     "docker_version": "wslc 3.0.5.0",
     "tested_at": "2026-12-11",
     "evidence_url": "docs/evidence/romm.md"
+  },
+  "Sunshine": {
+    "status": "passed",
+    "app_version": "2026.1211.42514",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/sunshine.md",
+    "reason": "Web UI, first-run credential setup, and restart persistence verified. Streaming and Moonlight pairing were not tested: no GPU/display and no Moonlight client are available."
   }
 }
