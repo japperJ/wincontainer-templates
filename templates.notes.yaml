@@ -416,5 +416,26 @@
     "Allocate at least 8 GB RAM, preferably 16 GB or more; upstream recommends 16 GB minimum and 32 GB for stable operation.",
     "Join on UDP 8211. UDP 27015 is the Steam query port for the community server browser. The REST API on 8212/tcp is intentionally not published.",
     "COMMUNITY=false keeps the server out of the community browser. Change SERVER_PASSWORD and ADMIN_PASSWORD before use; saves, config, and backups persist in palworld_data."
+  ],
+  "Homepage": [
+    "Open http://localhost:3010 for the dashboard. HOMEPAGE_ALLOWED_HOSTS must match the host and port used in the browser; update it if you change the mapping.",
+    "The image creates settings.yaml, services.yaml, widgets.yaml, bookmarks.yaml, docker.yaml, and proxmox.yaml in /app/config on first start.",
+    "Add links in services.yaml. Minimal sample: '- Media:' then '    - Jellyfin:' with '        href: http://localhost:8096' and '        description: Media server' (four spaces before the service name, eight before its keys)."
+  ],
+  "Beszel": [
+    "Open http://localhost:8091 and create the admin account on first visit; the account persists in beszel_data.",
+    "This template runs only the Beszel hub. Add an agent on each monitored host from the hub UI (Add System); no agent container is bundled, so there is no placeholder agent key.",
+    "The hub shows no systems until at least one agent connects."
+  ],
+  "Scrutiny": [
+    "Open http://localhost:8087 for the Scrutiny dashboard; the omnibus image runs both the API and InfluxDB.",
+    "Scrutiny needs a raw block device (for example /dev/sda) to read SMART data. WSLC does not expose host block devices, so the UI starts but lists no disks and cannot collect health data.",
+    "On a runtime with device passthrough, add the host disk as devices: ['/dev/sda:/dev/sda'], cap_add: ['SYS_RAWIO'], and a read-only /run/udev mount, then restart the container."
+  ],
+  "Speedtest Tracker": [
+    "Generate APP_KEY before starting with echo \"base64:$(openssl rand -base64 32)\" and replace base64:replace-me; the app will not boot with the placeholder.",
+    "APP_URL must match the URL used in the browser (http://localhost:8088 here); change it if you remap the host port or use another hostname.",
+    "The image serves HTTP on container port 80, so the host mapping is 8088:80 (upstream documents 8080:80). Host port 8088 avoids the shared 8080 port.",
+    "The first start creates the admin account admin@example.com with password password. Sign in and change the password immediately."
   ]
 }

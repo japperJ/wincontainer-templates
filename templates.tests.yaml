@@ -63,5 +63,38 @@
     "docker_version": "wslc 3.0.5.0",
     "tested_at": "2026-12-11",
     "evidence_url": "docs/evidence/palworld.md"
+  },
+  "Homepage": {
+    "status": "passed",
+    "app_version": "v2.10.0",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/homepage.md"
+  },
+  "Beszel": {
+    "status": "passed",
+    "app_version": "0.21.2",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/beszel.md"
+  },
+  "Scrutiny": {
+    "status": "failed",
+    "app_version": "dev-0.8.2 (master#c95b272)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/scrutiny.md",
+    "reason": "WSLC has no block-device passthrough, so Scrutiny started and served the dashboard but could not see any disk. SMART monitoring could not be verified."
+  },
+  "Speedtest Tracker": {
+    "status": "passed",
+    "app_version": "v1.15.3 (LinuxServer v1.15.3-ls186)",
+    "windows_build": "10.0.26340 (Windows 11 26H2)",
+    "docker_version": "wslc 3.0.5.0",
+    "tested_at": "2026-12-11",
+    "evidence_url": "docs/evidence/speedtest-tracker.md"
   }
 }

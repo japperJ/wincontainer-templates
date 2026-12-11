@@ -8734,5 +8734,323 @@
         "evidence_url": "docs/evidence/palworld.md"
       }
     }
+  },
+  {
+    "name": "Homepage",
+    "image": "ghcr.io/gethomepage/homepage:latest",
+    "category": "Monitoring & Management",
+    "description": "Customizable dashboard for homelab services, bookmarks, and widgets",
+    "container_name": "homepage",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [
+        "http://localhost:3010"
+      ],
+      "ports": [
+        {
+          "service": "homepage",
+          "host": 3010,
+          "container": 3000,
+          "protocol": "tcp",
+          "url": "http://localhost:3010"
+        }
+      ],
+      "connect": []
+    },
+    "environment": [
+      {
+        "service": "homepage",
+        "name": "HOMEPAGE_ALLOWED_HOSTS",
+        "value": "localhost:3010"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "homepage",
+        "source": "homepage_config",
+        "target": "/app/config",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/app/config"
+    ],
+    "setup_notes": [
+      "Open http://localhost:3010 for the dashboard. HOMEPAGE_ALLOWED_HOSTS must match the host and port used in the browser; update it if you change the mapping.",
+      "The image creates settings.yaml, services.yaml, widgets.yaml, bookmarks.yaml, docker.yaml, and proxmox.yaml in /app/config on first start.",
+      "Add links in services.yaml. Minimal sample: '- Media:' then '    - Jellyfin:' with '        href: http://localhost:8096' and '        description: Media server' (four spaces before the service name, eight before its keys)."
+    ],
+    "documentation_urls": [
+      "https://gethomepage.dev"
+    ],
+    "verification": {
+      "status": "verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "passed",
+        "app_version": "v2.10.0",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/homepage.md"
+      }
+    }
+  },
+  {
+    "name": "Beszel",
+    "image": "henrygd/beszel:latest",
+    "category": "Monitoring & Management",
+    "description": "Lightweight server monitoring hub with historical metrics and alerts",
+    "container_name": "beszel",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [
+        "http://localhost:8091"
+      ],
+      "ports": [
+        {
+          "service": "beszel",
+          "host": 8091,
+          "container": 8090,
+          "protocol": "tcp",
+          "url": "http://localhost:8091"
+        }
+      ],
+      "connect": []
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "beszel",
+        "source": "beszel_data",
+        "target": "/beszel_data",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/beszel_data"
+    ],
+    "setup_notes": [
+      "Open http://localhost:8091 and create the admin account on first visit; the account persists in beszel_data.",
+      "This template runs only the Beszel hub. Add an agent on each monitored host from the hub UI (Add System); no agent container is bundled, so there is no placeholder agent key.",
+      "The hub shows no systems until at least one agent connects."
+    ],
+    "documentation_urls": [
+      "https://beszel.dev"
+    ],
+    "verification": {
+      "status": "verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "passed",
+        "app_version": "0.21.2",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/beszel.md"
+      }
+    }
+  },
+  {
+    "name": "Scrutiny",
+    "image": "ghcr.io/analogj/scrutiny:master-omnibus",
+    "category": "Monitoring & Management",
+    "description": "Hard drive S.M.A.R.T. health monitoring with historical trends",
+    "container_name": "scrutiny",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [
+        "http://localhost:8087"
+      ],
+      "ports": [
+        {
+          "service": "scrutiny",
+          "host": 8087,
+          "container": 8080,
+          "protocol": "tcp",
+          "url": "http://localhost:8087"
+        }
+      ],
+      "connect": []
+    },
+    "environment": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "unknown",
+        "name": "unknown",
+        "value": "unknown",
+        "provenance": "unknown",
+        "insecure_demo_default": false
+      }
+    ],
+    "volumes": [
+      {
+        "service": "scrutiny",
+        "source": "scrutiny_config",
+        "target": "/opt/scrutiny/config",
+        "read_only": false
+      },
+      {
+        "service": "scrutiny",
+        "source": "scrutiny_influx",
+        "target": "/opt/scrutiny/influxdb",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/opt/scrutiny/config",
+      "/opt/scrutiny/influxdb"
+    ],
+    "setup_notes": [
+      "Open http://localhost:8087 for the Scrutiny dashboard; the omnibus image runs both the API and InfluxDB.",
+      "Scrutiny needs a raw block device (for example /dev/sda) to read SMART data. WSLC does not expose host block devices, so the UI starts but lists no disks and cannot collect health data.",
+      "On a runtime with device passthrough, add the host disk as devices: ['/dev/sda:/dev/sda'], cap_add: ['SYS_RAWIO'], and a read-only /run/udev mount, then restart the container."
+    ],
+    "documentation_urls": [
+      "https://github.com/AnalogJ/scrutiny"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "failed",
+        "app_version": "dev-0.8.2 (master#c95b272)",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/scrutiny.md",
+        "reason": "WSLC has no block-device passthrough, so Scrutiny started and served the dashboard but could not see any disk. SMART monitoring could not be verified."
+      }
+    }
+  },
+  {
+    "name": "Speedtest Tracker",
+    "image": "lscr.io/linuxserver/speedtest-tracker:latest",
+    "category": "Monitoring & Management",
+    "description": "Automated internet speed test history with dashboards and alerts",
+    "container_name": "speedtest-tracker",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [
+        "http://localhost:8088"
+      ],
+      "ports": [
+        {
+          "service": "speedtest-tracker",
+          "host": 8088,
+          "container": 80,
+          "protocol": "tcp",
+          "url": "http://localhost:8088"
+        }
+      ],
+      "connect": []
+    },
+    "environment": [
+      {
+        "service": "speedtest-tracker",
+        "name": "PUID",
+        "value": "1000"
+      },
+      {
+        "service": "speedtest-tracker",
+        "name": "PGID",
+        "value": "1000"
+      },
+      {
+        "service": "speedtest-tracker",
+        "name": "TZ",
+        "value": "UTC"
+      },
+      {
+        "service": "speedtest-tracker",
+        "name": "APP_KEY",
+        "value": "base64:replace-me"
+      },
+      {
+        "service": "speedtest-tracker",
+        "name": "APP_URL",
+        "value": "http://localhost:8088"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "speedtest-tracker",
+        "name": "APP_KEY",
+        "value": "base64:replace-me",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "speedtest-tracker",
+        "source": "speedtest_config",
+        "target": "/config",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/config"
+    ],
+    "setup_notes": [
+      "Generate APP_KEY before starting with echo \"base64:$(openssl rand -base64 32)\" and replace base64:replace-me; the app will not boot with the placeholder.",
+      "APP_URL must match the URL used in the browser (http://localhost:8088 here); change it if you remap the host port or use another hostname.",
+      "The image serves HTTP on container port 80, so the host mapping is 8088:80 (upstream documents 8080:80). Host port 8088 avoids the shared 8080 port.",
+      "The first start creates the admin account admin@example.com with password password. Sign in and change the password immediately.",
+      "speedtest-tracker.APP_KEY is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://docs.speedtest-tracker.dev"
+    ],
+    "verification": {
+      "status": "verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "passed",
+        "app_version": "v1.15.3 (LinuxServer v1.15.3-ls186)",
+        "windows_build": "10.0.26340 (Windows 11 26H2)",
+        "docker_version": "wslc 3.0.5.0",
+        "tested_at": "2026-12-11",
+        "evidence_url": "docs/evidence/speedtest-tracker.md"
+      }
+    }
   }
 ]

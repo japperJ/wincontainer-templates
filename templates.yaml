@@ -2084,3 +2084,84 @@
           - palworld_data:/palworld
     volumes:
       palworld_data:
+- name: Homepage
+  description: Customizable dashboard for homelab services, bookmarks, and widgets
+  category: Monitoring & Management
+  image: ghcr.io/gethomepage/homepage:latest
+  container_name: homepage
+  website: https://gethomepage.dev
+  compose: |
+    services:
+      homepage:
+        image: ghcr.io/gethomepage/homepage:latest
+        ports:
+          - "3010:3000"
+        environment:
+          HOMEPAGE_ALLOWED_HOSTS: "localhost:3010"
+        volumes:
+          - homepage_config:/app/config
+        restart: unless-stopped
+    volumes:
+      homepage_config:
+
+- name: Beszel
+  description: Lightweight server monitoring hub with historical metrics and alerts
+  category: Monitoring & Management
+  image: henrygd/beszel:latest
+  container_name: beszel
+  website: https://beszel.dev
+  compose: |
+    services:
+      beszel:
+        image: henrygd/beszel:latest
+        ports:
+          - "8091:8090"
+        volumes:
+          - beszel_data:/beszel_data
+        restart: unless-stopped
+    volumes:
+      beszel_data:
+
+- name: Scrutiny
+  description: Hard drive S.M.A.R.T. health monitoring with historical trends
+  category: Monitoring & Management
+  image: ghcr.io/analogj/scrutiny:master-omnibus
+  container_name: scrutiny
+  website: https://github.com/AnalogJ/scrutiny
+  compose: |
+    services:
+      scrutiny:
+        image: ghcr.io/analogj/scrutiny:master-omnibus
+        ports:
+          - "8087:8080"
+        volumes:
+          - scrutiny_config:/opt/scrutiny/config
+          - scrutiny_influx:/opt/scrutiny/influxdb
+        restart: unless-stopped
+    volumes:
+      scrutiny_config:
+      scrutiny_influx:
+
+- name: Speedtest Tracker
+  description: Automated internet speed test history with dashboards and alerts
+  category: Monitoring & Management
+  image: lscr.io/linuxserver/speedtest-tracker:latest
+  container_name: speedtest-tracker
+  website: https://docs.speedtest-tracker.dev
+  compose: |
+    services:
+      speedtest-tracker:
+        image: lscr.io/linuxserver/speedtest-tracker:latest
+        ports:
+          - "8088:80"
+        environment:
+          PUID: "1000"
+          PGID: "1000"
+          TZ: UTC
+          APP_KEY: "base64:replace-me"
+          APP_URL: "http://localhost:8088"
+        volumes:
+          - speedtest_config:/config
+        restart: unless-stopped
+    volumes:
+      speedtest_config:

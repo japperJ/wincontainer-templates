@@ -2,7 +2,7 @@
 
 Generated from `templates.metadata.yaml` by `tools/validate_templates_metadata.py`.
 
-Catalog entries: **101**
+Catalog entries: **105**
 
 Unknown values are explicit. `partially_verified` means the record was derived from the catalog and checked for structural consistency, but the container was not started in a runtime.
 
@@ -134,6 +134,10 @@ Credentials shown here are local/demo values from the template. Change them befo
 | Uptime Kuma | `louislam/uptime-kuma:latest` | http://localhost:3001 | partially_verified |
 | Netdata | `netdata/netdata:latest` | http://localhost:19999 | partially_verified |
 | Changedetection.io | `ghcr.io/dgtlmoon/changedetection.io:latest` | 5000->5000/tcp | partially_verified |
+| Homepage | `ghcr.io/gethomepage/homepage:latest` | http://localhost:3010 | verified |
+| Beszel | `henrygd/beszel:latest` | http://localhost:8091 | verified |
+| Scrutiny | `ghcr.io/analogj/scrutiny:master-omnibus` | http://localhost:8087 | partially_verified |
+| Speedtest Tracker | `lscr.io/linuxserver/speedtest-tracker:latest` | http://localhost:8088 | verified |
 
 ## Networking & Security
 
@@ -2274,3 +2278,85 @@ Dedicated Palworld game server with REST API and automatic backups
   - COMMUNITY=false keeps the server out of the community browser. Change SERVER_PASSWORD and ADMIN_PASSWORD before use; saves, config, and backups persist in palworld_data.
   - palworld.SERVER_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
   - palworld.ADMIN_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+
+### Homepage
+
+Customizable dashboard for homelab services, bookmarks, and widgets
+
+- Image: `ghcr.io/gethomepage/homepage:latest`
+- Platform: `linux/amd64`
+- Container name: `homepage`
+- Documentation: https://gethomepage.dev
+- Verification: `verified`; runtime test: `passed (app_version=v2.10.0, windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/homepage.md)`
+- Ports: 3010->3000/tcp
+- Connect: none
+- Requirements: none
+- Environment: `HOMEPAGE_ALLOWED_HOSTS=localhost:3010` (homepage)
+- Credentials: unknown
+- Volumes: `homepage_config->/app/config`
+- Setup notes:
+  - Open http://localhost:3010 for the dashboard. HOMEPAGE_ALLOWED_HOSTS must match the host and port used in the browser; update it if you change the mapping.
+  - The image creates settings.yaml, services.yaml, widgets.yaml, bookmarks.yaml, docker.yaml, and proxmox.yaml in /app/config on first start.
+  - Add links in services.yaml. Minimal sample: '- Media:' then '    - Jellyfin:' with '        href: http://localhost:8096' and '        description: Media server' (four spaces before the service name, eight before its keys).
+
+### Beszel
+
+Lightweight server monitoring hub with historical metrics and alerts
+
+- Image: `henrygd/beszel:latest`
+- Platform: `linux/amd64`
+- Container name: `beszel`
+- Documentation: https://beszel.dev
+- Verification: `verified`; runtime test: `passed (app_version=0.21.2, windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/beszel.md)`
+- Ports: 8091->8090/tcp
+- Connect: none
+- Requirements: none
+- Environment: unknown
+- Credentials: unknown
+- Volumes: `beszel_data->/beszel_data`
+- Setup notes:
+  - Open http://localhost:8091 and create the admin account on first visit; the account persists in beszel_data.
+  - This template runs only the Beszel hub. Add an agent on each monitored host from the hub UI (Add System); no agent container is bundled, so there is no placeholder agent key.
+  - The hub shows no systems until at least one agent connects.
+
+### Scrutiny
+
+Hard drive S.M.A.R.T. health monitoring with historical trends
+
+- Image: `ghcr.io/analogj/scrutiny:master-omnibus`
+- Platform: `linux/amd64`
+- Container name: `scrutiny`
+- Documentation: https://github.com/AnalogJ/scrutiny
+- Verification: `partially_verified`; runtime test: `failed (app_version=dev-0.8.2 (master#c95b272), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/scrutiny.md, reason=WSLC has no block-device passthrough, so Scrutiny started and served the dashboard but could not see any disk. SMART monitoring could not be verified.)`
+- Ports: 8087->8080/tcp
+- Connect: none
+- Requirements: none
+- Environment: unknown
+- Credentials: unknown
+- Volumes: `scrutiny_config->/opt/scrutiny/config`, `scrutiny_influx->/opt/scrutiny/influxdb`
+- Setup notes:
+  - Open http://localhost:8087 for the Scrutiny dashboard; the omnibus image runs both the API and InfluxDB.
+  - Scrutiny needs a raw block device (for example /dev/sda) to read SMART data. WSLC does not expose host block devices, so the UI starts but lists no disks and cannot collect health data.
+  - On a runtime with device passthrough, add the host disk as devices: ['/dev/sda:/dev/sda'], cap_add: ['SYS_RAWIO'], and a read-only /run/udev mount, then restart the container.
+
+### Speedtest Tracker
+
+Automated internet speed test history with dashboards and alerts
+
+- Image: `lscr.io/linuxserver/speedtest-tracker:latest`
+- Platform: `linux/amd64`
+- Container name: `speedtest-tracker`
+- Documentation: https://docs.speedtest-tracker.dev
+- Verification: `verified`; runtime test: `passed (app_version=v1.15.3 (LinuxServer v1.15.3-ls186), windows_build=10.0.26340 (Windows 11 26H2), docker_version=wslc 3.0.5.0, tested_at=2026-12-11, evidence_url=docs/evidence/speedtest-tracker.md)`
+- Ports: 8088->80/tcp
+- Connect: none
+- Requirements: none
+- Environment: `PUID=1000` (speedtest-tracker), `PGID=1000` (speedtest-tracker), `TZ=UTC` (speedtest-tracker), `APP_KEY=base64:replace-me` (speedtest-tracker), `APP_URL=http://localhost:8088` (speedtest-tracker)
+- Credentials: `APP_KEY=base64:replace-me` (configured; insecure demo default)
+- Volumes: `speedtest_config->/config`
+- Setup notes:
+  - Generate APP_KEY before starting with echo "base64:$(openssl rand -base64 32)" and replace base64:replace-me; the app will not boot with the placeholder.
+  - APP_URL must match the URL used in the browser (http://localhost:8088 here); change it if you remap the host port or use another hostname.
+  - The image serves HTTP on container port 80, so the host mapping is 8088:80 (upstream documents 8080:80). Host port 8088 avoids the shared 8080 port.
+  - The first start creates the admin account admin@example.com with password password. Sign in and change the password immediately.
+  - speedtest-tracker.APP_KEY is a literal demo credential from templates.yaml; replace it before non-demo use.
