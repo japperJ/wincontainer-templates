@@ -7126,7 +7126,7 @@
       },
       {
         "service": "posthog",
-        "name": "POSTHOG_DB_HOST",
+        "name": "POSTHOG_POSTGRES_HOST",
         "value": "db"
       },
       {
@@ -7145,6 +7145,36 @@
         "value": "posthog"
       },
       {
+        "service": "posthog",
+        "name": "SECRET_KEY",
+        "value": "insecure-demo-secret-key-change-me"
+      },
+      {
+        "service": "posthog",
+        "name": "CLICKHOUSE_HOST",
+        "value": "clickhouse"
+      },
+      {
+        "service": "posthog",
+        "name": "CLICKHOUSE_DATABASE",
+        "value": "posthog"
+      },
+      {
+        "service": "posthog",
+        "name": "CLICKHOUSE_USER",
+        "value": "posthog"
+      },
+      {
+        "service": "posthog",
+        "name": "CLICKHOUSE_PASSWORD",
+        "value": "posthog"
+      },
+      {
+        "service": "posthog",
+        "name": "CLICKHOUSE_SECURE",
+        "value": "false"
+      },
+      {
         "service": "db",
         "name": "POSTGRES_DB",
         "value": "posthog"
@@ -7157,6 +7187,21 @@
       {
         "service": "db",
         "name": "POSTGRES_PASSWORD",
+        "value": "posthog"
+      },
+      {
+        "service": "clickhouse",
+        "name": "CLICKHOUSE_DB",
+        "value": "posthog"
+      },
+      {
+        "service": "clickhouse",
+        "name": "CLICKHOUSE_USER",
+        "value": "posthog"
+      },
+      {
+        "service": "clickhouse",
+        "name": "CLICKHOUSE_PASSWORD",
         "value": "posthog"
       }
     ],
@@ -7176,6 +7221,27 @@
         "insecure_demo_default": true
       },
       {
+        "service": "posthog",
+        "name": "SECRET_KEY",
+        "value": "insecure-demo-secret-key-change-me",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "posthog",
+        "name": "CLICKHOUSE_USER",
+        "value": "posthog",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "posthog",
+        "name": "CLICKHOUSE_PASSWORD",
+        "value": "posthog",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
         "service": "db",
         "name": "POSTGRES_USER",
         "value": "posthog",
@@ -7185,6 +7251,20 @@
       {
         "service": "db",
         "name": "POSTGRES_PASSWORD",
+        "value": "posthog",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "clickhouse",
+        "name": "CLICKHOUSE_USER",
+        "value": "posthog",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "clickhouse",
+        "name": "CLICKHOUSE_PASSWORD",
         "value": "posthog",
         "provenance": "configured",
         "insecure_demo_default": true
@@ -7202,20 +7282,32 @@
         "source": "posthog_db",
         "target": "/var/lib/postgresql/data",
         "read_only": false
+      },
+      {
+        "service": "clickhouse",
+        "source": "clickhouse_data",
+        "target": "/var/lib/clickhouse",
+        "read_only": false
       }
     ],
     "requirements": {},
     "data_paths": [
+      "/var/lib/clickhouse",
       "/var/lib/postgresql/data",
       "/var/lib/posthog"
     ],
     "setup_notes": [
-      "The bundled PostgreSQL and Redis services start alongside PostHog; allow a few minutes for database migrations before accessing http://localhost:8000.",
-      "Database credentials are demo values. SMTP, SSO, and feature-flag configuration are not supplied; first access creates the initial organization and user.",
+      "The bundled PostgreSQL, Redis and ClickHouse services start alongside PostHog; allow several minutes for database migrations before accessing http://localhost:8000.",
+      "Database credentials and SECRET_KEY are demo values. PostHog's ClickHouse migrations also expect a replicated-table cluster and Keeper configuration, so startup may not complete with this minimal stack. SMTP, SSO, and feature-flag configuration are not supplied; first access creates the initial organization and user.",
       "posthog.POSTHOG_DB_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
       "posthog.POSTHOG_DB_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "posthog.SECRET_KEY is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "posthog.CLICKHOUSE_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "posthog.CLICKHOUSE_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.",
       "db.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
-      "db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+      "db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "clickhouse.CLICKHOUSE_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "clickhouse.CLICKHOUSE_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
     ],
     "documentation_urls": [
       "https://posthog.com"
