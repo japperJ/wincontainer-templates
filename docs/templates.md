@@ -1937,16 +1937,21 @@ Product analytics, feature flags, and session recording
 - Ports: 8000->8000/tcp
 - Connect: none
 - Requirements: none
-- Environment: `POSTHOG_REDIS_HOST=redis` (posthog), `POSTHOG_DB_HOST=db` (posthog), `POSTHOG_DB_NAME=posthog` (posthog), `POSTHOG_DB_USER=posthog` (posthog), `POSTHOG_DB_PASSWORD=posthog` (posthog), `POSTGRES_DB=posthog` (db), `POSTGRES_USER=posthog` (db), `POSTGRES_PASSWORD=posthog` (db)
-- Credentials: `POSTHOG_DB_USER=posthog` (configured; insecure demo default), `POSTHOG_DB_PASSWORD=posthog` (configured; insecure demo default), `POSTGRES_USER=posthog` (configured; insecure demo default), `POSTGRES_PASSWORD=posthog` (configured; insecure demo default)
-- Volumes: `posthog_data->/var/lib/posthog`, `posthog_db->/var/lib/postgresql/data`
+- Environment: `POSTHOG_REDIS_HOST=redis` (posthog), `POSTHOG_POSTGRES_HOST=db` (posthog), `POSTHOG_DB_NAME=posthog` (posthog), `POSTHOG_DB_USER=posthog` (posthog), `POSTHOG_DB_PASSWORD=posthog` (posthog), `SECRET_KEY=insecure-demo-secret-key-change-me` (posthog), `CLICKHOUSE_HOST=clickhouse` (posthog), `CLICKHOUSE_DATABASE=posthog` (posthog), `CLICKHOUSE_USER=posthog` (posthog), `CLICKHOUSE_PASSWORD=posthog` (posthog), `CLICKHOUSE_SECURE=false` (posthog), `POSTGRES_DB=posthog` (db), `POSTGRES_USER=posthog` (db), `POSTGRES_PASSWORD=posthog` (db), `CLICKHOUSE_DB=posthog` (clickhouse), `CLICKHOUSE_USER=posthog` (clickhouse), `CLICKHOUSE_PASSWORD=posthog` (clickhouse)
+- Credentials: `POSTHOG_DB_USER=posthog` (configured; insecure demo default), `POSTHOG_DB_PASSWORD=posthog` (configured; insecure demo default), `SECRET_KEY=insecure-demo-secret-key-change-me` (configured; insecure demo default), `CLICKHOUSE_USER=posthog` (configured; insecure demo default), `CLICKHOUSE_PASSWORD=posthog` (configured; insecure demo default), `POSTGRES_USER=posthog` (configured; insecure demo default), `POSTGRES_PASSWORD=posthog` (configured; insecure demo default), `CLICKHOUSE_USER=posthog` (configured; insecure demo default), `CLICKHOUSE_PASSWORD=posthog` (configured; insecure demo default)
+- Volumes: `posthog_data->/var/lib/posthog`, `posthog_db->/var/lib/postgresql/data`, `clickhouse_data->/var/lib/clickhouse`
 - Setup notes:
-  - The bundled PostgreSQL and Redis services start alongside PostHog; allow a few minutes for database migrations before accessing http://localhost:8000.
-  - Database credentials are demo values. SMTP, SSO, and feature-flag configuration are not supplied; first access creates the initial organization and user.
+  - The bundled PostgreSQL, Redis and ClickHouse services start alongside PostHog; allow several minutes for database migrations before accessing http://localhost:8000.
+  - Database credentials and SECRET_KEY are demo values. PostHog's ClickHouse migrations also expect a replicated-table cluster and Keeper configuration, so startup may not complete with this minimal stack. SMTP, SSO, and feature-flag configuration are not supplied; first access creates the initial organization and user.
   - posthog.POSTHOG_DB_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
   - posthog.POSTHOG_DB_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - posthog.SECRET_KEY is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - posthog.CLICKHOUSE_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - posthog.CLICKHOUSE_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
   - db.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
   - db.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - clickhouse.CLICKHOUSE_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - clickhouse.CLICKHOUSE_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
 
 ### Wallabag
 

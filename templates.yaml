@@ -1812,10 +1812,16 @@
           - "8000:8000"
         environment:
           POSTHOG_REDIS_HOST: redis
-          POSTHOG_DB_HOST: db
+          POSTHOG_POSTGRES_HOST: db
           POSTHOG_DB_NAME: posthog
           POSTHOG_DB_USER: posthog
           POSTHOG_DB_PASSWORD: posthog
+          SECRET_KEY: insecure-demo-secret-key-change-me
+          CLICKHOUSE_HOST: clickhouse
+          CLICKHOUSE_DATABASE: posthog
+          CLICKHOUSE_USER: posthog
+          CLICKHOUSE_PASSWORD: posthog
+          CLICKHOUSE_SECURE: "false"
         volumes:
           - posthog_data:/var/lib/posthog
       redis:
@@ -1828,9 +1834,18 @@
           POSTGRES_PASSWORD: posthog
         volumes:
           - posthog_db:/var/lib/postgresql/data
+      clickhouse:
+        image: clickhouse/clickhouse-server:latest
+        environment:
+          CLICKHOUSE_DB: posthog
+          CLICKHOUSE_USER: posthog
+          CLICKHOUSE_PASSWORD: posthog
+        volumes:
+          - clickhouse_data:/var/lib/clickhouse
     volumes:
       posthog_data:
       posthog_db:
+      clickhouse_data:
 
 - name: Wallabag
   description: Self-hosted read-it-later and article saving service

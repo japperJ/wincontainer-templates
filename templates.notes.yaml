@@ -335,8 +335,8 @@
     "No SMTP or notification providers are configured. PUID/PGID are 1000; host port 5000 must be reachable from monitoring sources."
   ],
   "PostHog": [
-    "The bundled PostgreSQL and Redis services start alongside PostHog; allow a few minutes for database migrations before accessing http://localhost:8000.",
-    "Database credentials are demo values. SMTP, SSO, and feature-flag configuration are not supplied; first access creates the initial organization and user."
+    "The bundled PostgreSQL, Redis and ClickHouse services start alongside PostHog; allow several minutes for database migrations before accessing http://localhost:8000.",
+    "Database credentials and SECRET_KEY are demo values. PostHog's ClickHouse migrations also expect a replicated-table cluster and Keeper configuration, so startup may not complete with this minimal stack. SMTP, SSO, and feature-flag configuration are not supplied; first access creates the initial organization and user."
   ],
   "Wallabag": [
     "The bundled PostgreSQL service initializes database wallabag; allow database setup before completing the installer at http://localhost:8080.",
