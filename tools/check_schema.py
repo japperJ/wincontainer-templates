@@ -33,6 +33,7 @@ SUMMARY_SCHEMA = {
             "container_name": {"type": "string", "minLength": 1},
             "website": {"type": "string", "minLength": 1},
             "compose": {"type": "string", "minLength": 1},
+            "variant_of": {"type": "string", "minLength": 1},
         },
         "additionalProperties": False,
     },

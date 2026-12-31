@@ -851,8 +851,9 @@
       "/home/node/.n8n"
     ],
     "setup_notes": [
-      "Open http://localhost:5678; workflow data is stored in the n8n_data volume.",
-      "N8N_HOST and N8N_PORT are set for localhost:5678, but no authentication or encryption key is configured; login behavior is unknown."
+      "Open http://localhost:5678; n8n uses its built-in SQLite database at ~/.n8n/database.sqlite, stored in the n8n_data volume. No separate database container is used.",
+      "Complete n8n's first-run owner account setup in the UI. Keep the n8n_data volume: it stores the instance configuration and encryption key.",
+      "Current n8n supports SQLite and PostgreSQL. MySQL/MariaDB support was deprecated from n8n 1.0; PostgreSQL-compatible derivatives such as AlloyDB, CockroachDB, and YugabyteDB are unsupported. See https://docs.n8n.io/deploy/host-n8n/configure-n8n/choose-n8ns-database/."
     ],
     "documentation_urls": [
       "https://n8n.io"
@@ -864,6 +865,178 @@
         "status": "not_run"
       }
     }
+  },
+  {
+    "name": "n8n with PostgreSQL",
+    "image": "n8nio/n8n:latest",
+    "category": "AI & Automation",
+    "description": "Workflow automation with PostgreSQL 18 storage",
+    "container_name": "n8n-postgres",
+    "source": "templates.yaml",
+    "platform": "linux/amd64",
+    "access": {
+      "urls": [
+        "http://localhost:18567"
+      ],
+      "ports": [
+        {
+          "service": "n8n",
+          "host": 18567,
+          "container": 5678,
+          "protocol": "tcp",
+          "url": "http://localhost:18567"
+        }
+      ],
+      "connect": []
+    },
+    "environment": [
+      {
+        "service": "postgres",
+        "name": "POSTGRES_DB",
+        "value": "n8n"
+      },
+      {
+        "service": "postgres",
+        "name": "POSTGRES_USER",
+        "value": "n8n"
+      },
+      {
+        "service": "postgres",
+        "name": "POSTGRES_PASSWORD",
+        "value": "n8n-demo-password"
+      },
+      {
+        "service": "postgres",
+        "name": "PGDATA",
+        "value": "/var/lib/postgresql/data"
+      },
+      {
+        "service": "n8n",
+        "name": "DB_TYPE",
+        "value": "postgresdb"
+      },
+      {
+        "service": "n8n",
+        "name": "DB_POSTGRESDB_DATABASE",
+        "value": "n8n"
+      },
+      {
+        "service": "n8n",
+        "name": "DB_POSTGRESDB_HOST",
+        "value": "postgres"
+      },
+      {
+        "service": "n8n",
+        "name": "DB_POSTGRESDB_PORT",
+        "value": 5432
+      },
+      {
+        "service": "n8n",
+        "name": "DB_POSTGRESDB_USER",
+        "value": "n8n"
+      },
+      {
+        "service": "n8n",
+        "name": "DB_POSTGRESDB_PASSWORD",
+        "value": "n8n-demo-password"
+      },
+      {
+        "service": "n8n",
+        "name": "DB_POSTGRESDB_SCHEMA",
+        "value": "public"
+      },
+      {
+        "service": "n8n",
+        "name": "N8N_HOST",
+        "value": "localhost"
+      },
+      {
+        "service": "n8n",
+        "name": "N8N_PORT",
+        "value": 5678
+      },
+      {
+        "service": "n8n",
+        "name": "N8N_EDITOR_BASE_URL",
+        "value": "http://localhost:18567/"
+      },
+      {
+        "service": "n8n",
+        "name": "N8N_WEBHOOK_URL",
+        "value": "http://localhost:18567/"
+      }
+    ],
+    "credentials": [
+      {
+        "service": "postgres",
+        "name": "POSTGRES_USER",
+        "value": "n8n",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "postgres",
+        "name": "POSTGRES_PASSWORD",
+        "value": "n8n-demo-password",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "n8n",
+        "name": "DB_POSTGRESDB_USER",
+        "value": "n8n",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      },
+      {
+        "service": "n8n",
+        "name": "DB_POSTGRESDB_PASSWORD",
+        "value": "n8n-demo-password",
+        "provenance": "configured",
+        "insecure_demo_default": true
+      }
+    ],
+    "volumes": [
+      {
+        "service": "postgres",
+        "source": "n8n_postgres_data",
+        "target": "/var/lib/postgresql/data",
+        "read_only": false
+      },
+      {
+        "service": "n8n",
+        "source": "n8n_postgres_config",
+        "target": "/home/node/.n8n",
+        "read_only": false
+      }
+    ],
+    "requirements": {},
+    "data_paths": [
+      "/home/node/.n8n",
+      "/var/lib/postgresql/data"
+    ],
+    "setup_notes": [
+      "Open http://localhost:18567. The PostgreSQL service has no published host port; n8n reaches it on the private Compose network.",
+      "PostgreSQL 18 stores its data in the n8n_postgres_data volume at /var/lib/postgresql/data. PGDATA is set to that path, and n8n waits for the database healthcheck before it starts.",
+      "POSTGRES_PASSWORD and DB_POSTGRESDB_PASSWORD use the same demo value. Change both before exposing the stack; complete n8n's first-run owner account setup in the UI.",
+      "Keep both n8n_postgres_config and n8n_postgres_data volumes. The n8n volume stores its encryption key and other instance data. Change N8N_EDITOR_BASE_URL and N8N_WEBHOOK_URL if the public URL is not http://localhost:18567/.",
+      "Current n8n supports SQLite and PostgreSQL. MySQL/MariaDB support was deprecated from n8n 1.0; PostgreSQL-compatible derivatives such as AlloyDB, CockroachDB, and YugabyteDB are unsupported. See https://docs.n8n.io/deploy/host-n8n/configure-n8n/choose-n8ns-database/ and https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/database/.",
+      "postgres.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "postgres.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "n8n.DB_POSTGRESDB_USER is a literal demo credential from templates.yaml; replace it before non-demo use.",
+      "n8n.DB_POSTGRESDB_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use."
+    ],
+    "documentation_urls": [
+      "https://docs.n8n.io/deploy/host-n8n/install-options/install-using-docker-compose/"
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "source": "templates.yaml and repository research table",
+      "runtime_test": {
+        "status": "not_run"
+      }
+    },
+    "variant_of": "n8n"
   },
   {
     "name": "Node-RED",

@@ -89,6 +89,36 @@ class ValidateTests(unittest.TestCase):
         errors = validator.validate(entries, templates, SCHEMA)
         self.assertTrue(any("duplicate template image repository" in e for e in errors), errors)
 
+    def test_declared_variant_can_share_base_image_repository(self):
+        base = template("n8n", image="n8nio/n8n:latest", container_name="n8n")
+        variant = template("n8n with PostgreSQL", image="n8nio/n8n:latest", container_name="n8n-postgres")
+        variant["variant_of"] = "n8n"
+        templates = [base, variant]
+        entries = [metadata(item["name"], item["image"]) for item in templates]
+        entries[1]["variant_of"] = "n8n"
+        self.assertEqual(validator.validate(entries, templates, SCHEMA), [])
+
+    def test_variant_must_reference_existing_template(self):
+        base = template("Alpha", image="shared/app:1.0")
+        variant = template("Beta", image="shared/app:2.0")
+        variant["variant_of"] = "Missing"
+        templates = [base, variant]
+        entries = [metadata(item["name"], item["image"]) for item in templates]
+        entries[1]["variant_of"] = "Missing"
+        errors = validator.validate(entries, templates, SCHEMA)
+        self.assertTrue(any("variant_of 'Missing' is not a template" in error for error in errors), errors)
+        self.assertTrue(any("duplicate template image repository" in error for error in errors), errors)
+
+    def test_variant_must_share_base_image_repository(self):
+        base = template("Alpha", image="shared/app:1.0")
+        variant = template("Beta", image="other/app:1.0")
+        variant["variant_of"] = "Alpha"
+        templates = [base, variant]
+        entries = [metadata(item["name"], item["image"]) for item in templates]
+        entries[1]["variant_of"] = "Alpha"
+        errors = validator.validate(entries, templates, SCHEMA)
+        self.assertTrue(any("uses a different image repository" in error for error in errors), errors)
+
     def test_image_tag_variants_are_not_duplicates_for_name_check(self):
         self.assertEqual(validator.image_repository("ghcr.io/org/app:latest"), "ghcr.io/org/app")
         self.assertEqual(validator.image_repository("localhost:5000/app"), "localhost:5000/app")
@@ -131,6 +161,85 @@ class ValidateTests(unittest.TestCase):
         )
         parsed = validator.parse_templates(text)
         self.assertEqual(parsed[0]["name"], "ARK: Survival Evolved")
+
+    def test_variant_of_is_parsed_into_metadata(self):
+        text = (
+            "- name: n8n with PostgreSQL\n"
+            "  variant_of: n8n\n"
+            "  description: Workflow automation\n"
+            "  category: Test\n"
+            "  image: n8nio/n8n:latest\n"
+            "  container_name: n8n-postgres\n"
+            "  website: https://example.com\n"
+            "  compose: |\n"
+            "    services:\n"
+            "      n8n:\n"
+            "        image: n8nio/n8n:latest\n"
+        )
+        parsed = validator.parse_templates(text)
+        entry = validator.metadata_for(parsed[0], {"n8n with PostgreSQL": []})
+        self.assertEqual(entry["variant_of"], "n8n")
+
+    def test_n8n_catalog_covers_supported_database_types(self):
+        templates = validator.parse_templates((ROOT / "templates.yaml").read_text(encoding="utf-8"))
+        n8n_templates = {
+            item["name"]: item
+            for item in templates
+            if item["name"] == "n8n" or item.get("variant_of") == "n8n"
+        }
+        self.assertEqual(set(n8n_templates), {"n8n", "n8n with PostgreSQL"})
+        self.assertEqual(
+            n8n_templates["n8n"]["services"]["n8n"]["environment"].get("DB_TYPE", "sqlite"),
+            "sqlite",
+        )
+
+        postgres_template = n8n_templates["n8n with PostgreSQL"]
+        postgres = postgres_template["services"]
+        postgres_environment = postgres["postgres"]["environment"]
+        n8n_environment = postgres["n8n"]["environment"]
+        self.assertEqual(n8n_environment["DB_TYPE"], "postgresdb")
+        self.assertEqual(n8n_environment["DB_POSTGRESDB_HOST"], "postgres")
+        self.assertEqual(
+            n8n_environment["DB_POSTGRESDB_DATABASE"],
+            postgres_environment["POSTGRES_DB"],
+        )
+        self.assertEqual(
+            n8n_environment["DB_POSTGRESDB_USER"],
+            postgres_environment["POSTGRES_USER"],
+        )
+        self.assertEqual(
+            n8n_environment["DB_POSTGRESDB_PASSWORD"],
+            postgres_environment["POSTGRES_PASSWORD"],
+        )
+        self.assertEqual(postgres["n8n"]["ports"], ["18567:5678"])
+        self.assertEqual(postgres["postgres"]["image"], "postgres:18")
+        self.assertEqual(
+            postgres_environment["PGDATA"],
+            "/var/lib/postgresql/data",
+        )
+        self.assertEqual(postgres["postgres"]["ports"], [])
+        self.assertIn(
+            '        healthcheck:\n          test: ["CMD-SHELL", "pg_isready -U n8n -d n8n"]',
+            postgres_template["compose"],
+        )
+        self.assertIn(
+            "            condition: service_healthy",
+            postgres_template["compose"],
+        )
+        self.assertIn(
+            "n8n_postgres_data:/var/lib/postgresql/data",
+            postgres["postgres"]["volumes"],
+        )
+        self.assertIn(
+            "n8n_postgres_config:/home/node/.n8n",
+            postgres["n8n"]["volumes"],
+        )
+        generated_metadata = validator.metadata_for(
+            postgres_template,
+            {"n8n with PostgreSQL": []},
+        )
+        credentials = {item["name"]: item for item in generated_metadata["credentials"]}
+        self.assertTrue(credentials["POSTGRES_PASSWORD"]["insecure_demo_default"])
 
     def test_schema_count_pin_mismatch_is_reported(self):
         pinned = json.loads(json.dumps(SCHEMA))
