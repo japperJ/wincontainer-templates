@@ -24,6 +24,8 @@ The catalog does not accept duplicates. Any of the following counts as a duplica
 - The same image repository, even with a different tag or a different template name.
 - The same `container_name`.
 
+An explicit database-backend variant is allowed only when the upstream application supports that backend. Keep the canonical app template and set `variant_of: <canonical template name>` on each additional template. The Compose stack must configure a distinct, supported backend; arbitrary aliases or image-tag variants remain duplicates.
+
 Alternative implementations of the same role require a product decision, and only one is added. Examples:
 
 - ErsatzTV vs Tunarr
@@ -72,6 +74,7 @@ python tools/validate_templates_metadata.py --generate
 ```
 
 Commit the regenerated `templates.metadata.yaml` and `docs/templates.md` in the same pull request. Never hand-edit generated files. The metadata schema is `templates.metadata.schema.yaml`; metadata records join to templates by exact `name` and are checked against `image`.
+For an explicitly supported database-backend variant, set `variant_of` to the canonical template name. The validator permits a shared primary image repository only within that declared variant group.
 
 ## Security rules
 

@@ -55,6 +55,7 @@ def parse_templates(text: str) -> list[dict]:
             if match:
                 record[match.group(1)] = scalar(match.group(2))
         compose = lines[compose_at + 1 :]
+        record["compose"] = "\n".join(compose)
         record["services"] = parse_compose(compose)
         records.append(record)
     return records
@@ -196,7 +197,7 @@ def metadata_for(template: dict, notes: dict[str, list[str]], runtime_tests: dic
     else:
         status = "partially_verified"
     data_paths = sorted({volume["target"] for volume in volumes if volume["target"] != UNKNOWN and not volume["source"].startswith(("/", ".", "~"))})
-    return {
+    metadata = {
         "name": template["name"],
         "image": template["image"],
         "category": template["category"],
@@ -214,6 +215,9 @@ def metadata_for(template: dict, notes: dict[str, list[str]], runtime_tests: dic
         "documentation_urls": [template["website"]],
         "verification": {"status": status, "source": "templates.yaml and repository research table", "runtime_test": runtime_tests.get(template["name"], {"status": "not_run"})},
     }
+    if template.get("variant_of"):
+        metadata["variant_of"] = template["variant_of"]
+    return metadata
 
 
 def yaml_scalar(value) -> str:
@@ -291,7 +295,10 @@ def render_docs(metadata: list[dict]) -> str:
         credential_text = ", ".join(f"`{c['name']}={c['value']}` ({c['provenance']}; insecure demo default)" for c in item["credentials"] if c["name"] != UNKNOWN) or "unknown"
         connect_summary = connect_text(item)
         requirements_text = ", ".join(f"{key}" + (f"={value}" if value is not True else "") for key, value in item.get("requirements", {}).items()) or "none"
-        lines += [f"### {item['name']}", "", f"{item['description']}", "", f"- Image: `{item['image']}`", f"- Platform: `{item.get('platform', UNKNOWN)}`", f"- Container name: `{item['container_name']}`", f"- Documentation: {', '.join(item['documentation_urls'])}", f"- Verification: `{item['verification']['status']}`; runtime test: `{runtime_test_text(item['verification']['runtime_test'])}`", "- Ports: " + (", ".join(f"{p.get('host', p.get('mapping', '?'))}->{p.get('container', '?')}/{p['protocol']}" for p in item["access"]["ports"]) or "unknown"), f"- Connect: {connect_summary}", f"- Requirements: {requirements_text}", "- Environment: " + (", ".join(f"`{e['name']}={e['value']}` ({e['service']})" for e in item["environment"] if e["name"] != UNKNOWN) or "unknown"), "- Credentials: " + credential_text, "- Volumes: " + (", ".join(f"`{v['source']}->{v['target']}`" for v in item["volumes"] if v["source"] != UNKNOWN) or "unknown"), "- Setup notes:"]
+        lines += [f"### {item['name']}", "", f"{item['description']}", "", f"- Image: `{item['image']}`"]
+        if item.get("variant_of"):
+            lines.append(f"- Variant of: `{item['variant_of']}`")
+        lines += [f"- Platform: `{item.get('platform', UNKNOWN)}`", f"- Container name: `{item['container_name']}`", f"- Documentation: {', '.join(item['documentation_urls'])}", f"- Verification: `{item['verification']['status']}`; runtime test: `{runtime_test_text(item['verification']['runtime_test'])}`", "- Ports: " + (", ".join(f"{p.get('host', p.get('mapping', '?'))}->{p.get('container', '?')}/{p['protocol']}" for p in item["access"]["ports"]) or "unknown"), f"- Connect: {connect_summary}", f"- Requirements: {requirements_text}", "- Environment: " + (", ".join(f"`{e['name']}={e['value']}` ({e['service']})" for e in item["environment"] if e["name"] != UNKNOWN) or "unknown"), "- Credentials: " + credential_text, "- Volumes: " + (", ".join(f"`{v['source']}->{v['target']}`" for v in item["volumes"] if v["source"] != UNKNOWN) or "unknown"), "- Setup notes:"]
         lines.extend(f"  - {note}" for note in item["setup_notes"])
         lines.append("")
     return "\n".join(lines)
@@ -313,6 +320,44 @@ def duplicate_values(values: list[str]) -> list[str]:
     return sorted(dupes)
 
 
+def variant_errors(templates: list[dict]) -> list[str]:
+    errors = []
+    by_name = {template["name"]: template for template in templates}
+    images: dict[str, list[dict]] = {}
+    for template in templates:
+        repository = image_repository(template["image"])
+        images.setdefault(repository, []).append(template)
+        variant_of = template.get("variant_of")
+        if variant_of is None:
+            continue
+        name = template["name"]
+        if not isinstance(variant_of, str) or not variant_of or variant_of == name:
+            errors.append(f"{name} has an invalid variant_of")
+            continue
+        base = by_name.get(variant_of)
+        if base is None:
+            errors.append(f"{name} variant_of '{variant_of}' is not a template")
+            continue
+        if base.get("variant_of"):
+            errors.append(f"{name} variant_of '{variant_of}' must reference a canonical template")
+        if image_repository(template["image"]) != image_repository(base["image"]):
+            errors.append(f"{name} variant_of '{variant_of}' uses a different image repository")
+
+    duplicate_repositories = []
+    for repository, members in images.items():
+        if len(members) < 2:
+            continue
+        bases = [template for template in members if not template.get("variant_of")]
+        if len(bases) != 1 or not all(
+            template is bases[0] or template.get("variant_of") == bases[0]["name"]
+            for template in members
+        ):
+            duplicate_repositories.append(repository)
+    if duplicate_repositories:
+        errors.append(f"duplicate template image repository: {sorted(duplicate_repositories)}")
+    return errors
+
+
 def validate(metadata: list[dict], templates: list[dict], schema: dict) -> list[str]:
     errors = []
     if len(metadata) != len(templates):
@@ -320,11 +365,11 @@ def validate(metadata: list[dict], templates: list[dict], schema: dict) -> list[
     for label, values in (
         ("name", [t["name"] for t in templates]),
         ("container_name", [t["container_name"] for t in templates]),
-        ("image repository", [image_repository(t["image"]) for t in templates]),
     ):
         dupes = duplicate_values(values)
         if dupes:
             errors.append(f"duplicate template {label}: {dupes}")
+    errors.extend(variant_errors(templates))
     metadata_dupes = duplicate_values([m.get("name", "") for m in metadata])
     if metadata_dupes:
         errors.append(f"duplicate metadata name: {metadata_dupes}")
@@ -372,6 +417,12 @@ def validate(metadata: list[dict], templates: list[dict], schema: dict) -> list[
             errors.append(f"{item.get('name', UNKNOWN)} data_paths must be a list")
         if item.get("replacement") and item["replacement"] not in {t["name"] for t in templates}:
             errors.append(f"{item.get('name', UNKNOWN)} replacement '{item['replacement']}' is not a template")
+        if "variant_of" in item and (not isinstance(item["variant_of"], str) or not item["variant_of"]):
+            errors.append(f"{item.get('name', UNKNOWN)} has an invalid variant_of")
+    expected_variants = {t["name"]: t.get("variant_of") for t in templates}
+    actual_variants = {m.get("name"): m.get("variant_of") for m in metadata}
+    if expected_variants != actual_variants:
+        errors.append("variant_of metadata mismatch")
     return errors
 
 

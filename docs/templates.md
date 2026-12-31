@@ -2,7 +2,7 @@
 
 Generated from `templates.metadata.yaml` by `tools/validate_templates_metadata.py`.
 
-Catalog entries: **137**
+Catalog entries: **138**
 
 Unknown values are explicit. `partially_verified` means the record was derived from the catalog and checked for structural consistency, but the container was not started in a runtime.
 
@@ -13,6 +13,7 @@ Credentials shown here are local/demo values from the template. Change them befo
 | Template | Image | Access | Verification |
 | --- | --- | --- | --- |
 | n8n | `n8nio/n8n:latest` | http://localhost:5678 | partially_verified |
+| n8n with PostgreSQL | `n8nio/n8n:latest` | http://localhost:18567 | partially_verified |
 | Node-RED | `nodered/node-red:latest` | http://localhost:1880 | partially_verified |
 | Open WebUI | `ghcr.io/open-webui/open-webui:main` | http://localhost:3000 | partially_verified |
 | Ollama | `ollama/ollama:latest` | 11434->11434/tcp | partially_verified |
@@ -484,8 +485,36 @@ Workflow automation with visual editor
 - Credentials: unknown
 - Volumes: `n8n_data->/home/node/.n8n`
 - Setup notes:
-  - Open http://localhost:5678; workflow data is stored in the n8n_data volume.
-  - N8N_HOST and N8N_PORT are set for localhost:5678, but no authentication or encryption key is configured; login behavior is unknown.
+  - Open http://localhost:5678; n8n uses its built-in SQLite database at ~/.n8n/database.sqlite, stored in the n8n_data volume. No separate database container is used.
+  - Complete n8n's first-run owner account setup in the UI. Keep the n8n_data volume: it stores the instance configuration and encryption key.
+  - Current n8n supports SQLite and PostgreSQL. MySQL/MariaDB support was deprecated from n8n 1.0; PostgreSQL-compatible derivatives such as AlloyDB, CockroachDB, and YugabyteDB are unsupported. See https://docs.n8n.io/deploy/host-n8n/configure-n8n/choose-n8ns-database/.
+
+### n8n with PostgreSQL
+
+Workflow automation with PostgreSQL 18 storage
+
+- Image: `n8nio/n8n:latest`
+- Variant of: `n8n`
+- Platform: `linux/amd64`
+- Container name: `n8n-postgres`
+- Documentation: https://docs.n8n.io/deploy/host-n8n/install-options/install-using-docker-compose/
+- Verification: `partially_verified`; runtime test: `not_run`
+- Ports: 18567->5678/tcp
+- Connect: none
+- Requirements: none
+- Environment: `POSTGRES_DB=n8n` (postgres), `POSTGRES_USER=n8n` (postgres), `POSTGRES_PASSWORD=n8n-demo-password` (postgres), `PGDATA=/var/lib/postgresql/data` (postgres), `DB_TYPE=postgresdb` (n8n), `DB_POSTGRESDB_DATABASE=n8n` (n8n), `DB_POSTGRESDB_HOST=postgres` (n8n), `DB_POSTGRESDB_PORT=5432` (n8n), `DB_POSTGRESDB_USER=n8n` (n8n), `DB_POSTGRESDB_PASSWORD=n8n-demo-password` (n8n), `DB_POSTGRESDB_SCHEMA=public` (n8n), `N8N_HOST=localhost` (n8n), `N8N_PORT=5678` (n8n), `N8N_EDITOR_BASE_URL=http://localhost:18567/` (n8n), `N8N_WEBHOOK_URL=http://localhost:18567/` (n8n)
+- Credentials: `POSTGRES_USER=n8n` (configured; insecure demo default), `POSTGRES_PASSWORD=n8n-demo-password` (configured; insecure demo default), `DB_POSTGRESDB_USER=n8n` (configured; insecure demo default), `DB_POSTGRESDB_PASSWORD=n8n-demo-password` (configured; insecure demo default)
+- Volumes: `n8n_postgres_data->/var/lib/postgresql/data`, `n8n_postgres_config->/home/node/.n8n`
+- Setup notes:
+  - Open http://localhost:18567. The PostgreSQL service has no published host port; n8n reaches it on the private Compose network.
+  - PostgreSQL 18 stores its data in the n8n_postgres_data volume at /var/lib/postgresql/data. PGDATA is set to that path, and n8n waits for the database healthcheck before it starts.
+  - POSTGRES_PASSWORD and DB_POSTGRESDB_PASSWORD use the same demo value. Change both before exposing the stack; complete n8n's first-run owner account setup in the UI.
+  - Keep both n8n_postgres_config and n8n_postgres_data volumes. The n8n volume stores its encryption key and other instance data. Change N8N_EDITOR_BASE_URL and N8N_WEBHOOK_URL if the public URL is not http://localhost:18567/.
+  - Current n8n supports SQLite and PostgreSQL. MySQL/MariaDB support was deprecated from n8n 1.0; PostgreSQL-compatible derivatives such as AlloyDB, CockroachDB, and YugabyteDB are unsupported. See https://docs.n8n.io/deploy/host-n8n/configure-n8n/choose-n8ns-database/ and https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/database/.
+  - postgres.POSTGRES_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - postgres.POSTGRES_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - n8n.DB_POSTGRESDB_USER is a literal demo credential from templates.yaml; replace it before non-demo use.
+  - n8n.DB_POSTGRESDB_PASSWORD is a literal demo credential from templates.yaml; replace it before non-demo use.
 
 ### Node-RED
 
