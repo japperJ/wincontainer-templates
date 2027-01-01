@@ -222,7 +222,7 @@
     services:
       postgres:
         image: postgres:18
-        restart: unless-stopped
+        restart: always
         environment:
           POSTGRES_DB: n8n
           POSTGRES_USER: n8n
@@ -237,7 +237,7 @@
           retries: 10
       n8n:
         image: n8nio/n8n:latest
-        restart: unless-stopped
+        restart: always
         depends_on:
           postgres:
             condition: service_healthy

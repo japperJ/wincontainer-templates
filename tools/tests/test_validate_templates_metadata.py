@@ -213,6 +213,13 @@ class ValidateTests(unittest.TestCase):
         )
         self.assertEqual(postgres["n8n"]["ports"], ["18567:5678"])
         self.assertEqual(postgres["postgres"]["image"], "postgres:18")
+        for service_name, service in postgres.items():
+            with self.subTest(service=service_name):
+                self.assertIn(
+                    service.get("restart", "no"),
+                    {"no", "always"},
+                    f"{service_name} restart policy is unsupported by WinContainers",
+                )
         self.assertEqual(
             postgres_environment["PGDATA"],
             "/var/lib/postgresql/data",

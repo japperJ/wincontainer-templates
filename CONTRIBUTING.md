@@ -97,6 +97,6 @@ For an explicitly supported database-backend variant, set `variant_of` to the ca
 - Use one of the 16 catalog categories; see [docs/category-mapping.md](docs/category-mapping.md) for the consolidation rationale.
 - `container_name` must be unique, lowercase, and descriptive.
 - Use **named volumes** for persistent data.
-- `restart: unless-stopped` is recommended when the app is expected to keep running.
+- WinContainers Compatibility Review supports only `restart: no` and `restart: always`; use `always` only when automatic restart is intended. Do not use Compose `unless-stopped` in catalog templates.
 - Keep the Compose definition minimal and readable; use a `compose: |` literal block.
 - Pin a major version tag when upstream provides one; `latest` is acceptable when it is the project's normal distribution.
